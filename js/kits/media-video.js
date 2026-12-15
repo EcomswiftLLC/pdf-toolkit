@@ -7,6 +7,7 @@ import {
   fmtTime, durLabel, outName, dims, even, videoBitrate, pickVideoCodec, canvasBlob, mapError, vcodecLabel, acodecLabel, AAC_MISSING, OPUS_MISSING,
 } from './media-lib.js';
 import { mediaPanel } from './media-ui.js';
+import { Fader } from './media-dsp.js';
 import { SEO } from './media-seo.js';
 
 export const MAX_VIDEO = 2 * 1024 ** 3;
@@ -93,6 +94,10 @@ async function compressOne(f, o, signal, onP) {
       const need = Math.ceil(((min + akbps * 1000 + 8000) * dur / 8) / (1024 * 1024) / 0.94);
       throw new AppError('target', `${o.targetMB} MB is too small for a ${durLabel(dur)} video. Try at least ${need} MB, or remove the sound.`);
     }
+    // Already under the target: never grow the file to fill it; compress at high quality instead.
+    const L = LEVELS.high, area = (w * hh) / (info.w * info.h), rec = videoBitrate(w, hh, eff, 1);
+    const hq = info.vbitrate ? Math.min(info.vbitrate * area * L.k, rec * L.cap) : rec * L.cap * 0.8;
+    if (vb > hq) { vb = hq; if (f.file.size <= Number(o.targetMB) * 1024 * 1024) notes.push(`This video was already under ${o.targetMB} MB, so it was compressed at high quality instead of being made bigger.`); }
     let shrunk = false;
     while (vb < videoBitrate(w, hh, eff, 0.32) && Math.min(w, hh) > 240) { w = even(w * 0.8); hh = even(hh * 0.8); shrunk = true; }
     if (shrunk) { scaled = true; notes.push(`To reach ${o.targetMB} MB with good picture quality, it was also made smaller: ${dims(w, hh)}.`); }
@@ -117,19 +122,42 @@ async function compressOne(f, o, signal, onP) {
   notes.push(...r.notes);
   return { f, blob: r.blob, w, hh, scaled, notes, fmt };
 }
+const targetOf = o => (o.tsize && o.tsize !== 'custom' ? Number(o.tsize) : Number(o.targetMB));
+// Rough size of the result for the presets (the encoder often lands a little under), shown before compressing.
+function estimateBytes(f, o) {
+  const info = f.info; if (!info || !info.w) return 0;
+  const dur = Math.max(0.5, f.duration || 1);
+  if (o.level === 'target' && f.size > targetOf(o) * 1024 * 1024) return targetOf(o) * 1024 * 1024 * 0.94;
+  const { w, h: hh } = o.res === 'keep' ? { w: info.w, h: info.h } : scaleShort(info.w, info.h, +o.res);
+  const fps = info.fps || 30, eff = o.fps !== 'keep' && fps > +o.fps + 0.5 ? +o.fps : fps;
+  const L = LEVELS[o.level === 'target' ? 'high' : o.level] || LEVELS.balanced, area = (w * hh) / (info.w * info.h), rec = videoBitrate(w, hh, eff, 1);
+  let vb = info.vbitrate ? Math.min(info.vbitrate * area * L.k, rec * L.cap) : rec * L.cap * 0.8;
+  vb = Math.max(vb, videoBitrate(w, hh, eff, 0.1));
+  const ab = !info.hasAudio || o.audio === 'remove' ? 0 : o.audio === 'low' ? 64000 : (info.abitrate || 128000);
+  return (vb + ab) * dur / 8;
+}
 const COMPRESS = videoTool({
   id: 'video-compressor', slug: 'video-compressor', name: 'Video Compressor',
-  blurb: 'Make MP4, MOV, WebM and MKV videos smaller. Pick a quality, a resolution or an exact target size.', keywords: 'compress video reduce size smaller mp4 mov webm shrink file size discord email whatsapp', icon: 'vCompress',
+  blurb: 'Make MP4, MOV, WebM and MKV videos smaller. Pick a quality or an exact size, like 20 MB for Discord.', keywords: 'compress video reduce video file size smaller mp4 mov webm mkv shrink compress video for discord compress video to 10mb 20mb 25mb email without losing quality', icon: 'vCompress',
   multi: true, maxFiles: 10, view: 'list', listNote: 'Each video is compressed separately. Your original files are never changed.',
+  status: s => {
+    const base = vstatus(s); if (!s.files.length) return base;
+    const est = s.files.reduce((n, f) => n + estimateBytes(f, s.opts), 0);
+    return est ? `${base} · expected result about ${fmtBytes(est)}` : base;
+  },
   cta: s => `Compress ${plural(s.files.length, 'video')}`, ctaIcon: 'vCompress', working: 'Compressing your videos…', downloadLabel: 'Download video',
   options: [
     { key: 'level', type: 'seg', label: 'Compression', value: 'balanced', choices: [
       { v: 'balanced', t: 'Balanced', d: 'Much smaller, and still looks good on phones and laptops. The best choice for most videos.' },
       { v: 'small', t: 'Smallest file', d: 'As small as possible while staying watchable. Good for email and chat apps.' },
       { v: 'high', t: 'High quality', d: 'A gentle squeeze that keeps nearly all the detail.' },
-      { v: 'target', t: 'Target size', d: 'Tell us the size you need, for example 8 MB for Discord or 25 MB for email, and we aim just under it.' },
+      { v: 'target', t: 'Target size', d: 'Pick the size you need, for example 20 MB for Discord or 25 MB for email, and we aim just under it.' },
     ] },
-    { key: 'targetMB', type: 'number', label: 'Target size per video', value: 25, min: 1, max: 4000, step: 1, suffix: 'MB', showIf: o => o.level === 'target', help: 'We aim a little under this. Very short targets for long videos also lower the resolution.' },
+    { key: 'tsize', type: 'seg', label: 'Target size per video', value: '20', showIf: o => o.level === 'target', choices: [
+      { v: '10', t: '10 MB' }, { v: '20', t: '20 MB', d: 'The free upload limit on Discord.' }, { v: '25', t: '25 MB', d: 'The attachment limit in Gmail and many other email services.' },
+      { v: '50', t: '50 MB' }, { v: '100', t: '100 MB' }, { v: 'custom', t: 'Other size' },
+    ] },
+    { key: 'targetMB', type: 'number', label: 'Your target size', value: 15, min: 1, max: 4000, step: 1, suffix: 'MB', showIf: o => o.level === 'target' && o.tsize === 'custom', help: 'We aim a little under this. Very small targets for long videos also lower the resolution.' },
     { key: 'res', type: 'select', label: 'Maximum resolution', value: 'keep', choices: [{ v: 'keep', t: 'Keep the original resolution' }, ...RES.slice(1, 6)], help: 'Lowering the resolution is the strongest way to save space. 720p is plenty for phones and social media.' },
     { key: 'fmt', type: 'seg', label: 'Format', value: 'mp4', choices: [
       { v: 'mp4', t: 'MP4', d: 'H.264 MP4 plays on every phone, computer, TV and website.' },
@@ -142,10 +170,11 @@ const COMPRESS = videoTool({
   ],
   validate: s => {
     const o = s.opts;
-    if (o.level === 'target' && !(Number(o.targetMB) >= 1 && Number(o.targetMB) <= 4000)) return { key: 'targetMB', msg: 'Enter a size from 1 to 4,000 MB.' };
+    if (o.level === 'target' && o.tsize === 'custom' && !(Number(o.targetMB) >= 1 && Number(o.targetMB) <= 4000)) return { key: 'targetMB', msg: 'Enter a size from 1 to 4,000 MB.' };
     return null;
   },
-  async run({ files, opts: o, progress, signal }) {
+  async run({ files, opts, progress, signal }) {
+    const o = { ...opts, targetMB: targetOf(opts) };
     const { ok, notes } = await eachMedia(files, progress, signal, 'Compressing', (f, i, p) => compressOne(f, o, signal, p));
     const outputs = []; let before = 0, after = 0;
     for (const r of ok) {
@@ -191,7 +220,7 @@ export const fmtSupported = async fmt => { const s = await audioSupport(); retur
 
 const TO_MP3 = videoTool({
   id: 'video-to-mp3', slug: 'video-to-mp3', name: 'Video to MP3',
-  blurb: 'Take the sound out of any video and save it as MP3, M4A, WAV, FLAC or OGG.', keywords: 'video to mp3 extract audio from video mp4 to mp3 convert video to audio sound music', icon: 'vToMp3',
+  blurb: 'Take the sound out of any video and save it as MP3, M4A, WAV, FLAC or OGG, with fades and song details.', keywords: 'video to mp3 extract audio from video mp4 to mp3 mov to mp3 webm to mp3 mkv to mp3 mp4 to wav convert video to audio sound music', icon: 'vToMp3',
   admit: admitMedia({ kinds: ['video'], needVideoDecode: false, needAudio: true }),
   multi: true, maxFiles: 20, view: 'list', listNote: 'Each video becomes its own audio file.',
   cta: s => (s.files.length > 1 ? `Extract audio from ${plural(s.files.length, 'video')}` : 'Extract audio'), ctaIcon: 'vToMp3', working: 'Extracting the audio…', downloadLabel: 'Download audio',
@@ -200,6 +229,11 @@ const TO_MP3 = videoTool({
     { key: 'bitrate', type: 'select', label: 'Quality', value: '192', choices: BITRATES, showIf: o => lossy(o.fmt), help: 'Higher numbers sound better and make bigger files. 192 kbps is great for music; 128 kbps is plenty for speech.' },
     { key: 'channels', type: 'seg', label: 'Channels', value: 'keep', showIf: o => o.fmt !== 'copy', choices: [{ v: 'keep', t: 'Same as video' }, { v: '2', t: 'Stereo' }, { v: '1', t: 'Mono', d: 'One channel. Half the size, good for podcasts and voice.' }] },
     { key: 'rate', type: 'select', label: 'Sample rate', value: 'keep', showIf: o => o.fmt !== 'copy' && o.fmt !== 'ogg', choices: [{ v: 'keep', t: 'Same as video' }, { v: '44100', t: '44.1 kHz (CD)' }, { v: '48000', t: '48 kHz (video)' }, { v: '22050', t: '22.05 kHz (small)' }] },
+    { key: 'fadeIn', type: 'range', label: 'Fade in', value: 0, min: 0, max: 10, step: 0.5, showIf: o => o.fmt !== 'copy', format: v => (v ? v + ' s' : 'Off') },
+    { key: 'fadeOut', type: 'range', label: 'Fade out', value: 0, min: 0, max: 10, step: 0.5, showIf: o => o.fmt !== 'copy', format: v => (v ? v + ' s' : 'Off') },
+    { key: 'tags', type: 'check', label: 'Add song details (artist and album)', value: false, showIf: o => o.fmt !== 'copy' && o.fmt !== 'wav', help: 'Music apps and car stereos show these. The title is the file name.' },
+    { key: 'artist', type: 'text', label: 'Artist', value: '', maxlength: 120, placeholder: 'Optional', showIf: o => o.tags && o.fmt !== 'copy' && o.fmt !== 'wav' },
+    { key: 'album', type: 'text', label: 'Album', value: '', maxlength: 120, placeholder: 'Optional', showIf: o => o.tags && o.fmt !== 'copy' && o.fmt !== 'wav' },
   ],
   async run({ files, opts: o, progress, signal }) {
     if (o.fmt === 'mp3') await ensureMp3(); else if (o.fmt !== 'copy') await checkAudioFormat(o.fmt);
@@ -210,7 +244,10 @@ const TO_MP3 = videoTool({
         const r = await convert({ file: f.file, out: c.make, mime: c.mime, video: { discard: true }, audio: {}, copy: { mode: 'forced' }, signal, onProgress: p });
         return { f, blob: r.blob, ext: c.ext, dur: f.duration, note: `Original ${acodecLabel(f.info.acodec)} audio, not re-encoded` };
       }
-      const r = await audioJob({ file: f.file, fmt: o.fmt, bitrate: Number(o.bitrate) * 1000, channels: o.channels === 'keep' ? 0 : Number(o.channels), sampleRate: o.rate === 'keep' ? 0 : Number(o.rate), signal, onProgress: p, total: f.duration, tags: { title } });
+      const tags = { title }; if (o.tags) { if (String(o.artist || '').trim()) tags.artist = String(o.artist).trim(); if (String(o.album || '').trim()) tags.album = String(o.album).trim(); }
+      const fi = Number(o.fadeIn) || 0, fo = Number(o.fadeOut) || 0;
+      const r = await audioJob({ file: f.file, fmt: o.fmt, bitrate: Number(o.bitrate) * 1000, channels: o.channels === 'keep' ? 0 : Number(o.channels), sampleRate: o.rate === 'keep' ? 0 : Number(o.rate), signal, onProgress: p, total: f.duration, tags,
+        stages: fi || fo ? (sr, ch) => [new Fader({ sampleRate: sr, channels: ch, totalFrames: Math.round((f.duration || 0) * sr), fadeIn: fi, fadeOut: fo, curve: 'equal-power' })] : null });
       return { f, blob: r.blob, ext: AUDIO_OUT[o.fmt].ext, dur: r.duration };
     });
     const outputs = ok.map(r => ({ name: outName(r.f.name, '', r.ext), blob: r.blob, lead: videoLead(r.f), meta: `${durLabel(r.dur)} · ${fmtBytes(r.blob.size)}`, chip: r.ext.toUpperCase(), note: r.note }));
@@ -244,21 +281,58 @@ function ditherFS(G, data, w, hh, palette, cache) {
 }
 const same = (a, b) => { if (!a || !b || a.length !== b.length) return false; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false; return true; };
 
+// The centred crop of a w × h frame for a shape ('orig', '1:1', '16:9', '9:16', '4:5')
+function cropRect(w, hh, shape) {
+  const r = { '1:1': 1, '16:9': 16 / 9, '9:16': 9 / 16, '4:5': 4 / 5 }[shape];
+  if (!r) return { x: 0, y: 0, w, h: hh };
+  let cw = w, ch = Math.round(w / r); if (ch > hh) { ch = hh; cw = Math.round(hh * r); }
+  return { x: Math.round((w - cw) / 2), y: Math.round((hh - ch) / 2), w: cw, h: ch };
+}
+function OffscreenCanvasOr(w, hh) { if (typeof OffscreenCanvas !== 'undefined') return new OffscreenCanvas(w, hh); const c = document.createElement('canvas'); c.width = w; c.height = hh; return c; }
+// Meme-style caption: bold white text with a dark outline, wrapped to at most 3 lines
+function drawCaption(c, text, w, hh, pos) {
+  let size = Math.max(12, Math.round(Math.min(w, hh * 1.6) / 11));
+  const lines = () => {
+    c.font = `800 ${size}px Manrope, "Segoe UI", Arial, sans-serif`;
+    const words = text.split(/\s+/), out = []; let line = '';
+    for (const wd of words) { const t = line ? line + ' ' + wd : wd; if (c.measureText(t).width > w * 0.92 && line) { out.push(line); line = wd; } else line = t; }
+    if (line) out.push(line); return out;
+  };
+  let L = lines(); while ((L.length > 3 || L.some(l => c.measureText(l).width > w * 0.94)) && size > 10) { size -= 2; L = lines(); }
+  const lh = Math.round(size * 1.15), pad = Math.round(size * 0.45);
+  const top = pos === 'top' ? pad : hh - pad - lh * L.length;
+  c.textAlign = 'center'; c.textBaseline = 'top'; c.lineJoin = 'round';
+  c.lineWidth = Math.max(2, size / 7); c.strokeStyle = '#000'; c.fillStyle = '#fff';
+  L.forEach((l, i) => { const y = top + i * lh; c.strokeText(l, w / 2, y); c.fillText(l, w / 2, y); });
+}
 async function makeGif(f, o, range, signal, progress) {
   const M = await mb(); const G = await gifenc();
   const { start, end } = range, len = end - start, fps = Number(o.fps), speed = Number(o.speed);
   const n = Math.max(1, Math.round(len / speed * fps));
-  const tw = o.width === 'orig' ? Math.min(f.w, 1200) : Math.min(Number(o.width), f.w);
-  const w = Math.max(16, Math.round(tw)), hh = Math.max(16, Math.round(f.h * w / f.w));
+  // crop to a shape (centred), then scale to the chosen width
+  const cr = cropRect(f.w, f.h, o.crop);
+  const tw = o.width === 'orig' ? Math.min(cr.w, 1200) : Math.min(Number(o.width), cr.w);
+  const w = Math.max(16, Math.round(tw)), hh = Math.max(16, Math.round(cr.h * w / cr.w));
+  const k = w / cr.w, fullW = Math.max(16, Math.round(f.w * k)), fullH = Math.max(16, Math.round(f.h * k));
+  const sx = Math.round(cr.x * k), sy = Math.round(cr.y * k);
+  const caption = String(o.caption || '').trim().slice(0, 100);
+  const needCanvas = !!caption || o.crop !== 'orig';
+  const oc = needCanvas ? new OffscreenCanvasOr(w, hh) : null, octx = oc ? oc.getContext('2d', { willReadFrequently: true }) : null;
+  const paint = wc => {
+    if (!oc) return wc.canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, hh).data;
+    octx.drawImage(wc.canvas, sx, sy, w, hh, 0, 0, w, hh);
+    if (caption) drawCaption(octx, caption, w, hh, o.capPos || 'bottom');
+    return octx.getImageData(0, 0, w, hh).data;
+  };
   const stored = o.dir !== 'forward';
   if (stored && n * w * hh > 160e6) throw new AppError('size', `Reverse and boomerang keep every frame in memory, and ${n} frames at ${dims(w, hh)} is too much. Choose a shorter part, a smaller width or fewer frames per second.`);
   const colors = Number(o.colors);
   const input = openInput(M, f.file);
   try {
     const v = await input.getPrimaryVideoTrack(); const first = await v.getFirstTimestamp();
-    const sink = new M.CanvasSink(v, { width: w, height: hh, fit: 'fill', poolSize: 2 });
+    const sink = new M.CanvasSink(v, { width: oc ? fullW : w, height: oc ? fullH : hh, fit: 'fill', poolSize: 2 });
     const ts = Array.from({ length: n }, (_, i) => first + start + i * speed / fps);
-    const read = wc => wc.canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, hh).data;
+    const read = paint;
     // one palette for the whole GIF from up to 12 frames: steadier colours, no flicker, smaller file
     let palette = null;
     if (o.palette === 'global') {
@@ -312,12 +386,15 @@ async function makeGif(f, o, range, signal, progress) {
 }
 const GIF = videoTool({
   id: 'mp4-to-gif', slug: 'mp4-to-gif', name: 'MP4 to GIF',
-  blurb: 'Turn a part of any video into a smooth, looping GIF. Choose the size, speed and colours.', keywords: 'mp4 to gif video to gif convert gif maker animated gif from video mov webm', icon: 'vGif',
+  blurb: 'Turn a part of any video into a smooth, looping GIF. Crop it, add a caption, and set the size and speed.', keywords: 'mp4 to gif video to gif convert gif maker animated gif from video mov webm caption text crop square meme', icon: 'vGif',
   multi: false, view: 'single',
   panel: api => mediaPanel(api, { title: 'Choose the part to turn into a GIF', range: true, maxLen: GIF_MAX_LEN, defaultLen: 5, help: `Drag the handles or type the start and end. A GIF can be up to ${GIF_MAX_LEN} seconds; 2 to 6 seconds works best.` }),
   cta: () => 'Make GIF', ctaIcon: 'vGif', working: 'Making your GIF…', downloadLabel: 'Download GIF',
   status: s => (s.files.length && s.ext.end ? `Part: ${fmtTime(s.ext.start, true)} to ${fmtTime(s.ext.end, true)} (${durLabel(s.ext.end - s.ext.start)})` : ''),
   options: [
+    { key: 'crop', type: 'seg', label: 'Shape', value: 'orig', choices: [{ v: 'orig', t: 'Original' }, { v: '1:1', t: 'Square' }, { v: '16:9', t: 'Wide 16:9' }, { v: '9:16', t: 'Tall 9:16' }, { v: '4:5', t: 'Portrait 4:5' }], help: 'Crops from the centre of the picture.' },
+    { key: 'caption', type: 'text', label: 'Caption (optional)', value: '', maxlength: 100, placeholder: 'Add text on the GIF', help: 'Bold white text with an outline, like a meme. Leave empty for no text.' },
+    { key: 'capPos', type: 'seg', label: 'Caption position', value: 'bottom', showIf: o => String(o.caption || '').trim(), choices: [{ v: 'top', t: 'Top' }, { v: 'bottom', t: 'Bottom' }] },
     { key: 'width', type: 'select', label: 'Width', value: '480', choices: [{ v: '320', t: '320 px (small, chat apps)' }, { v: '480', t: '480 px (recommended)' }, { v: '640', t: '640 px' }, { v: '800', t: '800 px' }, { v: 'orig', t: 'Original width (up to 1200 px)' }], help: 'Height follows the video. Smaller GIFs load much faster.' },
     { key: 'fps', type: 'seg', label: 'Frames per second', value: '15', choices: [{ v: '10', t: '10' }, { v: '12', t: '12' }, { v: '15', t: '15', d: 'Smooth and compact. Best for most GIFs.' }, { v: '20', t: '20' }, { v: '25', t: '25', d: 'Smoothest, but the file is bigger.' }] },
     { key: 'speed', type: 'seg', label: 'Speed', value: '1', choices: [{ v: '0.5', t: '0.5×' }, { v: '1', t: 'Normal' }, { v: '1.5', t: '1.5×' }, { v: '2', t: '2×' }, { v: '3', t: '3×' }] },
@@ -348,7 +425,7 @@ const GIF = videoTool({
 // ---------------------------------------------------------------------------------------------- trimmer
 const TRIM = videoTool({
   id: 'video-trimmer', slug: 'video-trimmer', name: 'Video Trimmer',
-  blurb: 'Cut the start and end off a video and keep just the part you want, with no loss of quality.', keywords: 'trim video cut video clip shorten mp4 cutter split start end', icon: 'vTrim',
+  blurb: 'Cut the start and end off a video and keep just the part you want, with no loss of quality.', keywords: 'trim video cut video online video cutter clip shorten trim mp4 mov webm frame by frame without losing quality start end', icon: 'vTrim',
   multi: false, view: 'single',
   panel: api => mediaPanel(api, { title: 'Choose the part to keep', range: true }),
   cta: () => 'Trim video', ctaIcon: 'vTrim', working: 'Trimming your video…', downloadLabel: 'Download video',
@@ -415,7 +492,7 @@ async function contactSheet(shots, w0, h0) {
 }
 const THUMBS = videoTool({
   id: 'video-thumbnail-extractor', slug: 'video-thumbnail-extractor', name: 'Video Thumbnail Extractor',
-  blurb: 'Save sharp still images from any video: pick exact frames, or grab evenly spaced shots in one go.', keywords: 'video thumbnail extractor frame grabber screenshot from video still image youtube thumbnail jpg png', icon: 'vThumb',
+  blurb: 'Save sharp still images from any video: pick exact frames, or grab evenly spaced shots in one go.', keywords: 'video thumbnail extractor extract frames from video video to jpg video to png frame grabber screenshot from video still image youtube thumbnail frame by frame', icon: 'vThumb',
   multi: false, view: 'single',
   panel: api => mediaPanel(api, { title: 'Pick frames (optional)', capture: true, maxCaptures: 50 }),
   cta: s => { const n = thumbTimes(s).length; return n ? `Save ${plural(n, 'image')}` : 'Save images'; }, ctaIcon: 'vThumb', working: 'Saving your images…', downloadLabel: 'Download image',
@@ -493,7 +570,7 @@ export function targetSize(info, o) {
 }
 const RESIZE = videoTool({
   id: 'video-resolution-converter', slug: 'video-resolution-converter', name: 'Video Resolution Converter',
-  blurb: 'Change a video to 4K, 1080p, 720p, 480p or any size, or reshape it for TikTok, Reels and YouTube Shorts.', keywords: 'video resolution converter change video resolution resize video 1080p 720p 4k 480p scale aspect ratio 9:16 tiktok reels', icon: 'vRes',
+  blurb: 'Change a video to 4K, 1080p, 720p, 480p or any size, or reshape it for TikTok, Reels and YouTube Shorts.', keywords: 'video resolution converter change video resolution resize video 1080p 720p 4k 480p 4k to 1080p 1080p to 720p scale aspect ratio 9:16 16:9 1:1 4:5 tiktok reels shorts instagram frame rate fps', icon: 'vRes',
   multi: true, maxFiles: 5, view: 'list', listNote: 'Every video gets the same size and settings.',
   cta: s => `Convert ${plural(s.files.length, 'video')}`, ctaIcon: 'vRes', working: 'Converting your videos…', downloadLabel: 'Download video',
   status: s => { if (!s.files.length) return ''; const t = s.opts.res === 'custom' && !(s.opts.cw > 0 && s.opts.ch > 0) ? null : targetSize(s.files[0].info, s.opts); return t ? `New size: ${dims(t.w, t.h)}` + (s.files.length > 1 ? ' (for the first video)' : '') : ''; },
@@ -502,8 +579,8 @@ const RESIZE = videoTool({
     { key: 'cw', type: 'number', label: 'Width', value: 1280, min: 64, max: 7680, step: 2, suffix: 'px', showIf: o => o.res === 'custom' },
     { key: 'ch', type: 'number', label: 'Height', value: 720, min: 64, max: 4320, step: 2, suffix: 'px', showIf: o => o.res === 'custom' },
     { key: 'shape', type: 'seg', label: 'Shape', value: 'keep', showIf: o => o.res !== 'custom', choices: [
-      { v: 'keep', t: 'Keep original' }, { v: '16:9', t: '16:9', d: 'Widescreen, for YouTube and TVs.' }, { v: '9:16', t: '9:16', d: 'Tall, for TikTok, Reels and YouTube Shorts.' },
-      { v: '1:1', t: '1:1', d: 'Square, for Instagram and Facebook feeds.' }, { v: '4:5', t: '4:5', d: 'Portrait, for Instagram feed posts.' },
+      { v: 'keep', t: 'Keep original' }, { v: '16:9', t: '16:9 YouTube', d: 'Widescreen, for YouTube and TVs.' }, { v: '9:16', t: '9:16 TikTok / Reels', d: 'Tall, for TikTok, Instagram Reels and YouTube Shorts.' },
+      { v: '1:1', t: '1:1 Square', d: 'Square, for Instagram and Facebook feeds.' }, { v: '4:5', t: '4:5 Instagram post', d: 'Portrait, for Instagram feed posts.' },
     ] },
     { key: 'fit', type: 'seg', label: 'When the shape changes', value: 'contain', showIf: o => o.res === 'custom' || o.shape !== 'keep', choices: [
       { v: 'contain', t: 'Fit with bars', d: 'Shows the whole picture and adds black bars where it does not fill the frame.' },
@@ -511,6 +588,7 @@ const RESIZE = videoTool({
       { v: 'fill', t: 'Stretch', d: 'Fills the frame by stretching the picture. People and logos may look squashed.' },
     ] },
     { key: 'up', type: 'check', label: 'Allow making videos larger', value: false, help: 'Off: videos already smaller than the target keep their size, because upscaling adds file size without adding detail.' },
+    { key: 'rfps', type: 'select', label: 'Frame rate', value: 'keep', choices: [{ v: 'keep', t: 'Keep the original' }, { v: '60', t: 'Up to 60 fps' }, { v: '30', t: 'Up to 30 fps' }, { v: '25', t: 'Up to 25 fps' }, { v: '24', t: 'Up to 24 fps (film look)' }], help: 'Only lowers the frame rate. 30 fps suits most social posts and makes smaller files.' },
     { key: 'fmt', type: 'seg', label: 'Format', value: 'mp4', choices: [{ v: 'mp4', t: 'MP4' }, { v: 'webm', t: 'WebM' }] },
     { key: 'quality', type: 'seg', label: 'Quality', value: 'high', choices: [{ v: 'high', t: 'High', d: 'Looks as good as the original at the new size.' }, { v: 'standard', t: 'Standard', d: 'A smaller file with good quality.' }] },
   ],
@@ -527,9 +605,10 @@ const RESIZE = videoTool({
     const custom = o.res === 'custom', fit = custom || o.shape !== 'keep' ? o.fit : 'fill';
     const { ok, notes } = await eachMedia(files, progress, signal, 'Converting', async (f, i, p) => {
       const t = targetSize(f.info, o), codec = await needCodec(M, o.fmt, t.w, t.h);
-      const vb = videoBitrate(t.w, t.h, f.info.fps || 30, o.quality === 'high' ? 1.1 : 0.65);
+      const fps = f.info.fps || 30, outFps = o.rfps && o.rfps !== 'keep' && fps > +o.rfps + 0.5 ? +o.rfps : 0;
+      const vb = videoBitrate(t.w, t.h, outFps || fps, o.quality === 'high' ? 1.1 : 0.65);
       const af = await audioFor(f.info, o.fmt, {});
-      const r = await convert({ file: f.file, out: VIDEO_OUT[o.fmt].make, mime: VIDEO_OUT[o.fmt].mime, video: { width: t.w, height: t.h, fit, codec, quality: Q(M, vb), forceTranscode: true }, audio: af.audio, signal, onProgress: p });
+      const r = await convert({ file: f.file, out: VIDEO_OUT[o.fmt].make, mime: VIDEO_OUT[o.fmt].mime, video: { width: t.w, height: t.h, fit, frameRate: outFps || undefined, codec, quality: Q(M, vb), forceTranscode: true }, audio: af.audio, signal, onProgress: p });
       if (af.note) r.notes.push(af.note);
       const kept = !o.up && t.w === even(f.info.w) && t.h === even(f.info.h) && o.shape === 'keep' && !custom;
       return { f, blob: r.blob, t, notes: r.notes, kept };

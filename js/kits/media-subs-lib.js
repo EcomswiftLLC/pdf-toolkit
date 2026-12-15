@@ -800,10 +800,28 @@ function assToText(s) {
 const vttToText = s => unescapeXml(s.replace(/<(\/?)([a-z]+|\d[\d:.]*)(?:[.\s][^>]*)?>/gi,
   (m, sl, tag) => (/^[ibu]$/i.test(tag) ? `<${sl}${tag.toLowerCase()}>` : ''))).trim();
 
-function cleanText(text, strip, merge) {
+// Hearing-impaired (SDH) notes: [music], (laughs), ♪ lyrics ♪ and SPEAKER: labels at the start of a line.
+export function removeSdh(line) {
+  let t = line.replace(/\[[^\]]*\]/g, '').replace(/\([^)]*\)/g, '').replace(/♪[^♪]*♪/g, '').replace(/[♪♫#]+/g, '');
+  t = t.replace(/^(\s*(?:<[ibu]>)?\s*-?\s*)[A-Z][A-Z0-9 .'&-]{0,30}:\s*/, '$1');
+  t = t.replace(/\s{2,}/g, ' ').replace(/\s+([,.!?…])/g, '$1').trim();
+  return /^(?:<\/?[ibu]>|[-–—\s.,…])*$/i.test(t) ? '' : t;
+}
+// SHOUTED CAPS LINES become sentence case; lines with any lower-case letters are left alone.
+export function fixCaps(line) {
+  const plain = line.replace(/<[^>]*>/g, '');
+  if (!/[A-Z]{2}/.test(plain) || /[a-z]/.test(plain)) return line;
+  return line.replace(/(<[^>]*>)|([^<]+)/g, (m, tag, txt) => tag || txt.toLowerCase())
+    .replace(/(^|[.!?…]\s+|^-\s*|^<[ibu]>\s*)([a-z])/g, (m, a, b) => a + b.toUpperCase())
+    .replace(/\bi\b/g, 'I').replace(/\bi'(m|ll|ve|d)\b/g, "I'$1");
+}
+function cleanText(text, strip, merge, sdh = false, caps = false) {
   let t = assToText(text || '');
   if (strip) t = t.replace(/<\/?[a-z][^>]*>/gi, '');
-  const lines = t.split('\n').map(l => l.trim()).filter(Boolean);
+  let lines = t.split('\n').map(l => l.trim());
+  if (sdh) lines = lines.map(removeSdh);
+  if (caps) lines = lines.map(fixCaps);
+  lines = lines.filter(Boolean);
   return merge ? lines.join(' ').replace(/\s+/g, ' ') : lines.join('\n');
 }
 
@@ -835,13 +853,13 @@ const ASS_DEFAULT_HEADER = [
 
 // ---------- writer ----------
 export function formatSubtitles(track, format, opts = {}) {
-  const { shift = 0, stripTags = false, mergeLines = false, timeScale = 1, timestamps = false } = opts;
+  const { shift = 0, stripTags = false, mergeLines = false, timeScale = 1, timestamps = false, sdh = false, caps = false } = opts;
   const cues = [];
   for (const c of track?.cues || []) {
     let start = c.start * timeScale + shift, end = (c.end ?? c.start + 3) * timeScale + shift;
     if (!(end > 0) || !isFinite(start)) continue;
     start = Math.max(0, start);
-    const text = cleanText(c.text, stripTags, mergeLines);
+    const text = cleanText(c.text, stripTags, mergeLines, sdh, caps);
     if (!text) continue;
     cues.push({ start, end: Math.max(end, start + 0.01), text, ass: c.ass, settings: c.settings });
   }
@@ -861,7 +879,7 @@ export function formatSubtitles(track, format, opts = {}) {
     const first = /\[V4 Styles\]/i.test(header) ? 'Marked' : 'Layer';
     const lines = cues.map(c => {
       let f;
-      if (own && c.ass) {
+      if (own && c.ass && !sdh && !caps) {
         let t = c.ass.text;
         if (stripTags) t = t.replace(/\{[^}]*\}/g, '');
         if (mergeLines) t = t.replace(/\s*\\[Nn]\s*/g, ' ');
@@ -878,7 +896,7 @@ export function formatSubtitles(track, format, opts = {}) {
     const out = [];
     let prev = null;
     for (const c of cues) {
-      const line = cleanText(c.text, true, true);
+      const line = cleanText(c.text, true, true, sdh, caps);
       if (!line || line === prev) continue;
       prev = line;
       const s = Math.floor(c.start);

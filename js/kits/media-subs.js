@@ -55,7 +55,7 @@ function trackPanel(api) {
 
 const SUBS = {
   id: 'subtitle-extractor', slug: 'subtitle-extractor', name: 'Subtitle Extractor',
-  blurb: 'Pull the subtitles out of MKV, MP4 and WebM videos and save them as SRT, VTT, ASS or a text transcript.', keywords: 'subtitle extractor extract subtitles from mkv mp4 srt vtt ass captions rip subtitles download subtitles transcript', icon: 'vSubs',
+  blurb: 'Pull the subtitles out of MKV, MP4 and WebM videos as SRT, VTT, ASS or text, and clean them up.', keywords: 'subtitle extractor extract subtitles from mkv mkv to srt extract srt from mp4 embedded subtitles vtt ass captions rip subtitles remove sdh transcript', icon: 'vSubs',
   accept: 'media', pickAccept: PICK, hint: 'MKV, MP4, MOV or WebM videos, or SRT, VTT and ASS files', noun: 'file', nouns: 'files', nounOne: 'file',
   maxBytes: 20 * 1024 ** 3, maxTotal: 20 * 1024 ** 3, multi: false, view: 'single', reorder: false, admit,
   panel: trackPanel,
@@ -70,6 +70,8 @@ const SUBS = {
     ] },
     { key: 'shift', type: 'number', label: 'Shift timing (optional)', value: '', min: -3600, max: 3600, step: 0.1, suffix: 'seconds', placeholder: '0', help: 'Fix subtitles that show too early or too late. Use a positive number to show them later, a negative number to show them earlier.' },
     { key: 'strip', type: 'check', label: 'Remove styling', value: false, showIf: o => o.fmt !== 'ass', help: 'Removes italics, colours and position tags, leaving plain text.' },
+    { key: 'sdh', type: 'check', label: 'Remove hearing-impaired notes', value: false, help: 'Takes out [music], (laughs), ♪ lyrics ♪ and speaker names like JOHN: so only the spoken words stay.' },
+    { key: 'caps', type: 'check', label: 'Fix ALL-CAPS lines', value: false, help: 'Turns lines written in capitals into normal sentence case.' },
     { key: 'stamps', type: 'check', label: 'Include times', value: false, showIf: o => o.fmt === 'txt', help: 'Puts the start time in front of each line.' },
     { key: 'merge', type: 'check', label: 'Join lines into paragraphs', value: true, showIf: o => o.fmt === 'txt' },
   ],
@@ -82,7 +84,7 @@ const SUBS = {
     const f = files[0], base = baseName(f.name), used = new Set(), outputs = [];
     for (const i of [...ext.sel].sort((a, b) => a - b)) {
       const t = f.tracks[i];
-      const text = formatSubtitles(t, o.fmt, { shift: Number(o.shift) || 0, stripTags: o.fmt !== 'ass' && !!o.strip, mergeLines: o.fmt === 'txt' && !!o.merge, timestamps: o.fmt === 'txt' && !!o.stamps });
+      const text = formatSubtitles(t, o.fmt, { shift: Number(o.shift) || 0, stripTags: o.fmt !== 'ass' && !!o.strip, mergeLines: o.fmt === 'txt' && !!o.merge, timestamps: o.fmt === 'txt' && !!o.stamps, sdh: !!o.sdh, caps: !!o.caps });
       let tag = (t.language && t.language !== 'und' ? t.language : '') || (ext.sel.size > 1 ? `track${i + 1}` : '');
       if (t.forced) tag += (tag ? '.' : '') + 'forced';
       let name = `${base}${tag ? '.' + tag : ''}.${SUB_EXT[o.fmt]}`, k = 1;

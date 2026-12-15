@@ -266,6 +266,31 @@ export async function* pcm({ file, start = 0, end = Infinity, signal }) {
 }
 
 // Fits a chunk to the wanted channel count: down-mixes 5.1 properly, duplicates mono, keeps stereo.
+// Several parts of one file played back to back (for "remove the middle"). Short fades at each join stop clicks.
+// Yields the same chunks as pcm(), with t counting the time kept so far.
+export async function* pcmRanges({ file, ranges, signal, fadeMs = 12 }) {
+  let kept = 0;
+  for (let i = 0; i < ranges.length; i++) {
+    const [a, b] = ranges[i]; if (!(b > a)) continue;
+    let held = null, head = i > 0, sr = 0;
+    for await (const r of pcm({ file, start: a, end: b, signal })) {
+      sr = r.sampleRate;
+      if (head) { fadeEdge(r.chans, Math.round(sr * fadeMs / 1000), true); head = false; }
+      if (held) { yield { ...held, t: kept }; kept += held.chans[0].length / held.sampleRate; }
+      held = r;
+    }
+    if (held) {
+      if (i < ranges.length - 1) fadeEdge(held.chans, Math.round(sr * fadeMs / 1000), false);
+      yield { ...held, t: kept }; kept += held.chans[0].length / held.sampleRate;
+    }
+  }
+}
+function fadeEdge(chans, n, atStart) {
+  for (const c of chans) {
+    const len = c.length, m = Math.min(n, len);
+    for (let k = 0; k < m; k++) { const g = Math.sin((k / m) * Math.PI / 2); c[atStart ? k : len - 1 - k] *= g; }
+  }
+}
 export function remix(chans, want) {
   const n = chans.length;
   if (!want || want === n) return chans;
@@ -318,13 +343,18 @@ export async function audioWriter({ fmt, sampleRate, channels, bitrate, tags }) 
     cancel: () => output.cancel().catch(() => {}),
   };
 }
-const flacTags = tags => (tags && tags.title ? { TITLE: tags.title } : undefined);
+const flacTags = tags => {
+  if (!tags) return undefined;
+  const t = {}; for (const [k, v] of [['TITLE', tags.title], ['ARTIST', tags.artist], ['ALBUM', tags.album], ['DATE', tags.date && String(tags.date.getFullYear ? tags.date.getFullYear() : tags.date)], ['GENRE', tags.genre]]) if (v) t[k] = v;
+  return Object.keys(t).length ? t : undefined;
+};
 
 // The whole audio job: decode -> remix -> resample -> stages (DSP objects with push/flush) -> encode.
 // stages: (sampleRate, channels) => [ { push(chans) -> chans, flush() -> chans } ]
-export async function audioJob({ file, start = 0, end = Infinity, fmt, bitrate, channels, sampleRate, stages, signal, onProgress, total, tags }) {
+export async function audioJob({ file, start = 0, end = Infinity, ranges, fmt, bitrate, channels, sampleRate, stages, signal, onProgress, total, tags }) {
   try {
-    const it = pcm({ file, start, end, signal });
+    const it = ranges ? pcmRanges({ file, ranges, signal }) : pcm({ file, start, end, signal });
+    if (ranges) start = 0;
     let first = await it.next();
     if (first.done) throw new AppError('empty', 'There is no sound in the part you chose.');
     const inRate = first.value.sampleRate, inCh = first.value.chans.length;

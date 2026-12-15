@@ -142,6 +142,18 @@ export function mediaPanel(api, o = {}) {
 
   const seek = t => { try { media.currentTime = clamp(t, 0, D); } catch (e) { /* ignore */ } };
 
+  // ----- frame-by-frame stepping (video only), for picking an exact start, end or still
+  if (isVideo && (o.range || o.capture)) {
+    const fd = 1 / ((f.info && f.info.fps) || 30);
+    const stepBtn = (t, d, label) => h('button', { class: 'btn btn-quiet btn-sm', type: 'button', 'aria-label': label, onclick: () => { media.pause(); seek((media.currentTime || 0) + d); } }, t);
+    const now = h('output', { class: 'media-len', 'aria-live': 'off' }, fmtTime(0, true));
+    media.addEventListener('timeupdate', () => { now.textContent = fmtTime(media.currentTime || 0, true); });
+    media.addEventListener('seeked', () => { now.textContent = fmtTime(media.currentTime || 0, true); });
+    el.append(h('div', { class: 'media-bar media-step' },
+      stepBtn('−1 s', -1, 'Back 1 second'), stepBtn('◀ 1 frame', -fd, 'Back 1 frame'),
+      stepBtn('1 frame ▶', fd, 'Forward 1 frame'), stepBtn('+1 s', 1, 'Forward 1 second'), now));
+  }
+
   // ----- exact times
   let syncInputs = () => {};
   if (o.range) {
