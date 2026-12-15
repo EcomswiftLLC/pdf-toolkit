@@ -10,7 +10,8 @@ import K_IMAGE from '../css/kit-image.css';
 import K_TEXT from '../css/kit-text.css';
 import K_CALC from '../css/kit-calc.css';
 import K_QR from '../css/kit-qr.css';
-const KIT_CSS = [LIVE_CSS, K_IMAGE, K_TEXT, K_CALC, K_QR].join(String.fromCharCode(10));
+import K_MEDIA from '../css/kit-media.css';
+const KIT_CSS = [LIVE_CSS, K_IMAGE, K_TEXT, K_CALC, K_QR, K_MEDIA].join(String.fromCharCode(10));
 
 const BASE = new URL('../', import.meta.url).href;
 let cssPromise, libsPromise;

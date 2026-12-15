@@ -14,16 +14,21 @@ let uid = 0;
 //   autoRun          - run as soon as a file is added
 //   onOpt(S, key)    - called when an option changes
 //   option types     - seg, check, select, text, number (+suffix), range (+format), color
-//   result           - { stats:[{label,value}], panel: Node, noDownload, again } and per output { preview, chip, note }
+//   result           - { stats:[{label,value}], panel: Node, noDownload, again } and per output { preview, chip, note, lead }
+//   admit(file)      - async, for non-image files (video, audio, subtitles): returns the file record or throws AppError.
+//                      Records may carry thumb (image URL), badge (short label) and metaText (the file row line).
+//   noun, nounOne, maxTotal - wording ("videos", "video") and the combined size limit for the whole list
 export function mountTool(root, tool, ctx = {}) {
   const isPdf = tool.accept === 'pdf';
+  const NOUNS = isPdf ? 'PDFs' : (tool.nouns || (tool.multi && tool.noun) || 'images'), NOUN1 = isPdf ? 'PDF' : (tool.nounOne || (!tool.multi && tool.noun) || 'image');
+  const maxTotal = tool.maxTotal || MAX_TOTAL;
   const S = { files: [], opts: {}, pages: [], phase: 'empty', ac: null, doc: null, baseName: 'document', ext: {} };
   for (const o of tool.options || []) S.opts[o.key] = o.value;
 
   const alerts = h('div', { class: 'alerts' });
   const stage = h('div', { class: 'stage' });
   root.replaceChildren(alerts, stage);
-  const input = h('input', { type: 'file', style: 'display:none', accept: isPdf ? '.pdf,application/pdf' : (tool.pickAccept || IMG_ACCEPT), multiple: !!tool.multi, 'aria-label': isPdf ? 'Choose PDF' : 'Choose images' });
+  const input = h('input', { type: 'file', style: 'display:none', accept: isPdf ? '.pdf,application/pdf' : (tool.pickAccept || IMG_ACCEPT), multiple: !!tool.multi, 'aria-label': `Choose ${tool.multi ? NOUNS : NOUN1}` });
   root.append(input);
   input.addEventListener('change', () => { const f = [...input.files]; input.value = ''; addFiles(f); });
   const pick = () => input.click();
@@ -51,15 +56,15 @@ export function mountTool(root, tool, ctx = {}) {
     let incoming = [...list];
     if (!incoming.length) return;
     const problems = []; const good = [];
-    if (!tool.multi && incoming.length > 1) { problems.push(`This tool works on one ${isPdf ? 'PDF' : 'image'} at a time, so only "${incoming[0].name}" was used.`); incoming = [incoming[0]]; }
+    if (!tool.multi && incoming.length > 1) { problems.push(`This tool works on one ${NOUN1} at a time, so only "${incoming[0].name}" was used.`); incoming = [incoming[0]]; }
     const cap = tool.multi ? (tool.maxFiles || (isPdf ? LIMITS.maxFiles : LIMITS.maxImages)) : 1;
     let total = S.files.reduce((n, f) => n + f.size, 0);
     const wasEmpty = !S.files.length;
     setBusyNote('Reading files…');
     for (const f of incoming) {
-      if (tool.multi && S.files.length + good.length >= cap) { problems.push(`The limit is ${cap} ${isPdf ? 'PDFs' : 'images'} at once. "${f.name}" and any files after it were skipped.`); break; }
+      if (tool.multi && S.files.length + good.length >= cap) { problems.push(`The limit is ${cap} ${NOUNS} at once. "${f.name}" and any files after it were skipped.`); break; }
       if (!f.size) { problems.push(`"${f.name}" is empty.`); continue; }
-      if (total + f.size > MAX_TOTAL) { problems.push(`"${f.name}" was skipped: the combined size is limited to ${fmtBytes(MAX_TOTAL)}.`); continue; }
+      if (total + f.size > maxTotal) { problems.push(`"${f.name}" was skipped: the combined size is limited to ${fmtBytes(maxTotal)}.`); continue; }
       try {
         if (isPdf) {
           if (f.size > LIMITS.maxBytes) throw new AppError('size', `is ${fmtBytes(f.size)}. The limit is ${fmtBytes(LIMITS.maxBytes)} per PDF.`);
@@ -70,6 +75,11 @@ export function mountTool(root, tool, ctx = {}) {
           if (!n) throw new AppError('empty', 'has no pages.');
           if (n > LIMITS.maxPages) throw new AppError('pages', `has ${n} pages. The limit is ${LIMITS.maxPages} pages per PDF.`);
           good.push({ id: ++uid, name: f.name, size: f.size, bytes, pageCount: n });
+        } else if (tool.admit) {
+          const rec = await tool.admit(f);
+          rec.id = ++uid; rec.name = rec.name || f.name; rec.size = f.size; rec.file = rec.file || f;
+          if (tool.inspect) { try { rec.extra = await tool.inspect(rec); } catch (e) { rec.extra = ''; } }
+          good.push(rec);
         } else {
           const t = await sniff(f);
           if (t === 'heic') throw new AppError('type', 'is a HEIC photo, which browsers cannot read yet. Export it as JPG or PNG, then try again.');
@@ -99,7 +109,7 @@ export function mountTool(root, tool, ctx = {}) {
     if (good.length) announce(`${plural(good.length, 'file')} added.`);
     if (tool.autoRun && good.length && !isPdf) run();
   }
-  function revoke(files) { files.forEach(f => f.url && URL.revokeObjectURL(f.url)); }
+  function revoke(files) { files.forEach(f => { if (f.url) URL.revokeObjectURL(f.url); if (f.thumb && f.thumb.startsWith('blob:')) URL.revokeObjectURL(f.thumb); if (f.dispose) f.dispose(); }); }
   let busyNote;
   function setBusyNote(t) { clearBusyNote(); busyNote = h('div', { class: 'alert info', role: 'status' }, h('span', { class: 'spin' }), t); alerts.append(busyNote); }
   function clearBusyNote() { if (busyNote) { busyNote.remove(); busyNote = null; } }
@@ -107,12 +117,12 @@ export function mountTool(root, tool, ctx = {}) {
   // ---------- empty state ----------
   function drawEmpty() {
     S.phase = 'empty';
-    const noun = isPdf ? (tool.multi ? 'PDFs' : 'PDF') : (tool.noun || (tool.multi ? 'images' : 'image'));
+    const noun = tool.multi ? NOUNS : NOUN1;
     const sheet = h('div', { class: 'sheet' },
       h('div', { class: 'ic' }, icon('upload')),
       h('h2', {}, `Drop your ${noun} here`),
       h('p', { class: 'hint' }, isPdf ? `or choose ${tool.multi ? 'files' : 'a file'} from your device. Up to ${fmtBytes(LIMITS.maxBytes)} and ${LIMITS.maxPages} pages per PDF.`
-        : `or choose ${tool.multi ? 'files' : 'a file'} from your device. ${tool.hint || 'JPG, PNG, WebP, GIF or BMP'}, up to ${fmtBytes(LIMITS.maxImageBytes)} each${tool.multi && tool.maxFiles ? `, ${tool.maxFiles} at a time` : ''}.`),
+        : `or choose ${tool.multi ? 'files' : 'a file'} from your device. ${tool.hint || 'JPG, PNG, WebP, GIF or BMP'}, up to ${fmtBytes(tool.maxBytes || LIMITS.maxImageBytes)} ${tool.multi ? 'each' : ''}${tool.multi && tool.maxFiles ? `, ${tool.maxFiles} at a time` : ''}.`.replace(' .', '.')),
       h('button', { class: 'btn btn-primary', type: 'button', onclick: pick }, icon('upload'), `Choose ${noun}`),
       h('p', { class: 'privacy' }, icon('shield'), 'Processed in your browser. Your files are never uploaded.'));
     for (const ev of ['dragenter', 'dragover']) sheet.addEventListener(ev, e => { e.preventDefault(); sheet.classList.add('over'); });
@@ -140,13 +150,13 @@ export function mountTool(root, tool, ctx = {}) {
     refresh();
   }
   function refresh() {
-    if (S.phase !== 'ready') return;
+    if (S.phase !== 'ready' || !ctaBtn || !statusEl) return; // a tool panel may ask for a refresh while it is still being built
     const label = typeof tool.cta === 'function' ? tool.cta(S) : tool.cta;
     ctaBtn.replaceChildren(icon(tool.ctaIcon || 'check'), label);
     statusEl.textContent = tool.status ? tool.status(S) : '';
     if (optsEl) updateOptionVisibility();
     if (panelApi && panelApi.update) panelApi.update(S);
-    if (countEl && tool.view === 'list') countEl.textContent = `Your ${isPdf ? 'PDFs' : 'images'} (${S.files.length})`;
+    if (countEl && tool.view === 'list') countEl.textContent = `Your ${NOUNS} (${S.files.length})`;
   }
   function reset() {
     revoke(S.files); S.files = []; S.pages = []; S.doc = null; S.ext = {}; panelApi = null; clearAlerts();
@@ -171,7 +181,7 @@ export function mountTool(root, tool, ctx = {}) {
   function renderList(focusId, focusDir) {
     listEl.replaceChildren(...S.files.map((f, i) => {
       const last = i === S.files.length - 1;
-      const lead = f.url ? h('img', { class: 'thumb', src: f.url, alt: '' }) : h('div', { class: 'fi' }, 'PDF');
+      const lead = leadFor(f);
       const meta = isPdf ? `${plural(f.pageCount, 'page')} · ${fmtBytes(f.size)}` : imgMeta(f);
       const canMove = tool.reorder !== false;
       const li = h('li', { class: 'file', draggable: canMove && S.files.length > 1 ? 'true' : false },
@@ -189,8 +199,14 @@ export function mountTool(root, tool, ctx = {}) {
     }));
     if (focusId) { const b = listEl.querySelector(`[data-id="${focusId}"][data-dir="${focusDir}"]:not([disabled])`) || listEl.querySelector(`[data-id="${focusId}"]:not([disabled])`); if (b) b.focus(); }
   }
+  function leadFor(f) {
+    if (f.thumb) return h('img', { class: 'thumb', src: f.thumb, alt: '' });
+    if (f.url && !tool.admit) return h('img', { class: 'thumb', src: f.url, alt: '' });
+    return h('div', { class: 'fi' }, f.badge || 'PDF');
+  }
   // "1600 × 1200 · JPG · 245 KB" (+ what the tool found out about the file)
   function imgMeta(f) {
+    if (f.metaText) return [f.metaText, f.extra].filter(Boolean).join(' · ');
     const parts = [];
     if (f.w && f.h) parts.push(dims(f.w, f.h));
     parts.push(TYPE_LABEL[f.type] || '', fmtBytes(f.size));
@@ -215,7 +231,7 @@ export function mountTool(root, tool, ctx = {}) {
     const f = S.files[0];
     return h('section', { class: 'card panel', 'aria-label': 'Selected file' },
       h('div', { class: 'file' },
-        isPdf ? h('div', { class: 'fi' }, 'PDF') : h('img', { class: 'thumb', src: f.url, alt: '' }),
+        isPdf ? h('div', { class: 'fi' }, 'PDF') : leadFor(f),
         h('div', { style: 'min-width:0' }, h('div', { class: 'fn' }, f.name), h('div', { class: 'fm' }, isPdf ? `${plural(f.pageCount, 'page')} · ${fmtBytes(f.size)}` : imgMeta(f))),
         h('div', { class: 'fa' }, h('button', { class: 'btn btn-quiet btn-sm', type: 'button', onclick: pick }, 'Change file'))));
   }
@@ -422,8 +438,8 @@ export function mountTool(root, tool, ctx = {}) {
       drawReady();
       let msg;
       if (e instanceof AppError) msg = e.message;
-      else if (e instanceof RangeError || /memory|allocation/i.test(String(e && e.message))) msg = isPdf ? 'The browser ran out of memory. Try a smaller file, fewer pages, or a lower quality setting.' : 'The browser ran out of memory. Try a smaller image, fewer images at once, or a lower quality setting.';
-      else msg = isPdf ? 'Something went wrong while processing this file. Try again, or try a different file. If it keeps happening, the PDF may be damaged.' : 'Something went wrong while processing this image. Try again, or try a different image. If it keeps happening, the file may be damaged.';
+      else if (e instanceof RangeError || /memory|allocation/i.test(String(e && e.message))) msg = isPdf ? 'The browser ran out of memory. Try a smaller file, fewer pages, or a lower quality setting.' : `The browser ran out of memory. Try a smaller ${NOUN1}, fewer ${NOUNS} at once, or a lower quality setting.`;
+      else msg = isPdf ? 'Something went wrong while processing this file. Try again, or try a different file. If it keeps happening, the PDF may be damaged.' : `Something went wrong while processing this ${NOUN1}. Try again, or try a different ${NOUN1}. If it keeps happening, the file may be damaged.`;
       emit('run_error', { tool: tool.id, code: (e && e.code) || 'unknown' });
       showAlert('err', msg, true);
       if (!(e instanceof AppError)) console.error(e);
@@ -434,6 +450,7 @@ export function mountTool(root, tool, ctx = {}) {
   function drawDone(res) {
     S.phase = 'done';
     const outs = res.outputs || [];
+    { const seen = new Set(); for (const o of outs) { let n = o.name, k = 1; while (seen.has(n.toLowerCase())) n = o.name.replace(/(\.[^.]+)?$/, m => ` (${++k})${m}`); seen.add(n.toLowerCase()); o.name = n; } } // two inputs with the same base name
     const urls = [];
     const mkUrl = o => { if (!o._url) { o._url = URL.createObjectURL(o.blob); urls.push(o._url); } return o._url; };
     const multi = outs.length > 1;
@@ -442,7 +459,7 @@ export function mountTool(root, tool, ctx = {}) {
     const rowFor = o => {
       if (!rich) return h('li', { class: 'out' }, h('div', { class: 'fi', style: 'width:36px;height:36px;border-radius:9px;background:var(--blue-t);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:10px' }, (o.name.split('.').pop() || '').toUpperCase().slice(0, 4)),
         h('span', { class: 'fn' }, o.name), h('span', { class: 'fm' }, o.meta || fmtBytes(o.blob.size)), multi ? dl(o, 'btn btn-quiet btn-sm') : null);
-      const lead = o.preview ? h('img', { class: 'thumb', src: mkUrl(o), alt: '' }) : h('div', { class: 'fi' }, (o.name.split('.').pop() || '').toUpperCase().slice(0, 4));
+      const lead = o.lead ? o.lead : o.preview ? h('img', { class: 'thumb', src: mkUrl(o), alt: '' }) : h('div', { class: 'fi' }, (o.name.split('.').pop() || '').toUpperCase().slice(0, 4));
       return h('li', { class: 'out rich' }, lead,
         h('div', { class: 'ob' }, h('div', { class: 'fn' }, o.name), h('div', { class: 'fm' }, o.meta || fmtBytes(o.blob.size), o.chip ? h('span', { class: 'chip' + (o.chipKind ? ' ' + o.chipKind : '') }, o.chip) : null), o.note ? h('p', { class: 'onote' }, o.note) : null),
         multi ? dl(o, 'btn btn-quiet btn-sm') : null);

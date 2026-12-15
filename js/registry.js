@@ -3,11 +3,13 @@ import { IMAGE_TOOLS } from './kits/image.js';
 import { TEXT_TOOLS } from './kits/text.js';
 import { CALC_TOOLS } from './kits/calc.js';
 import { QR_TOOLS } from './kits/qr.js';
+import { MEDIA_TOOLS } from './kits/media.js';
 
 // label = the category chip and the data-cat value on cards
 export const KITS = [
   { id: 'image', label: 'Images', title: 'Image tools', tools: IMAGE_TOOLS },
   { id: 'qr', label: 'QR codes', title: 'QR code tools', tools: QR_TOOLS },
+  { id: 'media', label: 'Video & audio', title: 'Video and audio tools', tools: MEDIA_TOOLS },
   { id: 'text', label: 'Text', title: 'Text tools', tools: TEXT_TOOLS },
   { id: 'calc', label: 'Calculators', title: 'Calculators', tools: CALC_TOOLS },
 ];
