@@ -6,7 +6,7 @@ const common = { entryPoints: ['js/element.js'], bundle: true, minify: true, for
 // In the PDF-only build the kit registry and the kit stylesheets are replaced by empty stand-ins.
 const noKits = { name: 'no-kits', setup(b) {
   b.onResolve({ filter: /\/registry\.js$/ }, () => ({ path: 'registry-stub', namespace: 'stub' }));
-  b.onResolve({ filter: /kit-[a-z]+\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
+  b.onResolve({ filter: /kit-[a-z-]+\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
   b.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({ contents: 'export const KITS = [], KIT_TOOLS = [];', loader: 'js' }));
   b.onLoad({ filter: /.*/, namespace: 'stubcss' }, () => ({ contents: '', loader: 'text' }));
 } };

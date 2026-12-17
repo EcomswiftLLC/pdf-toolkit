@@ -4,9 +4,11 @@ import { TEXT_TOOLS } from './kits/text.js';
 import { CALC_TOOLS } from './kits/calc.js';
 import { QR_TOOLS } from './kits/qr.js';
 import { MEDIA_TOOLS } from './kits/media.js';
+import { SHOPIFY_TOOLS } from './kits/shopify.js';
 
 // label = the category chip and the data-cat value on cards
 export const KITS = [
+  { id: 'shopify', label: 'Shopify', title: 'Shopify tools', tools: SHOPIFY_TOOLS },
   { id: 'image', label: 'Images', title: 'Image tools', tools: IMAGE_TOOLS },
   { id: 'qr', label: 'QR codes', title: 'QR code tools', tools: QR_TOOLS },
   { id: 'media', label: 'Video & audio', title: 'Video and audio tools', tools: MEDIA_TOOLS },

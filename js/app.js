@@ -26,19 +26,19 @@ function card(t, soon) {
   return h('li', {}, h('a', { class: 'tcard', 'data-cat': t.category, href: href(t), ...linkAttrs }, ...kids, h('span', { class: 'go' }, 'Open tool', icon('right'))));
 }
 
-function trust(all) {
+function trust(all, custom) {
   return h('div', { class: 'trust' },
-    h('span', {}, icon('shield'), all ? 'Runs in your browser, nothing is uploaded' : 'Processed in your browser, never uploaded'),
+    h('span', {}, icon('shield'), custom || (all ? 'Runs in your browser, nothing is uploaded' : 'Processed in your browser, never uploaded')),
     h('span', {}, icon('check'), 'No sign-up needed'),
     h('span', {}, icon('check'), 'Free to use'));
 }
 
 function hubAllKits() {
   if (!native) document.title = 'Free online tools';
-  $('#head').replaceChildren(h('h1', {}, 'Free online tools'), h('p', { class: 'lede' }, 'Merge PDFs, compress images, make QR codes, clean up text and run quick calculations right in your browser. Nothing is uploaded and there is no sign-up.'));
+  $('#head').replaceChildren(h('h1', {}, 'Free online tools'), h('p', { class: 'lede' }, 'Check any Shopify store, merge PDFs, compress images, make QR codes, clean up text and run quick calculations. Files stay in your browser and there is no sign-up.'));
   let cat = 'All', term = '';
   // The PDF tools lead the list; they are not part of KITS (the PDF-only bundle has no kits), so the hub adds them here.
-  const ALL = [{ id: 'pdf', label: 'PDF', title: 'PDF tools', tools: TOOLS }, ...KITS];
+  const ALL = [...KITS.filter(k => k.id === 'shopify'), { id: 'pdf', label: 'PDF', title: 'PDF tools', tools: TOOLS }, ...KITS.filter(k => k.id !== 'shopify')]; // the newest, most searched kit leads
   try { const k = new URLSearchParams(location.search).get('kit'); const f = ALL.find(x => x.id === k); if (f) cat = f.label; } catch (e) { /* optional */ }
   const sections = h('div', {});
   const input = h('input', { type: 'search', id: 'q', placeholder: 'Search tools', autocomplete: 'off', 'aria-label': 'Search tools' });
@@ -60,7 +60,7 @@ function hubAllKits() {
   });
   input.addEventListener('input', () => { term = input.value.trim().toLowerCase(); draw(); });
   $('#main').replaceChildren(h('div', { class: 'hub-top' }, h('div', { class: 'search' }, icon('search'), input), cats), sections);
-  $('#trust').replaceChildren(trust(true));
+  $('#trust').replaceChildren(trust(true, 'Most tools run in your browser. The Shopify checkers send only the web address you type.'));
   draw();
 }
 
@@ -98,7 +98,7 @@ function toolPage(t) {
     h('p', { class: 'crumbs' }, h('a', { href: hubHref(), ...linkAttrs }, hubName), ' / ', t.name),
     h('h1', {}, t.name), h('p', { class: 'lede' }, t.blurb));
   if (live) mountLive($('#main'), t); else mountTool($('#main'), t, { embed });
-  $('#trust').replaceChildren(trust(!!t.kit));
+  $('#trust').replaceChildren(trust(!!t.kit, t.trust));
   if (!embed) {
     const rel = t.kit ? KIT_TOOLS.filter(x => x !== t && x.kit === t.kit).slice(0, 4) : TOOLS.filter(x => x !== t && (x.category === t.category || ['merge', 'compress', 'split'].includes(x.id))).slice(0, 4);
     $('#related').replaceChildren(h('section', { class: 'related' }, h('h2', {}, t.kit ? 'More free tools' : 'More PDF tools'), h('ul', { class: 'tgrid', style: 'margin-top:12px' }, rel.map(x => card(x)))));
