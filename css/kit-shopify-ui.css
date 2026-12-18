@@ -23,11 +23,6 @@
 .shopify-tool .sh-form .btn-primary:hover{background:#242E66}
 .shopify-tool .sh-form .btn-primary:focus-visible{outline:3px solid #4558E8;outline-offset:2px}
 .shopify-tool .sh-form .btn-primary[disabled]{background:#C9D0E6;color:#4A5372}
-.shopify-tool .sh-chips{margin-top:10px;gap:6px}
-.shopify-tool .sh-chips-l{color:#59627F;font-size:13px}
-.shopify-tool .sh-chip{min-height:34px;padding:0 12px;font-size:13.5px;background:#fff;border:1px solid #D5DCEE;color:#0F1535;border-radius:999px;transition:border-color .12s,color .12s}
-.shopify-tool .sh-chip:hover{border-color:#4558E8;color:#4558E8}
-.shopify-tool .sh-chip:focus-visible{outline:3px solid #4558E8;outline-offset:1px}
 .shopify-tool .sh-form .seg{gap:6px}
 .shopify-tool .sh-form .seg span{min-height:38px;background:#fff;border-color:#D5DCEE;color:#0F1535}
 .shopify-tool .sh-form .seg input:checked+span{background:#0F1535;color:#fff;border-color:#0F1535;box-shadow:none}
@@ -77,31 +72,48 @@
 /* tables with three columns or fewer wrap instead of clipping */
 .shopify-tool .sh-tbl .dt:not(:has(th:nth-child(4))) :is(th,td){white-space:normal;padding:8px 10px;overflow-wrap:anywhere}
 
-/* ---- recommendations: one slim row per card, text left, buttons right ---- */
-.shopify-tool .sh-cta-stack{grid-template-columns:1fr;gap:8px;margin-top:4px}
-.shopify-tool .sh-cta-stack>.sh-disc{margin:2px 2px 0;font-size:12px;line-height:1.5;color:#59627F}
-.shopify-tool .sh-cta{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:14px 18px;border-radius:14px;box-shadow:none;background:#fff;border:1px solid #E3E8F4;border-left:3px solid #4558E8}
-.shopify-tool .sh-cta-t{flex:1 1 320px;min-width:0}
-.shopify-tool .sh-cta h2{font-size:15px;letter-spacing:-.005em}
-.shopify-tool .sh-cta p{margin-top:3px;font-size:13.5px;line-height:1.5;color:#4A5372}
-.shopify-tool .sh-cta-a{flex:none;gap:8px}
-.shopify-tool .sh-cta-a .btn{min-height:40px;padding:0 16px;font-size:14px;border-radius:10px}
-.shopify-tool .sh-cta .btn-primary{background:#4558E8;color:#fff;border:0;box-shadow:none;transition:background-color .12s}
-.shopify-tool .sh-cta .btn-primary:hover{background:#3345CC}
-.shopify-tool .sh-cta .btn-quiet{background:#fff;border:1px solid #CBD3E8;color:#0F1535}
-.shopify-tool .sh-cta .btn-quiet:hover{border-color:#4558E8;color:#4558E8}
-.shopify-tool .sh-cta-sleek{border-left-color:#1E8F63}
-.shopify-tool .sh-cta-sqsp{border-left-color:#0F1535}
-.shopify-tool .sh-cta-svc{border-left-color:#B7791F}
-.shopify-tool .sh-cta-wix{border-left-color:#116DFF}
+/* ---- recommendations: sleek cards with an icon tile; the services card is a dark band ---- */
+:is(.shopify-tool,.shc-tool) .sh-cta-stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;margin-top:4px}
+:is(.shopify-tool,.shc-tool) .sh-cta{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;gap:4px 14px;padding:16px 18px;border-radius:16px;box-shadow:none;background:#fff;border:1px solid #E3E8F4}
+:is(.shopify-tool,.shc-tool) .sh-cta-i{grid-row:1/3;align-self:start;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#EEF0FF;color:#4558E8}
+:is(.shopify-tool,.shc-tool) .sh-cta-i svg{width:20px;height:20px}
+:is(.shopify-tool,.shc-tool) .sh-cta-t{flex:none;min-width:0;width:auto}
+:is(.shopify-tool,.shc-tool) .sh-cta h2{font-size:15.5px;letter-spacing:-.005em;line-height:1.3}
+:is(.shopify-tool,.shc-tool) .sh-cta p{margin-top:3px;font-size:13.5px;line-height:1.5;color:#4A5372;max-width:none}
+:is(.shopify-tool,.shc-tool) .sh-cta-a{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+:is(.shopify-tool,.shc-tool) .sh-cta-a .btn{min-height:38px;padding:0 14px;font-size:14px;border-radius:10px}
+:is(.shopify-tool,.shc-tool) .sh-cta .btn-primary{background:#4558E8;color:#fff;border:0;box-shadow:none;transition:background-color .12s}
+:is(.shopify-tool,.shc-tool) .sh-cta .btn-primary:hover{background:#3345CC}
+:is(.shopify-tool,.shc-tool) .sh-cta .btn-quiet{background:#fff;border:1px solid #CBD3E8;color:#0F1535}
+:is(.shopify-tool,.shc-tool) .sh-cta .btn-quiet:hover{border-color:#4558E8;color:#4558E8}
+:is(.shopify-tool,.shc-tool) .sh-cta-sleek .sh-cta-i{background:#E6F5ED;color:#1E8F63}
+:is(.shopify-tool,.shc-tool) .sh-cta-sleek .btn-primary{background:#1E8F63}
+:is(.shopify-tool,.shc-tool) .sh-cta-sleek .btn-primary:hover{background:#17724F}
+:is(.shopify-tool,.shc-tool) .sh-cta-sqsp .sh-cta-i{background:#EEF0F6;color:#0F1535}
+:is(.shopify-tool,.shc-tool) .sh-cta-wix{grid-column:1/-1}
+:is(.shopify-tool,.shc-tool) .sh-cta-wix .sh-cta-a{grid-column:1/-1}
+:is(.shopify-tool,.shc-tool) .sh-cta-wix .sh-cta-i{background:#E8F1FF;color:#116DFF}
+/* the services card: a dark band across the row, with Contact us first and the free audit beside it */
+:is(.shopify-tool,.shc-tool) .sh-cta-svc{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:18px 22px;background:linear-gradient(120deg,#0F1535,#1B2452);border:0;color:#fff}
+:is(.shopify-tool,.shc-tool) .sh-cta-svc .sh-cta-t{flex:1 1 320px}
+:is(.shopify-tool,.shc-tool) .sh-cta-svc h2{color:#fff;font-size:17px}
+:is(.shopify-tool,.shc-tool) .sh-cta-svc p{color:#C9D2F0}
+:is(.shopify-tool,.shc-tool) .sh-cta-svc .sh-cta-a{margin-top:0;flex:none}
+:is(.shopify-tool,.shc-tool) .sh-cta-svc .btn-primary{background:#fff;color:#0F1535}
+:is(.shopify-tool,.shc-tool) .sh-cta-svc .btn-primary:hover{background:#E9EDFF}
+:is(.shopify-tool,.shc-tool) .sh-cta-svc .btn-quiet{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff}
+:is(.shopify-tool,.shc-tool) .sh-cta-svc .btn-quiet:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.1)}
+:is(.shopify-tool,.shc-tool) .sh-cta-svc a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* our Wix apps: three compact links inside one card */
-.shopify-tool .sh-cta-apps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;flex:1 1 100%}
-.shopify-tool .sh-cta-apps li{margin:0}
-.shopify-tool .sh-cta-apps a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid #E3E8F4;border-radius:10px;background:#F6F8FD;text-decoration:none;color:#0F1535;transition:border-color .12s}
-.shopify-tool .sh-cta-apps a:hover{border-color:#116DFF}
-.shopify-tool .sh-cta-apps a:focus-visible{outline:3px solid #4558E8;outline-offset:2px}
-.shopify-tool .sh-cta-apps b{font-size:14px}
-.shopify-tool .sh-cta-apps span{font-size:12.5px;color:#4A5372;line-height:1.4}
+.sh-cta-apps{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;grid-column:1/-1}
+.sh-cta-apps li{margin:0}
+.sh-cta-apps a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid #E3E8F4;border-radius:10px;background:#F6F8FD;text-decoration:none;color:#0F1535;transition:border-color .12s}
+.sh-cta-apps a:hover{border-color:#116DFF}
+.sh-cta-apps a:focus-visible{outline:3px solid #4558E8;outline-offset:2px}
+.sh-cta-apps b{font-size:14px}
+.sh-cta-apps span{font-size:12.5px;color:#4A5372;line-height:1.4}
+.shopify-tool .sh-form .field,.shopify-tool .sh-form .opt{max-width:none;width:100%}
+
 
 /* ---- calculators, validator, generator, mapper ---- */
 .shc-tool>*+*{margin-top:10px}
@@ -119,16 +131,6 @@
 .shc-tool .btn-primary:hover{background:#242E66}
 .shc-tool .btn-primary[disabled]{background:#E3E8F4;color:#4A5372}
 .shc-tool .btn-primary:focus-visible{outline:3px solid #4558E8;outline-offset:2px}
-.shc-tool .sh-cta .btn-primary{background:#4558E8;color:#fff}
-.shc-tool .sh-cta-stack{grid-template-columns:1fr;gap:8px}
-.shc-tool .sh-cta{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:14px 18px;border-radius:14px;box-shadow:none;background:#fff;border:1px solid #E3E8F4;border-left:3px solid #4558E8}
-.shc-tool .sh-cta-t{flex:1 1 320px;min-width:0}
-.shc-tool .sh-cta h2{font-size:15px}
-.shc-tool .sh-cta p{margin-top:3px;font-size:13.5px;line-height:1.5}
-.shc-tool .sh-cta-a{flex:none;gap:8px}
-.shc-tool .sh-cta-a .btn{min-height:40px;padding:0 16px;font-size:14px;border-radius:10px}
-.shc-tool .sh-cta-svc{border-left-color:#B7791F}
-.shc-tool .sh-cta-stack>.sh-disc{font-size:12px;line-height:1.5}
 /* checkboxes keep their full size and sit on the first line of a wrapped label */
 .shc-tool .lt-check label{align-items:flex-start;padding:10px 0;box-sizing:border-box}
 .shc-tool .lt-check label span{line-height:24px}
@@ -148,22 +150,23 @@
   .shopify-tool .sh-form{padding:14px}
   .shopify-tool .sh-form-row .btn{margin-top:0;width:100%}
   .shopify-tool .sh-head,.shopify-tool .sh-results .lt-panel{padding:12px 14px}
-  .shopify-tool .sh-cta,.shc-tool .sh-cta{padding:12px 14px}
-  .shopify-tool .sh-cta-a,.shc-tool .sh-cta-a{flex-direction:column;align-items:stretch;width:100%}
-  .shopify-tool .sh-cta-a .btn,.shc-tool .sh-cta-a .btn{flex:none;width:100%;justify-content:center}
-  .shopify-tool .sh-chips-l{flex:none}
-  .shopify-tool .sh-chip{flex:1 1 auto;justify-content:center}
+  :is(.shopify-tool,.shc-tool) .sh-cta{padding:14px}
+  :is(.shopify-tool,.shc-tool) .sh-cta-a{grid-column:1/-1;flex-direction:column;align-items:stretch;width:100%}
+  :is(.shopify-tool,.shc-tool) .sh-cta-a .btn{width:100%;justify-content:center}
+  :is(.shopify-tool,.shc-tool) .sh-cta-svc .sh-cta-a{flex-direction:row;flex-wrap:nowrap}
+  :is(.shopify-tool,.shc-tool) .sh-cta-svc .sh-cta-a .btn{flex:1 1 0;padding:0 8px}
   .shopify-tool .lt-empty{padding:14px 6px}
 }
 
 /* ---- accessibility ---- */
 @media (prefers-reduced-motion:reduce){.shopify-tool .sh-loading::after{animation:none;width:100%;opacity:.5}.shopify-tool *,.shc-tool *{transition:none!important}}
 @media (forced-colors:active){
-  .shopify-tool .sh-form,.shopify-tool .sh-cta,.shc-tool .sh-cta{border:1px solid CanvasText}
-  .shopify-tool .sh-form .btn-primary,.shc-tool .btn-primary,.shopify-tool .sh-cta .btn-primary{background:ButtonFace;color:ButtonText;border:1px solid ButtonText;box-shadow:none}
+  .shopify-tool .sh-form,:is(.shopify-tool,.shc-tool) .sh-cta{border:1px solid CanvasText}
+  :is(.shopify-tool,.shc-tool) .sh-cta-svc{background:Canvas;color:CanvasText}
+  :is(.shopify-tool,.shc-tool) .sh-cta-svc h2,:is(.shopify-tool,.shc-tool) .sh-cta-svc p{color:CanvasText}
+  .shopify-tool .sh-form .btn-primary,.shc-tool .btn-primary,:is(.shopify-tool,.shc-tool) .sh-cta .btn-primary{background:ButtonFace;color:ButtonText;border:1px solid ButtonText;box-shadow:none}
   .shopify-tool .sh-form .field.invalid{border:2px solid Highlight;box-shadow:none}
-  .shopify-tool .sh-form .field:focus,.shopify-tool .sh-form .btn-primary:focus-visible,.shopify-tool .sh-chip:focus-visible{outline:3px solid Highlight}
-  .shopify-tool .sh-chip{border:1px solid ButtonText;background:ButtonFace;color:ButtonText}
+  .shopify-tool .sh-form .field:focus,.shopify-tool .sh-form .btn-primary:focus-visible{outline:3px solid Highlight}
   .shopify-tool .sh-loading::after{background:Highlight}
 }
 

@@ -63,7 +63,7 @@ function mountTheme(c) {
       if (!t || !t.found) {
         return h('div', {}, resultHead(`${host} is on Shopify`, t ? t.note : 'No theme details are published on this page.', pill(d.platform.headless ? 'Headless storefront' : 'Shopify', 'info')),
           t && t.themeId ? panel('What we found', kv([['Theme ID', String(t.themeId)]])) : null,
-          ctaStack(sleekFor(d.apps), ctaServices('We design and build Shopify themes and custom storefronts that look and sell like this one.', 'shopify')));
+          ctaStack(sleekFor(d.apps), ctaServices('We design and build Shopify themes and custom storefronts that look and sell like this one. Contact us for a quote.', 'shopify', 'Want a similar design for your store?')));
       }
       const title = t.storeTheme ? t.storeTheme.name : (t.schemaName || t.themeName);
       const head = resultHead(`${host} uses ${title}`, t.note, t.storeTheme ? pill(t.storeTheme.free ? 'Free Theme Store theme' : 'Paid Theme Store theme', 'good') : pill(t.fromThemeStore ? 'Theme Store theme' : 'Custom or unlisted theme', 'info'));
@@ -75,7 +75,7 @@ function mountTheme(c) {
       const links = t.storeTheme ? h('p', { class: 'sh-actions' }, aff(affUrl(t.storeTheme.url), ['See ', t.storeTheme.name, ' in the Shopify Theme Store', icon('right', 'sm')], 'btn btn-quiet')) : null;
       return h('div', {}, head, panel('Theme details', rows, links),
         h('p', { class: 'sh-more' }, 'Next: ', toolLink('shopify-app-detector', 'see which apps this store uses'), ' or ', toolLink('website-speed-checker', 'test how fast it loads'), '.'),
-        ctaStack(sleekFor(d.apps), ctaShopify('own'), ctaServices('We customize and build Shopify themes, whether you want one like this or a faster one.', 'shopify')));
+        ctaStack(sleekFor(d.apps), ctaShopify('own'), ctaServices('We customize and build Shopify themes, whether you want one like this or a faster one. Contact us for a quote.', 'shopify', 'Want a similar design for your store?')));
     },
   });
 }
@@ -145,7 +145,7 @@ function mountInfo(c) {
       ]);
       return h('div', {}, head, panel('Store details', rows),
         h('p', { class: 'sh-more' }, 'Next: ', toolLink('shopify-store-product-viewer', 'browse this store\'s products'), ', ', toolLink('shopify-theme-detector', 'see its theme'), ' or ', toolLink('website-seo-checker', 'check its SEO'), '.'),
-        ctaStack(sleekFor(d.apps), ctaShopify('own'), ctaServices()));
+        ctaStack(sleekFor(d.apps), ctaShopify('own'), ctaServices(undefined, 'shopify', 'Want a similar design for your store?')));
     },
   });
 }
