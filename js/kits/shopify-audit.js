@@ -43,7 +43,8 @@ function mountSpeed(c) {
         ctaStack(ctaServices('Want it faster? We remove slow apps, compress images and tune themes for Shopify stores. Send us the address.'), ctaShopify('tools')));
     },
   });
-  c.append(panel(null, h('p', { class: 'sh-intro' }, 'Test how fast any page loads with Google\'s PageSpeed Insights, and see what to fix first.'), dev.el, form.el), out);
+  form.el.prepend(dev.el); // the phone / computer choice sits inside the dark console
+  c.append(panel(null, h('p', { class: 'sh-intro' }, 'Test how fast any page loads with Google\'s PageSpeed Insights, and see what to fix first.'), form.el), out);
   out.append(placeholderBox('Enter a page address above to see the result here.'));
 }
 

@@ -3,7 +3,7 @@
 import { registerIcons } from '../core.js';
 import { seg } from '../ui.js';
 import { SEO } from './shopify-seo.js';
-import { h, icon, field, note, panel, api, addressForm, spinner, placeholderBox, pill, kv, resultHead, tableOf, aff, ext, money, dateText, ctaStack, ctaShopify, ctaSquarespace, ctaServices, sleekFor, CHECKER_TRUST } from './shopify-lib.js';
+import { h, icon, field, note, panel, api, addressForm, spinner, placeholderBox, pill, kv, resultHead, tableOf, aff, ext, affUrl, money, dateText, ctaStack, ctaShopify, ctaSquarespace, ctaServices, sleekFor, CHECKER_TRUST } from './shopify-lib.js';
 import { copyButton, downloadButton } from '../ui.js';
 
 registerIcons({
@@ -71,7 +71,7 @@ function mountTheme(c) {
         ['Theme ID', t.themeId != null ? String(t.themeId) : ''], ['Theme Store ID', t.themeStoreId ? String(t.themeStoreId) : ''],
         ['Status of this theme', t.role === 'main' ? 'Live (published)' : t.role ? `${t.role} (a preview or unpublished copy)` : ''],
       ]);
-      const links = t.storeTheme ? h('p', { class: 'sh-actions' }, ext(t.storeTheme.url, ['See ', t.storeTheme.name, ' in the Shopify Theme Store', icon('right', 'sm')], 'btn btn-quiet')) : null;
+      const links = t.storeTheme ? h('p', { class: 'sh-actions' }, aff(affUrl(t.storeTheme.url), ['See ', t.storeTheme.name, ' in the Shopify Theme Store', icon('right', 'sm')], 'btn btn-quiet')) : null;
       return h('div', {}, head, panel('Theme details', rows, links),
         h('p', { class: 'sh-more' }, 'Next: ', toolLink('shopify-app-detector', 'see which apps this store uses'), ' or ', toolLink('shopify-speed-checker', 'test how fast it loads'), '.'),
         ctaStack(sleekFor(d.apps), ctaShopify('own'), ctaServices('Want a theme like this, or a faster one? We customize and build Shopify themes.')));
@@ -97,7 +97,7 @@ function mountApps(c) {
       const groups = [...groupBy(apps, 'category')].map(([cat, list]) => h('section', { class: 'sh-group' }, h('h3', {}, cat),
         h('ul', { class: 'sh-apps' }, list.map(a => h('li', {}, h('span', { class: 'sh-app-n' }, a.name), h('span', { class: 'sh-app-e' }, 'Found: ', a.evidence))))));
       const embedBox = extra.length ? panel('Other app blocks and embeds in the theme', h('p', { class: 'help' }, 'These names come from the theme\'s own app references. Open the search to find the matching app.'),
-        h('ul', { class: 'sh-apps' }, extra.map(e => h('li', {}, h('span', { class: 'sh-app-n' }, e.name), ext(e.searchUrl, ['Search the App Store', icon('right', 'sm')], 'sh-app-l'))))) : null;
+        h('ul', { class: 'sh-apps' }, extra.map(e => h('li', {}, h('span', { class: 'sh-app-n' }, e.name), aff(affUrl(e.searchUrl), ['Search the App Store', icon('right', 'sm')], 'sh-app-l'))))) : null;
       const trackBox = trk.length ? panel('Analytics, ads and tracking tools', h('ul', { class: 'sh-chiplist' }, trk.map(a => h('li', {}, a.name)))) : null;
       return h('div', {}, head, groups.length ? panel('Apps by type', groups) : null, embedBox, trackBox,
         h('p', { class: 'sh-more' }, 'Next: ', toolLink('shopify-theme-detector', 'find this store\'s theme'), ' or ', toolLink('shopify-speed-checker', 'check how much the apps slow it down'), '.'),

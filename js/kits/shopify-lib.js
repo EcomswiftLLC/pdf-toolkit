@@ -1,9 +1,9 @@
 // Shared pieces for the Shopify tools: service client, address form, result building blocks and the recommendation cards.
 import { h, icon } from '../core.js';
 import { field, note, panel, announce, stats } from '../ui.js';
-import { API_BASE, SHOPIFY_AFFILIATE, SQUARESPACE_AFFILIATE, SLEEK_BUNDLES, SERVICE_LINKS, EXAMPLES } from './shopify-config.js';
+import { API_BASE, SHOPIFY_AFFILIATE, SQUARESPACE_AFFILIATE, SLEEK_BUNDLES, SERVICE_LINKS, EXAMPLES, AUDIT_URL, affUrl } from './shopify-config.js';
 
-export { h, icon, field, note, panel, announce, stats };
+export { h, icon, field, note, panel, announce, stats, affUrl, AUDIT_URL };
 
 // ---- service client ----
 // Resolves with the parsed JSON ({ ok: true, ... }); throws Error(message) with words that are safe to show.
@@ -80,24 +80,24 @@ function cta({ cls, title, body, actions, foot }) {
 }
 export function ctaShopify(kind = 'start') {
   const copy = {
-    start: ['Ready to sell online?', 'Shopify gives you a store, checkout, hosting and a free trial to test it. Start with a trial and build your first products.', 'Start your free Shopify trial'],
-    switch: ['Thinking of moving to Shopify?', 'Shopify is built for selling: hosted checkout, thousands of apps and themes. Try it free, and we can move your store across for you.', 'Try Shopify free'],
-    own: ['Building a Shopify store?', 'Start a free trial, pick a theme and add your first products. We can set it all up for you if you would rather not.', 'Start your free Shopify trial'],
+    start: ['Ready to sell online?', 'Shopify gives you a store, checkout and hosting. Start with a free trial.', 'Start your free Shopify trial'],
+    switch: ['Thinking of moving to Shopify?', 'Hosted checkout, thousands of apps and themes. Try it free and we can move your store across.', 'Try Shopify free'],
+    own: ['Building a Shopify store?', 'Start a free trial, pick a theme and add your first products. We can set it up for you.', 'Start your free Shopify trial'],
     tools: ['Selling online?', 'Shopify bundles your store, payments and hosting. Try it free before you commit.', 'Try Shopify free'],
   }[kind] || [];
   return cta({ cls: 'sh-cta-shopify', title: copy[0], body: copy[1], actions: [aff(SHOPIFY_AFFILIATE, [copy[2], icon('right', 'sm')], 'btn btn-primary'), ext(SERVICE_LINKS.build, 'Have us build it', 'btn btn-quiet')] });
 }
 export function ctaSquarespace() {
-  return cta({ cls: 'sh-cta-sqsp', title: 'This site runs on Squarespace', body: 'Squarespace suits portfolios and simple sites. If you are planning a new site, you can try it free. If you mainly want to sell products, a Shopify store may fit better.',
+  return cta({ cls: 'sh-cta-sqsp', title: 'This site runs on Squarespace', body: 'Good for portfolios and simple sites, and free to try. To sell products, a Shopify store may fit better.',
     actions: [aff(SQUARESPACE_AFFILIATE, ['Try Squarespace', icon('right', 'sm')], 'btn btn-primary'), aff(SHOPIFY_AFFILIATE, 'See Shopify for selling', 'btn btn-quiet')] });
 }
 export function ctaSleek(reason) {
-  return cta({ cls: 'sh-cta-sleek', title: 'Raise order value with Sleek Bundles', body: reason || 'Sleek Bundles adds bundles, quantity breaks, upsells and subscription options to your product pages, with no code. Built by Ecom Swift LLC for Shopify.',
-    actions: [ext(SLEEK_BUNDLES, ['See Sleek Bundles on the Shopify App Store', icon('right', 'sm')], 'btn btn-primary')] });
+  return cta({ cls: 'sh-cta-sleek', title: 'Raise order value with Sleek Bundles', body: reason || 'Bundles, quantity breaks, upsells and subscriptions on your product pages, with no code. Built by Ecom Swift LLC.',
+    actions: [ext(SLEEK_BUNDLES, ['See Sleek Bundles', icon('right', 'sm')], 'btn btn-primary')] });
 }
 export function ctaServices(what) {
-  return cta({ cls: 'sh-cta-svc', title: 'Want this fixed for you?', body: what || 'Ecom Swift LLC builds, speeds up and redesigns Shopify stores. Send us the address and we will tell you what we would change first.',
-    actions: [ext(SERVICE_LINKS.cro, 'Get a free store audit', 'btn btn-primary'), ext(SITE_CONTACT, 'Talk to us', 'btn btn-quiet')] });
+  return cta({ cls: 'sh-cta-svc', title: 'Want this fixed for you?', body: what || 'We build, speed up and redesign Shopify stores. Start with our free audit of your SEO, speed, conversion and AI visibility.',
+    actions: [ext(AUDIT_URL, ['Get a free store audit', icon('right', 'sm')], 'btn btn-primary'), ext(SITE_CONTACT, 'Talk to us', 'btn btn-quiet')] });
 }
 const SITE_CONTACT = 'https://www.ecomswiftllc.com/contact';
 export const ctaStack = (...cards) => h('div', { class: 'sh-cta-stack' }, ...cards.filter(Boolean), disclosure());

@@ -157,9 +157,9 @@ export const PROFIT_TOOL = {
   icon: 'shc-profit', kind: 'live', trust: TRUST,
   seo: {
     title: 'Shopify Profit Margin Calculator' + SUFFIX,
-    description: 'Work out net profit, margin, markup and break-even ROAS per order after fees, shipping, ads and refunds, or find the price for a target margin.',
+    description: 'Shopify profit margin calculator: work out net profit, margin, markup and break-even ROAS per order after fees, shipping, ads and refunds.',
     h1: 'Shopify Profit Margin Calculator',
-    intro: 'Enter your price and costs to see what you keep from each order after payment fees, shipping, packaging, ads and refunds. You also get margin, markup, break-even ROAS, break-even price and profit at 10, 50 and 100 orders a month. The arithmetic is shown. It runs in your browser.',
+    intro: 'Shopify profit margin calculator: enter your price and costs to see what you keep from each order after payment fees, shipping, packaging, ads and refunds. You also get margin, markup, break-even ROAS, break-even price and profit at 10, 50 and 100 orders a month. The arithmetic is shown. It runs in your browser.',
     steps: ['Enter the selling price, any discount and your costs per order.', 'Set your ad cost, payment fees and refund rate. The fee rates are examples, so change them to match your plan.', 'Read the profit, margin and break-even figures, or switch to the target margin mode to find the price you need.'],
     faq: [
       ['How is net profit per order worked out?', 'It starts with the price the customer pays after any discount. It then takes off the payment fee, any Shopify transaction fee, the expected refunds, your product cost, shipping, packaging and ad cost. The tool shows each step under the result.'],
@@ -277,9 +277,9 @@ export const CSV_TOOL = {
   icon: 'shc-csv', kind: 'live', trust: TRUST,
   seo: {
     title: 'Shopify Product CSV Validator' + SUFFIX,
-    description: 'Check a Shopify product import CSV for missing columns, bad prices, handles, duplicate SKUs and image links, then download the error report.',
+    description: 'Shopify product CSV validator: check an import file for missing columns, bad prices, handles, duplicate SKUs and image links, then download the error report.',
     h1: 'Shopify Product CSV Validator',
-    intro: 'Drop in or paste a Shopify product CSV and see the common mistakes before you import it: missing or misspelled columns, handles with spaces, prices that are not numbers, bad image links, duplicate SKUs and more. Each problem has a row, a column and a fix. It checks the file format only, and Shopify has the final say. The file is read in your browser and never uploaded.',
+    intro: 'Shopify product CSV validator: drop in or paste a Shopify product CSV and see the common mistakes before you import it: missing or misspelled columns, handles with spaces, prices that are not numbers, bad image links, duplicate SKUs and more. Each problem has a row, a column and a fix. It checks the file format only, and Shopify has the final say. The file is read in your browser and never uploaded.',
     steps: ['Choose a CSV file or paste its text.', 'Read the summary, then filter the table to errors or warnings.', 'Fix the file, check it again, and download the error report if you need to share it.'],
     faq: [
       ['What does the validator check?', 'It checks the header row (required, unknown, misspelled and duplicate columns), handles, prices, compare-at prices, weights and quantities, true or false and other fixed-value columns, image links, option names and values, duplicate SKUs and variants, the number of rows, and the file size and encoding.'],
@@ -342,11 +342,11 @@ function mountPolicy(root) {
   F.unused = check({ label: 'Returned items must be unused and in the original packaging' });
   F.exchanges = check({ label: 'We offer exchanges' });
   F.shipRegions = txt('Where do you ship?', { placeholder: 'the United States and Canada' });
-  F.procMin = txt('Processing time, from (business days)', { inputmode: 'numeric', placeholder: '1' });
-  F.procMax = txt('Processing time, to (business days)', { inputmode: 'numeric', placeholder: '3' });
+  F.procMin = txt('Fastest processing time (business days)', { inputmode: 'numeric', placeholder: '1' });
+  F.procMax = txt('Slowest processing time (business days)', { inputmode: 'numeric', placeholder: '3' });
   F.carriers = txt('Carriers', { placeholder: 'USPS, UPS' });
   F.delivery = textarea({ label: 'Delivery estimates (one per line)', rows: 3, placeholder: 'Standard shipping: 5 to 7 business days\nExpress shipping: 2 to 3 business days', spellcheck: false });
-  F.freeAbove = txt('Free shipping on orders from (optional)', { inputmode: 'decimal', placeholder: '75', help: 'The line is left out if you leave this empty.' });
+  F.freeAbove = txt('Free shipping above order total (optional)', { inputmode: 'decimal', placeholder: '75', help: 'The line is left out if you leave this empty.' });
   F.duties = select({ label: 'Duties and taxes on international orders', choices: [{ v: '', t: 'Not mentioned' }, { v: 'customer', t: 'The customer pays them' }, { v: 'included', t: 'Included in the price at checkout' }], value: '' });
   F.tracking = check({ label: 'We email a tracking number when an order ships' });
   F.collectEmails = check({ label: 'We collect emails for marketing or a newsletter' });
@@ -442,9 +442,9 @@ export const POLICY_TOOL = {
   icon: 'shc-policy', kind: 'live', trust: TRUST,
   seo: {
     title: 'Shopify Policy Generator' + SUFFIX,
-    description: 'Answer a few questions to get starting drafts of a refund, shipping, privacy and terms of service policy for your Shopify store. Copy or download them.',
+    description: 'Shopify policy generator: answer a few questions to get starting drafts of a refund, shipping, privacy and terms of service policy for your store.',
     h1: 'Shopify Policy Generator',
-    intro: 'Answer questions about your store, returns, shipping and data, and get four plain-text drafts: a refund policy, a shipping policy, a privacy policy and terms of service. The texts use only your answers, and anything you skip is marked with a [bracketed] placeholder. They are starting templates, not legal advice, and a lawyer should review them before you use them. It runs in your browser.',
+    intro: 'Shopify policy generator: answer questions about your store, returns, shipping and data, and get four plain-text drafts: a refund policy, a shipping policy, a privacy policy and terms of service. The texts use only your answers, and anything you skip is marked with a [bracketed] placeholder. They are starting templates, not legal advice, and a lawyer should review them before you use them. It runs in your browser.',
     steps: ['Answer the questions about your store, returns, shipping and customer data.', 'Open each tab and fill in any [bracketed] parts that are left.', 'Copy or download each policy, then paste it into Settings > Policies in your Shopify admin after a lawyer has reviewed it.'],
     faq: [
       ['Is this legal advice?', 'No. These are starting templates. Laws differ by country and state, so a lawyer who knows your business should review the texts before you use them.'],
@@ -616,9 +616,9 @@ export const REDIRECT_TOOL = {
   icon: 'shc-redirect', kind: 'live', trust: TRUST,
   seo: {
     title: 'Shopify 301 Redirect Mapper' + SUFFIX,
-    description: 'Match old URLs to new Shopify URLs by path, slug or similarity and download a Redirect from, Redirect to CSV ready for the URL redirects import.',
+    description: 'Shopify 301 redirect mapper: match old URLs to new Shopify URLs and download a Redirect from, Redirect to CSV ready for the URL redirects import.',
     h1: 'Shopify 301 Redirect Mapper',
-    intro: 'Paste your old URLs and your new URLs or product handles. The tool matches them by path, by the last part of the path and by shared words, shows how sure each match is, and lets you change any row. Then it gives you a Redirect from, Redirect to CSV in the format Shopify imports, with duplicates and loops removed. It runs in your browser.',
+    intro: 'Shopify 301 redirect mapper: paste your old URLs and your new URLs or product handles. The tool matches them by path, by the last part of the path and by shared words, shows how sure each match is, and lets you change any row. Then it gives you a Redirect from, Redirect to CSV in the format Shopify imports, with duplicates and loops removed. It runs in your browser.',
     steps: ['Paste the old URLs and the new URLs, paths or handles. You can also load them from CSV files.', 'Check the guesses in the table and change any row you disagree with.', 'Download redirects.csv and import it under Online Store > Navigation > URL redirects.'],
     faq: [
       ['What file does the tool make?', 'A CSV with two columns, Redirect from and Redirect to. Every value is a path that starts with /, with no domain, which is what the Shopify URL redirects import reads.'],

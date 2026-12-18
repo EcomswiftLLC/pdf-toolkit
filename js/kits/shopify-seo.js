@@ -5,9 +5,9 @@ const LIMITS = ['Why can some stores not be checked?', 'A few sites block automa
 export const SEO = {
   'shopify-theme-detector': {
     title: 'Shopify Theme Detector: Find a Store\'s Theme | Ecom Swift LLC',
-    description: 'Type any store address to see which Shopify theme it uses, the version, and whether it is a Theme Store theme. Free, no sign-up, takes a few seconds.',
+    description: 'Shopify theme detector: find out which theme any Shopify store uses, its version and whether it is a Theme Store theme. Free, no sign-up.',
     h1: 'Shopify Theme Detector',
-    intro: 'Found a store you like and want to know what it is built on? Enter its address and the detector reads the theme name and version the store publishes, tells you whether it is a Shopify Theme Store theme such as Dawn or Prestige, and links you to it. It is free and needs no account.',
+    intro: 'Shopify theme detector: enter any store address to see which theme it runs. The detector reads the theme name and version the store publishes, tells you whether it is a Shopify Theme Store theme such as Dawn or Prestige, and links you to it. It is free and needs no account.',
     steps: ['Type or paste the store address, for example allbirds.com.', 'Press Detect theme.', 'Read the theme, its version and whether it is a Theme Store theme.'],
     faq: [
       ['How does the Shopify theme detector work?', 'Every Shopify store publishes a small block of theme data in its public page code. The detector opens the page, reads that block and shows the theme name, version and ID. It does not need access to the store.'],
@@ -22,9 +22,9 @@ export const SEO = {
   },
   'shopify-app-detector': {
     title: 'Shopify App Detector: See a Store\'s Apps | Ecom Swift LLC',
-    description: 'Find the apps, widgets and tracking tools a Shopify store loads, from reviews and email to subscriptions and chat. Free and instant, no sign-up.',
+    description: 'Shopify app detector: see the apps, widgets and tracking tools a Shopify store loads, from reviews and email to subscriptions and chat. Free, no sign-up.',
     h1: 'Shopify App Detector',
-    intro: 'Curious how a competitor collects reviews, runs subscriptions or sends email? Enter the store address and the detector lists the apps and tools whose code appears on its public pages, grouped by what they do. It also shows analytics and ad tracking tools separately.',
+    intro: 'Shopify app detector: enter a store address to see which apps it uses. The detector lists the apps and tools whose code appears on the store\'s public pages, grouped by what they do, and shows analytics and ad tracking tools separately.',
     steps: ['Type or paste the store address.', 'Press Find apps.', 'Read the apps grouped by type, then the tracking tools.'],
     faq: [
       ['How can the detector know which apps a store uses?', 'Most apps that show something on the storefront load their own script or stylesheet from the app\'s servers. We look for the addresses of well-known apps in the public page code and in the theme\'s app block references, and list the ones we find, with the text we matched.'],
@@ -39,9 +39,9 @@ export const SEO = {
   },
   'website-cms-detector': {
     title: 'Website CMS Detector: What Platform Is It? | Ecom Swift LLC',
-    description: 'Find out if a website runs on Shopify, WooCommerce, Wix, Squarespace, BigCommerce, Magento or another platform. Free, instant, no sign-up.',
+    description: 'Website CMS detector: find out if a site runs on Shopify, WordPress, WooCommerce, Wix, Squarespace, BigCommerce or Magento. Free, instant, no sign-up.',
     h1: 'Website Platform and CMS Detector',
-    intro: 'Enter any website address to see what it is built on. The detector recognises Shopify, WooCommerce, WordPress, Wix, Squarespace, BigCommerce, Magento, Webflow, PrestaShop and more, shows the clues it found, and tells you how sure it is.',
+    intro: 'Website CMS detector: enter any website address to see what platform it is built on. It recognises Shopify, WooCommerce, WordPress, Wix, Squarespace, BigCommerce, Magento, Webflow, PrestaShop and more, shows the clues it found and tells you how sure it is.',
     steps: ['Type or paste any website address.', 'Press Detect platform.', 'Read the platform, the confidence and the clues we found.'],
     faq: [
       ['How does a CMS detector work?', 'Each platform leaves traces in the page it serves: file addresses, scripts, meta tags and response headers. The detector looks for those traces and reports the platform they point to, along with the traces themselves so you can judge for yourself.'],
@@ -56,9 +56,9 @@ export const SEO = {
   },
   'shopify-store-info-checker': {
     title: 'Shopify Store Info Checker: Name, Country | Ecom Swift LLC',
-    description: 'See a Shopify store\'s public details: name, location, currency, number of products, collections and shipping reach. Free, instant, no sign-up.',
+    description: 'Shopify store info checker: see a store\'s name, location, currency, product count, collections and shipping reach from its public details. Free.',
     h1: 'Shopify Store Info Checker',
-    intro: 'Enter a Shopify store address to read the details the store shares publicly: its name, where it is based, the store currency, how many products and collections it has published, how many countries it ships to and its Shopify address.',
+    intro: 'Shopify store info checker: enter a store address to read the details it shares publicly: its name, where it is based, the store currency, how many products and collections it has published, how many countries it ships to and its Shopify address.',
     steps: ['Type or paste the store address.', 'Press Get store info.', 'Read the store details, then follow the links to check its theme or products.'],
     faq: [
       ['Where does this information come from?', 'Shopify stores publish a small public information file with basic details about the store. The checker reads it, together with the store\'s home page. Nothing private is involved.'],
@@ -73,9 +73,9 @@ export const SEO = {
   },
   'shopify-store-status-checker': {
     title: 'Shopify Store Status Checker: Is It Live? | Ecom Swift LLC',
-    description: 'Check whether a Shopify store is open, behind a password page, or not answering. Shows the response time and where the address redirects.',
+    description: 'Shopify store status checker: see whether a Shopify store is live, behind a password page or down, with its response time and redirects. Free.',
     h1: 'Shopify Store Status Checker',
-    intro: 'Is a store open, still behind a password, or down? Enter its address and the checker loads the page the way a visitor would, then reports whether it is live, protected by a password page or returning an error, along with the response time and any redirect.',
+    intro: 'Shopify store status checker: is a store open, still behind a password, or down? Enter its address and the checker loads the page the way a visitor would, then reports whether it is live, protected by a password page or returning an error, along with the response time and any redirect.',
     steps: ['Type or paste the store address.', 'Press Check status.', 'Read the status, response time and the address it ended up on.'],
     faq: [
       ['What does "behind a password page" mean?', 'A Shopify store can show a password page instead of the shop. New stores start this way, and owners can switch it back on while they rebuild. Visitors cannot browse until the password is removed.'],
@@ -90,9 +90,9 @@ export const SEO = {
   },
   'shopify-store-product-viewer': {
     title: 'Shopify Store Product Viewer: Browse Products | Ecom Swift LLC',
-    description: 'Browse the products a Shopify store shares publicly: prices, vendors, types and when each was added. Sort, filter and export to CSV. Free.',
+    description: 'Shopify store product viewer: browse the products a Shopify store lists publicly, with prices, vendors and dates added. Sort, filter and export to CSV.',
     h1: 'Shopify Store Product Viewer',
-    intro: 'Research a competitor or a niche in one place. Enter a Shopify store address to list the products it shares publicly, with prices, vendors, product types, sale status and the date each product was added. Sort, search, filter and download the list as a CSV file.',
+    intro: 'Shopify store product viewer: enter a store address to list the products it shares publicly, with prices, vendors, product types, sale status and the date each product was added. Research a competitor or a niche, then sort, search, filter and download the list as a CSV file.',
     steps: ['Type or paste the store address.', 'Press Show products.', 'Sort, search or filter the list, then download it as a CSV if you need it.'],
     faq: [
       ['Where does the product list come from?', 'Most Shopify stores share a public product list that powers features on the storefront. The viewer reads that list. It contains only what any visitor can already see on the store.'],
@@ -106,10 +106,10 @@ export const SEO = {
     related: ['shopify-store-info-checker', 'shopify-theme-detector', 'shopify-app-detector', 'shopify-profit-calculator'],
   },
   'shopify-speed-checker': {
-    title: 'Shopify Speed Checker: Test Your Page Speed | Ecom Swift LLC',
-    description: 'Test how fast a Shopify page loads on phone or computer with Google PageSpeed Insights, and see the fixes and slow scripts that matter most.',
+    title: 'Shopify Speed Checker: Free Page Speed Test | Ecom Swift LLC',
+    description: 'Shopify speed checker: run a free Google PageSpeed Insights test on any page, on phone or computer, and see the fixes and slow scripts that matter most.',
     h1: 'Shopify Speed Checker',
-    intro: 'A slow store loses sales. Enter a page address, choose phone or computer, and the checker runs Google\'s PageSpeed Insights test. You get a score out of 100, the key loading measurements in plain words, the biggest fixes and the scripts that hold the page up most.',
+    intro: 'Shopify speed checker: enter a page address, choose phone or computer, and run Google\'s PageSpeed Insights test. You get a score out of 100, the key loading measurements in plain words, the biggest fixes and the scripts that hold the page up most. A slow store loses sales.',
     steps: ['Type or paste a page address and choose phone or computer.', 'Press Test speed and wait up to a minute.', 'Read the score, the measurements and the fixes, starting with the biggest.'],
     faq: [
       ['What is a good speed score?', 'Google rates 90 to 100 as good, 50 to 89 as needing improvement and below 50 as poor. Scores differ between phone and computer, and phone is usually lower because it tests a slower device and connection.'],
@@ -125,9 +125,9 @@ export const SEO = {
   },
   'shopify-seo-checker': {
     title: 'Shopify SEO Checker: Free On-Page SEO Audit | Ecom Swift LLC',
-    description: 'Check a page\'s title, meta description, headings, image alt text, structured data, sitemap and more, with a plain fix for each problem. Free.',
+    description: 'Shopify SEO checker: free on-page SEO audit of titles, meta descriptions, headings, alt text, structured data and sitemap, with a fix for each problem.',
     h1: 'Shopify SEO Checker',
-    intro: 'Enter any page address to run a quick on-page SEO check. The tool reads the title, description, canonical link, headings, image descriptions, social tags, structured data, robots file and sitemap, then lists what passes and gives a plain fix for what does not.',
+    intro: 'Shopify SEO checker: enter any page address to run a quick on-page SEO check. The tool reads the title, description, canonical link, headings, image descriptions, social tags, structured data, robots file and sitemap, then lists what passes and gives a plain fix for what does not.',
     steps: ['Type or paste a page address, such as a product or collection page.', 'Press Check SEO.', 'Read the failed checks first and follow the fix under each one.'],
     faq: [
       ['What does the SEO checker look at?', 'The title, meta description, canonical link, whether search engines may index the page, the main heading, image alt text, mobile viewport, language, social sharing tags, structured data, robots.txt, sitemap and how fast the server answers.'],
