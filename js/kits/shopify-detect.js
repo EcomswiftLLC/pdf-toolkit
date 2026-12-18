@@ -74,7 +74,6 @@ function mountTheme(c) {
       ]);
       const links = t.storeTheme ? h('p', { class: 'sh-actions' }, aff(affUrl(t.storeTheme.url), ['See ', t.storeTheme.name, ' in the Shopify Theme Store', icon('right', 'sm')], 'btn btn-quiet')) : null;
       return h('div', {}, head, panel('Theme details', rows, links),
-        h('p', { class: 'sh-more' }, 'Next: ', toolLink('shopify-app-detector', 'see which apps this store uses'), ' or ', toolLink('website-speed-checker', 'test how fast it loads'), '.'),
         ctaStack(sleekFor(d.apps), ctaShopify('own'), ctaServices('We customize and build Shopify themes, whether you want one like this or a faster one. Contact us for a quote.', 'shopify', 'Want a similar design for your store?')));
     },
   });
@@ -101,7 +100,6 @@ function mountApps(c) {
         h('ul', { class: 'sh-apps' }, extra.map(e => h('li', {}, h('span', { class: 'sh-app-n' }, e.name), aff(affUrl(e.searchUrl), ['Search the App Store', icon('right', 'sm')], 'sh-app-l'))))) : null;
       const trackBox = trk.length ? panel('Analytics, ads and tracking tools', h('ul', { class: 'sh-chiplist' }, trk.map(a => h('li', {}, a.name)))) : null;
       return h('div', {}, head, groups.length ? panel('Apps by type', groups) : null, embedBox, trackBox,
-        h('p', { class: 'sh-more' }, 'Next: ', toolLink('shopify-theme-detector', 'find this store\'s theme'), ' or ', toolLink('website-speed-checker', 'check how much the apps slow it down'), '.'),
         ctaStack(sleekFor(apps), ctaShopify('own'), ctaServices('Too many apps slowing your store? We audit apps, remove what you do not need and speed up the rest.', 'shopify')));
     },
   });
@@ -144,7 +142,6 @@ function mountInfo(c) {
         ['Apps detected', String(d.apps.length)],
       ]);
       return h('div', {}, head, panel('Store details', rows),
-        h('p', { class: 'sh-more' }, 'Next: ', toolLink('shopify-store-product-viewer', 'browse this store\'s products'), ', ', toolLink('shopify-theme-detector', 'see its theme'), ' or ', toolLink('website-seo-checker', 'check its SEO'), '.'),
         ctaStack(sleekFor(d.apps), ctaShopify('own'), ctaServices(undefined, 'shopify', 'Want a similar design for your store?')));
     },
   });
@@ -165,7 +162,6 @@ function mountStatus(c) {
       const rows = kv([['Status', msg[0]], ['HTTP status', String(d.httpStatus)], ['Answer time', `${d.responseMs} ms`], ['Checked address', d.url], ['Redirected from', d.redirected ? d.requestedUrl : ''], ['Platform', p.id === 'unknown' ? 'Not identified' : p.name], ['Time checked', new Date(d.scannedAt).toLocaleString('en-US')]]);
       const what = st === 'password' ? 'Ready to launch? We can finish the store, test it and take the password off.' : st === 'error' ? 'Site problems cost sales. We can find the cause and fix it.' : undefined;
       return h('div', {}, resultHead(`${host}: ${msg[0].toLowerCase()}`, msg[1], statusPill(d)), panel('Details', rows),
-        h('p', { class: 'sh-more' }, 'Next: ', toolLink('website-speed-checker', 'test how fast it loads'), ' or ', toolLink('website-seo-checker', 'check its on-page SEO'), '.'),
         ctaStack(...platformCards(p, what)));
     },
   });
@@ -215,8 +211,7 @@ function mountProducts(c) {
         h('dl', { class: 'stats sh-stats' }, ...[['Cheapest', pr.length ? money(pr[0], cur) : 'None'], ['Median price', med != null ? money(med, cur) : 'None'], ['Highest', pr.length ? money(pr[pr.length - 1], cur) : 'None'], ['Vendors', String(new Set(d.products.map(p => p.vendor).filter(Boolean)).size)], ['On sale', String(d.products.filter(p => p.onSale).length)], ['Newest product', newest ? dateText(newest) : 'Unknown']].map(([k, vv]) => h('div', { class: 'stat' }, h('dt', {}, k), h('dd', {}, vv)))),
         d.collections.length ? h('details', { class: 'sh-details' }, h('summary', {}, `${d.collections.length} collections`), h('ul', { class: 'sh-chiplist' }, d.collections.slice(0, 80).map(x => h('li', {}, x.title)))) : null);
       tools.hidden = false; draw();
-      out.replaceChildren(meta, panel('Products', tools, list), h('p', { class: 'sh-more' }, 'Next: ', toolLink('shopify-store-info-checker', 'read this store\'s details'), ' or ', toolLink('shopify-theme-detector', 'find its theme'), '.'),
-        ctaStack(ctaShopify('own'), ctaServices('We build Shopify stores from scratch and help you research a niche first.', 'shopify')));
+      out.replaceChildren(meta, panel('Products', tools, list), ctaStack(ctaShopify('own'), ctaServices('We build Shopify stores from scratch and help you research a niche first.', 'shopify')));
     },
   });
   [q, sortSel, sale, stock].forEach(el => el.addEventListener(el === q ? 'input' : 'change', () => { shown = 40; if (state) draw(); }));

@@ -39,7 +39,6 @@ function mountSpeed(c) {
         panel('Key measurements', h('dl', { class: 'stats sh-stats' }, tiles), h('p', { class: 'help' }, 'Good means the result is inside Google\'s recommended range. Results vary a little each time you test.')),
         d.opportunities.length ? panel('Biggest fixes', h('ul', { class: 'sh-fixes' }, d.opportunities.map(o => h('li', {}, h('span', {}, o.title), h('b', {}, `about ${sec(o.savingsMs)} faster`))))) : null,
         d.thirdParty.length ? panel('Scripts that slow the page the most', h('p', { class: 'help' }, 'Plugins, apps and tracking tools often show up here. Removing ones you no longer use is one of the quickest wins.'), tableOf(['Source', 'Time blocking the page', 'Size'], d.thirdParty.map(t => [t.name, sec(t.blockingMs), t.kb + ' KB']), 'Third-party scripts')) : null,
-        h('p', { class: 'sh-more' }, 'Next: ', toolLink('website-seo-checker', 'check this page\'s on-page SEO'), ' or ', toolLink('website-cms-detector', 'see what platform it runs on'), '.'),
         ctaStack(...platformCards(d.platform, 'We remove slow scripts and apps, compress images and tune the theme. Send us the address.')));
     },
   });
@@ -63,7 +62,6 @@ function mountSeo(c) {
       out.replaceChildren(
         h('div', { class: 'sh-head sh-head-ring' }, ring(d.score), h('div', {}, h('h2', { tabindex: '-1' }, `SEO checklist for ${hostOf(d.url)}`), h('p', { class: 'sh-sub' }, `${d.passed} of ${d.total} checks passed${fails ? `, ${fails} ${fails === 1 ? 'needs' : 'need'} fixing` : ''}${warns ? `, ${warns} could be better` : ''}.`), h('p', { class: 'sh-sub' }, 'This reads the page the way a search engine first sees it. It does not measure rankings.'))),
         panel('Checks', h('ul', { class: 'sh-checks' }, sorted.map(x => h('li', { class: 'sh-check-' + x.level }, h('div', { class: 'sh-check-h' }, h('span', { class: 'sh-check-t' }, x.label), pill(label[x.level], kind[x.level])), h('p', {}, x.detail), x.fix ? h('p', { class: 'sh-fix' }, h('b', {}, 'Fix: '), x.fix) : null)))),
-        h('p', { class: 'sh-more' }, 'Next: ', toolLink('website-speed-checker', 'test the page speed'), ' or ', toolLink('website-cms-detector', 'see what platform it runs on'), '.'),
         ctaStack(...platformCards(d.platform, 'We handle titles, descriptions, structured data and speed. Send us the address.')));
     },
   });
