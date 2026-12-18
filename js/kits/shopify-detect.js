@@ -3,7 +3,7 @@
 import { registerIcons } from '../core.js';
 import { seg } from '../ui.js';
 import { SEO } from './shopify-seo.js';
-import { h, icon, field, note, panel, api, addressForm, spinner, placeholderBox, pill, kv, resultHead, tableOf, aff, ext, affUrl, money, dateText, ctaStack, ctaShopify, ctaSquarespace, ctaServices, sleekFor, CHECKER_TRUST } from './shopify-lib.js';
+import { h, icon, field, note, panel, api, addressForm, spinner, placeholderBox, pill, kv, resultHead, tableOf, aff, ext, affUrl, money, dateText, ctaStack, ctaShopify, ctaServices, sleekFor, platformCards, CHECKER_TRUST } from './shopify-lib.js';
 import { copyButton, downloadButton } from '../ui.js';
 
 registerIcons({
@@ -39,17 +39,18 @@ function checker(container, { label, button, intro, run }) {
   out.append(placeholderBox('Enter a store address above to see the result here.'));
 }
 
-// A result for a site that is not on Shopify: say what it is, then point at the right next step.
+// A result for a site that is not on Shopify: say what it is, point at the checks that do work on any site, and show what fits that platform.
 function notShopify(d, what) {
   const p = d.platform;
-  const cards = p.id === 'squarespace' ? [ctaSquarespace(), ctaShopify('switch')] : [ctaShopify('switch')];
   return h('div', {},
     resultHead(`${hostOf(d.url)} does not look like a Shopify store`, `It appears to run on ${p.name}${p.id === 'unknown' ? '. We could not identify the platform from the public page' : ''}. ${what}`, pill(p.name, 'info')),
     p.evidence.length ? panel('What we saw', h('ul', { class: 'sh-list' }, p.evidence.map(e => h('li', {}, e)))) : null,
-    ctaStack(...cards));
+    h('p', { class: 'sh-more' }, 'These work on any website: ', toolLink('website-speed-checker', 'speed checker'), ', ', toolLink('website-seo-checker', 'SEO checker'), ' and ', toolLink('website-cms-detector', 'platform detector'), '.'),
+    ctaStack(...platformCards(p)));
 }
 const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
-const statusPill = d => d.status === 'live' ? pill('Live', 'good') : d.status === 'password' ? pill('Password protected', 'warn') : d.status === 'error' ? pill('Server error', 'bad') : pill('Not Shopify', 'neutral');
+const siteStatus = d => (d.status === 'password' ? 'password' : d.httpStatus >= 400 ? 'error' : 'live');
+const statusPill = d => { const k = siteStatus(d); return k === 'live' ? pill('Live', 'good') : k === 'password' ? pill('Password protected', 'warn') : pill(d.httpStatus >= 500 ? 'Server error' : 'Not found or blocked', 'bad'); };
 
 // ======================================================= 1. theme detector
 function mountTheme(c) {
@@ -62,7 +63,7 @@ function mountTheme(c) {
       if (!t || !t.found) {
         return h('div', {}, resultHead(`${host} is on Shopify`, t ? t.note : 'No theme details are published on this page.', pill(d.platform.headless ? 'Headless storefront' : 'Shopify', 'info')),
           t && t.themeId ? panel('What we found', kv([['Theme ID', String(t.themeId)]])) : null,
-          ctaStack(sleekFor(d.apps), ctaServices('Want a store that looks and sells like this one? We design and build Shopify themes and custom storefronts.')));
+          ctaStack(sleekFor(d.apps), ctaServices('We design and build Shopify themes and custom storefronts that look and sell like this one.', 'shopify')));
       }
       const title = t.storeTheme ? t.storeTheme.name : (t.schemaName || t.themeName);
       const head = resultHead(`${host} uses ${title}`, t.note, t.storeTheme ? pill(t.storeTheme.free ? 'Free Theme Store theme' : 'Paid Theme Store theme', 'good') : pill(t.fromThemeStore ? 'Theme Store theme' : 'Custom or unlisted theme', 'info'));
@@ -73,8 +74,8 @@ function mountTheme(c) {
       ]);
       const links = t.storeTheme ? h('p', { class: 'sh-actions' }, aff(affUrl(t.storeTheme.url), ['See ', t.storeTheme.name, ' in the Shopify Theme Store', icon('right', 'sm')], 'btn btn-quiet')) : null;
       return h('div', {}, head, panel('Theme details', rows, links),
-        h('p', { class: 'sh-more' }, 'Next: ', toolLink('shopify-app-detector', 'see which apps this store uses'), ' or ', toolLink('shopify-speed-checker', 'test how fast it loads'), '.'),
-        ctaStack(sleekFor(d.apps), ctaShopify('own'), ctaServices('Want a theme like this, or a faster one? We customize and build Shopify themes.')));
+        h('p', { class: 'sh-more' }, 'Next: ', toolLink('shopify-app-detector', 'see which apps this store uses'), ' or ', toolLink('website-speed-checker', 'test how fast it loads'), '.'),
+        ctaStack(sleekFor(d.apps), ctaShopify('own'), ctaServices('We customize and build Shopify themes, whether you want one like this or a faster one.', 'shopify')));
     },
   });
 }
@@ -100,8 +101,8 @@ function mountApps(c) {
         h('ul', { class: 'sh-apps' }, extra.map(e => h('li', {}, h('span', { class: 'sh-app-n' }, e.name), aff(affUrl(e.searchUrl), ['Search the App Store', icon('right', 'sm')], 'sh-app-l'))))) : null;
       const trackBox = trk.length ? panel('Analytics, ads and tracking tools', h('ul', { class: 'sh-chiplist' }, trk.map(a => h('li', {}, a.name)))) : null;
       return h('div', {}, head, groups.length ? panel('Apps by type', groups) : null, embedBox, trackBox,
-        h('p', { class: 'sh-more' }, 'Next: ', toolLink('shopify-theme-detector', 'find this store\'s theme'), ' or ', toolLink('shopify-speed-checker', 'check how much the apps slow it down'), '.'),
-        ctaStack(sleekFor(apps), ctaShopify('own'), ctaServices('Too many apps slowing your store? We audit apps, remove what you do not need and speed up the rest.')));
+        h('p', { class: 'sh-more' }, 'Next: ', toolLink('shopify-theme-detector', 'find this store\'s theme'), ' or ', toolLink('website-speed-checker', 'check how much the apps slow it down'), '.'),
+        ctaStack(sleekFor(apps), ctaShopify('own'), ctaServices('Too many apps slowing your store? We audit apps, remove what you do not need and speed up the rest.', 'shopify')));
     },
   });
 }
@@ -119,7 +120,7 @@ function mountPlatform(c) {
       const ev = p.evidence.length ? panel('What we saw', h('ul', { class: 'sh-list' }, p.evidence.map(e => h('li', {}, e)))) : null;
       const shop = p.isShopify ? panel('This is a Shopify store', h('p', {}, p.headless ? 'It uses a headless or custom storefront on top of Shopify.' : 'Use the other checkers to look closer.'),
         h('ul', { class: 'sh-list' }, [['shopify-theme-detector', 'Find its theme'], ['shopify-app-detector', 'See its apps'], ['shopify-store-info-checker', 'Read its store details'], ['shopify-store-product-viewer', 'Browse its products']].map(([s, t]) => h('li', {}, toolLink(s, t))))) : null;
-      const cards = p.isShopify ? [sleekFor(d.apps), ctaServices()] : p.id === 'squarespace' ? [ctaSquarespace(), ctaShopify('switch')] : [ctaShopify('switch'), ctaServices('Moving to Shopify? We can rebuild your store there and move your products, pages and redirects.')];
+      const cards = p.isShopify ? [sleekFor(d.apps), ctaServices()] : platformCards(p);
       return h('div', {}, head, ev, shop, ctaStack(...cards));
     },
   });
@@ -143,7 +144,7 @@ function mountInfo(c) {
         ['Apps detected', String(d.apps.length)],
       ]);
       return h('div', {}, head, panel('Store details', rows),
-        h('p', { class: 'sh-more' }, 'Next: ', toolLink('shopify-store-product-viewer', 'browse this store\'s products'), ', ', toolLink('shopify-theme-detector', 'see its theme'), ' or ', toolLink('shopify-seo-checker', 'check its SEO'), '.'),
+        h('p', { class: 'sh-more' }, 'Next: ', toolLink('shopify-store-product-viewer', 'browse this store\'s products'), ', ', toolLink('shopify-theme-detector', 'see its theme'), ' or ', toolLink('website-seo-checker', 'check its SEO'), '.'),
         ctaStack(sleekFor(d.apps), ctaShopify('own'), ctaServices()));
     },
   });
@@ -152,19 +153,20 @@ function mountInfo(c) {
 // ======================================================= 5. store status
 function mountStatus(c) {
   checker(c, {
-    label: 'Store web address', button: 'Check status',
-    intro: 'Check whether a Shopify store is open, behind a password page or not answering.',
+    label: 'Website address', button: 'Check status',
+    intro: 'Check whether a website or store is up, behind a password page or not answering.',
     run(d) {
-      const host = hostOf(d.url);
-      if (!d.platform.isShopify) return notShopify(d, 'This checker is made for Shopify stores.');
+      const host = hostOf(d.url), st = siteStatus(d), p = d.platform;
       const msg = {
-        live: ['Open for visitors', 'The store loads normally and shows its storefront.'],
+        live: ['Up and answering', 'The site loads normally for visitors.'],
         password: ['Behind a password page', 'Visitors see a password page, so the store is either not launched yet or paused. It is common for a new store or one that is being rebuilt. We do not try to get past the password.'],
-        error: ['Not answering properly', `The server answered with an error (HTTP ${d.httpStatus}). That can be a short outage or a problem with the store.`],
-      }[d.status] || ['Unknown', ''];
-      const rows = kv([['Status', msg[0]], ['HTTP status', String(d.httpStatus)], ['Answer time', `${d.responseMs} ms`], ['Checked address', d.url], ['Redirected from', d.redirected ? d.requestedUrl : ''], ['Storefront type', d.platform.name], ['Time checked', new Date(d.scannedAt).toLocaleString('en-US')]]);
+        error: [d.httpStatus >= 500 ? 'Not answering properly' : 'Page not available', d.httpStatus >= 500 ? `The server answered with an error (HTTP ${d.httpStatus}). That can be a short outage or a problem with the site.` : `The site answered with HTTP ${d.httpStatus}. The page may have moved, or the site may block automated checks.`],
+      }[st];
+      const rows = kv([['Status', msg[0]], ['HTTP status', String(d.httpStatus)], ['Answer time', `${d.responseMs} ms`], ['Checked address', d.url], ['Redirected from', d.redirected ? d.requestedUrl : ''], ['Platform', p.id === 'unknown' ? 'Not identified' : p.name], ['Time checked', new Date(d.scannedAt).toLocaleString('en-US')]]);
+      const what = st === 'password' ? 'Ready to launch? We can finish the store, test it and take the password off.' : st === 'error' ? 'Site problems cost sales. We can find the cause and fix it.' : undefined;
       return h('div', {}, resultHead(`${host}: ${msg[0].toLowerCase()}`, msg[1], statusPill(d)), panel('Details', rows),
-        d.status === 'password' ? ctaStack(ctaServices('Ready to launch? We can finish the store, test it and take the password off.'), ctaShopify('own')) : ctaStack(ctaServices(), ctaShopify('own')));
+        h('p', { class: 'sh-more' }, 'Next: ', toolLink('website-speed-checker', 'test how fast it loads'), ' or ', toolLink('website-seo-checker', 'check its on-page SEO'), '.'),
+        ctaStack(...platformCards(p, what)));
     },
   });
 }
@@ -214,7 +216,7 @@ function mountProducts(c) {
         d.collections.length ? h('details', { class: 'sh-details' }, h('summary', {}, `${d.collections.length} collections`), h('ul', { class: 'sh-chiplist' }, d.collections.slice(0, 80).map(x => h('li', {}, x.title)))) : null);
       tools.hidden = false; draw();
       out.replaceChildren(meta, panel('Products', tools, list), h('p', { class: 'sh-more' }, 'Next: ', toolLink('shopify-store-info-checker', 'read this store\'s details'), ' or ', toolLink('shopify-theme-detector', 'find its theme'), '.'),
-        ctaStack(ctaShopify('own'), ctaServices('Want help researching a niche or building a store like this? We build Shopify stores from scratch.')));
+        ctaStack(ctaShopify('own'), ctaServices('We build Shopify stores from scratch and help you research a niche first.', 'shopify')));
     },
   });
   [q, sortSel, sale, stock].forEach(el => el.addEventListener(el === q ? 'input' : 'change', () => { shown = 40; if (state) draw(); }));
@@ -228,6 +230,6 @@ export const SHOPIFY_DETECT_TOOLS = [
   T('apps', 'shopify-app-detector', 'Shopify App Detector', 'Find the apps, widgets and tracking tools a Shopify store loads.', 'shopify app detector what apps does this store use klaviyo judge.me recharge', 'shapps', mountApps),
   T('cms', 'website-cms-detector', 'Website Platform and CMS Detector', 'Find out if a site runs on Shopify, WooCommerce, Wix, Squarespace, BigCommerce or something else.', 'cms detector what platform is this website built with shopify woocommerce wix squarespace bigcommerce', 'shcms', mountPlatform),
   T('info', 'shopify-store-info-checker', 'Shopify Store Info Checker', 'Read a store\'s public details: name, location, currency, product count and shipping reach.', 'shopify store info checker store name country currency products myshopify domain', 'shstore', mountInfo),
-  T('status', 'shopify-store-status-checker', 'Shopify Store Status Checker', 'Check if a Shopify store is open, behind a password page or not answering.', 'shopify store status password protected is store open down checker', 'shstatus', mountStatus),
+  T('status', 'website-status-checker', 'Website Status Checker', 'Check if a website or store is up, behind a password page or not answering.', 'website status checker is website down is store open password protected uptime shopify wix wordpress', 'shstatus', mountStatus),
   T('products', 'shopify-store-product-viewer', 'Shopify Store Product Viewer', 'Browse any store\'s public products with prices, vendors and the date each was added.', 'shopify product viewer products.json competitor products prices newest', 'shbag', mountProducts),
 ];

@@ -8,7 +8,7 @@ import { SHOPIFY_TOOLS } from './kits/shopify.js';
 
 // label = the category chip and the data-cat value on cards
 export const KITS = [
-  { id: 'shopify', label: 'Shopify', title: 'Shopify tools', tools: SHOPIFY_TOOLS },
+  { id: 'shopify', label: 'Website & store', title: 'Website and store tools', tools: SHOPIFY_TOOLS },
   { id: 'image', label: 'Images', title: 'Image tools', tools: IMAGE_TOOLS },
   { id: 'qr', label: 'QR codes', title: 'QR code tools', tools: QR_TOOLS },
   { id: 'media', label: 'Video & audio', title: 'Video and audio tools', tools: MEDIA_TOOLS },

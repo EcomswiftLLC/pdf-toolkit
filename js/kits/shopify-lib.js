@@ -1,7 +1,7 @@
 // Shared pieces for the Shopify tools: service client, address form, result building blocks and the recommendation cards.
 import { h, icon } from '../core.js';
 import { field, note, panel, announce, stats } from '../ui.js';
-import { API_BASE, SHOPIFY_AFFILIATE, SQUARESPACE_AFFILIATE, SLEEK_BUNDLES, SERVICE_LINKS, EXAMPLES, AUDIT_URL, affUrl } from './shopify-config.js';
+import { API_BASE, SHOPIFY_AFFILIATE, SQUARESPACE_AFFILIATE, SLEEK_BUNDLES, SERVICE_LINKS, EXAMPLES, AUDIT_URL, SITE, PLATFORM_PAGES, WIX_APPS, affUrl } from './shopify-config.js';
 
 export { h, icon, field, note, panel, announce, stats, affUrl, AUDIT_URL };
 
@@ -73,7 +73,7 @@ export function resultHead(title, sub, status) {
 }
 
 // ---- recommendation cards (every card with an affiliate link carries the disclosure) ----
-export const disclosure = () => h('p', { class: 'sh-disc' }, 'Some links on this page are affiliate links. If you sign up through them we may earn a commission, at no extra cost to you. Ecom Swift LLC is not affiliated with or endorsed by Shopify.');
+export const disclosure = () => h('p', { class: 'sh-disc' }, 'Some links on this page are affiliate links. If you sign up through them we may earn a commission, at no extra cost to you. Ecom Swift LLC is not affiliated with or endorsed by Shopify or Squarespace.');
 
 function cta({ cls, title, body, actions, foot }) {
   return h('div', { class: 'sh-cta ' + (cls || '') }, h('div', { class: 'sh-cta-t' }, h('h2', {}, title), h('p', {}, body)), h('div', { class: 'sh-cta-a' }, ...actions), foot || null);
@@ -88,19 +88,51 @@ export function ctaShopify(kind = 'start') {
   return cta({ cls: 'sh-cta-shopify', title: copy[0], body: copy[1], actions: [aff(SHOPIFY_AFFILIATE, [copy[2], icon('right', 'sm')], 'btn btn-primary'), ext(SERVICE_LINKS.build, 'Have us build it', 'btn btn-quiet')] });
 }
 export function ctaSquarespace() {
-  return cta({ cls: 'sh-cta-sqsp', title: 'This site runs on Squarespace', body: 'Good for portfolios and simple sites, and free to try. To sell products, a Shopify store may fit better.',
+  return cta({ cls: 'sh-cta-sqsp', title: 'This site runs on Squarespace', body: 'A good fit for portfolios, blogs and simple sites, and free to try. Want to sell products at scale? Shopify is built for it.',
     actions: [aff(SQUARESPACE_AFFILIATE, ['Try Squarespace', icon('right', 'sm')], 'btn btn-primary'), aff(SHOPIFY_AFFILIATE, 'See Shopify for selling', 'btn btn-quiet')] });
 }
 export function ctaSleek(reason) {
   return cta({ cls: 'sh-cta-sleek', title: 'Raise order value with Sleek Bundles', body: reason || 'Bundles, quantity breaks, upsells and subscriptions on your product pages, with no code. Built by Ecom Swift LLC.',
     actions: [ext(SLEEK_BUNDLES, ['See Sleek Bundles', icon('right', 'sm')], 'btn btn-primary')] });
 }
-export function ctaServices(what) {
-  return cta({ cls: 'sh-cta-svc', title: 'Want this fixed for you?', body: what || 'We build, speed up and redesign Shopify stores. Start with our free audit of your SEO, speed, conversion and AI visibility.',
-    actions: [ext(AUDIT_URL, ['Get a free store audit', icon('right', 'sm')], 'btn btn-primary'), ext(SITE_CONTACT, 'Talk to us', 'btn btn-quiet')] });
+// platform: the detected platform id ('shopify', 'wix', ...) or null. The free audit is for Shopify stores, so other platforms get our service page instead.
+export function ctaServices(what, platform, title) {
+  const pg = platform && PLATFORM_PAGES[platform];
+  const name = pg ? pg.name : null;
+  const auditable = !platform || platform === 'shopify';
+  const body = what || (name ? `We build, speed up and redesign ${name} sites. Tell us what you need and we will quote it.` : 'We build, speed up and redesign online stores and websites. Tell us what you need and we will quote it.');
+  const actions = auditable
+    ? [ext(AUDIT_URL, ['Get a free store audit', icon('right', 'sm')], 'btn btn-primary'), ext(SITE_CONTACT, 'Talk to us', 'btn btn-quiet')]
+    : [ext(pg && pg.service ? pg.service : SITE_CONTACT, [name ? `See our ${name} services` : 'Talk to us', icon('right', 'sm')], 'btn btn-primary'), ext(SITE_CONTACT, 'Talk to us', 'btn btn-quiet')];
+  return cta({ cls: 'sh-cta-svc', title: title || 'Want this fixed for you?', body, actions });
 }
 const SITE_CONTACT = 'https://www.ecomswiftllc.com/contact';
-export const ctaStack = (...cards) => h('div', { class: 'sh-cta-stack' }, ...cards.filter(Boolean), disclosure());
+// Our own Wix apps (App Market listings), shown when the scanned site runs on Wix.
+export function ctaWix() {
+  return h('div', { class: 'sh-cta sh-cta-wix' }, h('div', { class: 'sh-cta-t' }, h('h2', {}, 'Apps for Wix sites, by Ecom Swift LLC'), h('p', {}, 'Built for Wix stores and sites, free to try from the Wix App Market.')),
+    h('ul', { class: 'sh-cta-apps' }, WIX_APPS.map(a => h('li', {}, ext(a.url, [h('b', {}, a.name), h('span', {}, a.blurb)])))),
+    h('div', { class: 'sh-cta-a' }, ext(WIX_APPS_PAGE, ['All our Wix apps', icon('right', 'sm')], 'btn btn-quiet')));
+}
+const WIX_APPS_PAGE = SITE + '/wix-apps';
+// Platforms where our own plugins, themes or apps are the better match than a signup.
+export function ctaPlatformPages(id) {
+  const pg = PLATFORM_PAGES[id];
+  if (!pg || !pg.products) return null;
+  return cta({ cls: 'sh-cta-sleek', title: pg.products.title, body: pg.products.body, actions: pg.products.links.map(([t, u], i) => ext(u, [t, icon('right', 'sm')], i ? 'btn btn-quiet' : 'btn btn-primary')) });
+}
+const SWITCH_TO_SHOPIFY = new Set(['magento', 'prestashop', 'opencart', 'salesforce', 'shopware', 'ecwid', 'weebly', 'godaddy']);
+// The recommendation cards for a scanned site on any platform. platform = { id, name, isShopify } or null when unknown.
+export function platformCards(platform, what) {
+  const id = platform ? platform.id : null;
+  if (id === 'shopify' || (platform && platform.isShopify)) return [ctaSleek(), ctaServices(what, 'shopify')];
+  if (id === 'wix') return [ctaWix(), ctaServices(what, 'wix')];
+  if (id === 'squarespace') return [ctaSquarespace(), ctaServices(what, 'squarespace')];
+  if (id === 'woocommerce' || id === 'wordpress' || id === 'bigcommerce') return [ctaPlatformPages(id), ctaServices(what, id)];
+  if (SWITCH_TO_SHOPIFY.has(id)) return [ctaShopify('switch'), ctaServices(what)];
+  return [ctaServices(what)];
+}
+
+export const ctaStack = (...cards) => { const k = cards.filter(Boolean); return h('div', { class: 'sh-cta-stack' }, ...k, k.some(c => c.querySelector && c.querySelector('a[rel~="sponsored"]')) ? disclosure() : null); };
 
 export const BUNDLE_APP_IDS = ['sleek-bundles', 'rebuy', 'zipify', 'reconvert', 'aftersell', 'fastbundle', 'kaching', 'bold-bundles', 'upcart', 'carthook'];
 export const SUBSCRIPTION_APP_IDS = ['recharge', 'appstle', 'skio', 'seal-subscriptions', 'ordergroove', 'smartrr', 'paywhirl', 'bold-subscriptions'];

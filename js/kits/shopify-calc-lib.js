@@ -120,7 +120,7 @@ export function profitWorking(r, c, sym = '$') {
   const lines = [];
   lines.push(`Sale price: ${m(r.S)}.${r.refund ? ` Expected refunds take off ${m(r.refund)}.` : ''}`);
   lines.push(`Payment processing: ${decText(c.feePct)}% of ${m(r.S)} = ${m(r.feeVar)}, plus ${m(r.feeFixed)} fixed = ${m(r.fee)}.`);
-  if (c.txnPct.n !== 0n) lines.push(`Shopify transaction fee: ${decText(c.txnPct)}% of ${m(r.S)} = ${m(r.txn)}.`);
+  if (c.txnPct.n !== 0n) lines.push(`Platform transaction fee: ${decText(c.txnPct)}% of ${m(r.S)} = ${m(r.txn)}.`);
   if (c.refundPct.n !== 0n) lines.push(`Refunds: ${decText(c.refundPct)}% of ${m(r.S)} = ${m(r.refund)} on average per order.`);
   lines.push(`Product ${m(r.cost)} + shipping ${m(r.ship)} + packaging and other ${m(r.pack)} + ads ${m(r.ad)}.`);
   const costs = r.fee + r.txn + r.refund + r.cost + r.ship + r.pack + r.ad;
@@ -135,7 +135,7 @@ export function priceWorking(c, target, S, sym = '$') {
   const m = v => fmtCents(v, sym);
   const F = c.feeFixed + c.cost + c.ship + c.pack + (c.adMode === 'roas' ? 0n : c.ad);
   const parts = [`${decText(c.feePct)}% payment fee`];
-  if (c.txnPct.n !== 0n) parts.push(`${decText(c.txnPct)}% Shopify fee`);
+  if (c.txnPct.n !== 0n) parts.push(`${decText(c.txnPct)}% platform fee`);
   if (c.refundPct.n !== 0n) parts.push(`${decText(c.refundPct)}% refunds`);
   if (c.adMode === 'roas') parts.push(`${fmtHund(roundDiv(10000n * P10(c.roas.s), c.roas.n))} ads (1 / ROAS)`);
   const out = [`Costs that stay the same on every order: ${m(F)} (product ${m(c.cost)}, shipping ${m(c.ship)}, packaging and other ${m(c.pack)}, fixed fee ${m(c.feeFixed)}${c.adMode === 'roas' ? '' : `, ads ${m(c.ad)}`}).`,
@@ -735,7 +735,8 @@ export function buildPolicies(a, today = '') {
   const where = [String(a.region || '').trim(), String(a.country || '').trim()].filter(Boolean).join(', ');
   v.h('Who we are');
   v.p(`${store(v)} is based in ${where || v.P('state or region and country')}. You can contact us at ${email(v)}.`);
-  v.p('Our online store is built on Shopify. Shopify processes information for us so that the store, cart and checkout work.');
+  const plat = String(a.platform || '').trim() || v.P('store platform');
+  v.p(`Our online store is built on ${plat}. ${plat} processes information for us so that the store, cart and checkout work.`);
   v.h('Information we collect');
   v.li('Order details: your name, email address, billing and shipping address, phone number if you give one, and the items you order.');
   v.li('Payment information: you enter your payment details with our payment providers, ' + (String(a.payments || '').trim() ? `which are ${String(a.payments).trim()}` : `which are ${v.P('payment providers you use')}`) + '.');

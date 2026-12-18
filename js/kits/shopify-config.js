@@ -18,3 +18,20 @@ export const EXAMPLES = ['allbirds.com', 'colourpop.com', 'brooklinen.com'];
 // Any link to shopify.com or squarespace.com goes through the owner's Impact links as a deep link (?u=<destination>), so every click is tracked.
 // Our own Sleek Bundles listing stays a direct App Store link, so installs show up in our Partner dashboard.
 export const affUrl = (dest, program = 'shopify') => (program === 'squarespace' ? SQUARESPACE_AFFILIATE : SHOPIFY_AFFILIATE) + '?u=' + encodeURIComponent(dest);
+
+// Our own pages and listings per platform. Used to recommend the right thing for the platform a scanned site runs on.
+export const PLATFORM_PAGES = {
+  shopify: { name: 'Shopify', service: SERVICE_LINKS.build },
+  wix: { name: 'Wix', service: SITE + '/wix' },
+  squarespace: { name: 'Squarespace', service: SITE + '/squarespace' },
+  woocommerce: { name: 'WooCommerce', service: SITE + '/woocommerce', products: { title: 'WooCommerce plugins and themes', body: 'Plugins and themes built by Ecom Swift LLC for WooCommerce stores.', links: [['See WooCommerce plugins', SITE + '/woocommerce-plugins'], ['Themes', SITE + '/woocommerce-themes']] } },
+  wordpress: { name: 'WordPress', service: SITE + '/wordpress', products: { title: 'WordPress themes', body: 'Themes built by Ecom Swift LLC for WordPress sites and blogs.', links: [['See WordPress themes', SITE + '/wordpress-themes']] } },
+  bigcommerce: { name: 'BigCommerce', service: SITE + '/bigcommerce' },
+};
+// Our Wix App Market listings (the same ones our Wix apps promote).
+const WIX_MARKET = 'https://www.wix.com/app-market/ecom-swift-llc-';
+export const WIX_APPS = [
+  { name: 'Products Bundles & Upsells', blurb: 'Bundles, quantity breaks and upsells for Wix Stores', url: WIX_MARKET + 'bundle-boost' },
+  { name: 'Reviewly: Photo, UGC Reviews', blurb: 'Product reviews with photos from your customers', url: WIX_MARKET + 'reviewly-photo-ugc-reviews' },
+  { name: 'SEO AUDIT: Rank in AEO, GEO', blurb: 'Find and fix SEO gaps for search and AI answers', url: WIX_MARKET + 'seo-checker' },
+];

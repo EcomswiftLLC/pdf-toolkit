@@ -10,7 +10,18 @@ const noKits = { name: 'no-kits', setup(b) {
   b.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({ contents: 'export const KITS = [], KIT_TOOLS = [];', loader: 'js' }));
   b.onLoad({ filter: /.*/, namespace: 'stubcss' }, () => ({ contents: '', loader: 'text' }));
 } };
+// Website and store tools only (js/element.shop.bundle.js): the lighter file the tool pages of that kit load, so they open fast.
+const shopOnly = { name: 'shop-only', setup(b) {
+  b.onResolve({ filter: /\/registry\.js$/ }, () => ({ path: 'registry-shop', namespace: 'shopreg' }));
+  b.onResolve({ filter: /kit-(image|text|calc|qr|media)\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
+  b.onLoad({ filter: /.*/, namespace: 'shopreg' }, () => ({ contents: `import { SHOPIFY_TOOLS } from ${JSON.stringify(path.resolve('js/kits/shopify.js').replace(/\\/g, '/'))};
+export const KITS = [{ id: 'shopify', label: 'Website & store', title: 'Website and store tools', tools: SHOPIFY_TOOLS }];
+for (const k of KITS) for (const t of k.tools) { t.kit = k.id; t.category = k.label; }
+export const KIT_TOOLS = KITS.flatMap(k => k.tools);`, loader: 'js', resolveDir: path.resolve('js') }));
+  b.onLoad({ filter: /.*/, namespace: 'stubcss' }, () => ({ contents: '', loader: 'text' }));
+} };
 Promise.all([
   esbuild.build({ ...common, outfile: 'js/element.bundle.js', plugins: [noKits] }),
   esbuild.build({ ...common, outfile: 'js/element.all.bundle.js' }),
+  esbuild.build({ ...common, outfile: 'js/element.shop.bundle.js', plugins: [shopOnly] }),
 ]).catch(() => process.exit(1));

@@ -36,7 +36,7 @@ function trust(all, custom) {
 
 function hubAllKits() {
   if (!native) document.title = 'Free online tools';
-  $('#head').replaceChildren(h('h1', {}, 'Free online tools'), h('p', { class: 'lede' }, 'Check any Shopify store, merge PDFs, compress images, make QR codes, clean up text and run quick calculations. Files stay in your browser and there is no sign-up.'));
+  $('#head').replaceChildren(h('h1', {}, 'Free online tools'), h('p', { class: 'lede' }, 'Check any website or store, merge PDFs, compress images, make QR codes, clean up text and run quick calculations. Files stay in your browser and there is no sign-up.'));
   let cat = 'All', term = '';
   // The PDF tools lead the list; they are not part of KITS (the PDF-only bundle has no kits), so the hub adds them here.
   const ALL = [...KITS.filter(k => k.id === 'shopify'), { id: 'pdf', label: 'PDF', title: 'PDF tools', tools: TOOLS }, ...KITS.filter(k => k.id !== 'shopify')]; // the newest, most searched kit leads
@@ -61,7 +61,7 @@ function hubAllKits() {
   });
   input.addEventListener('input', () => { term = input.value.trim().toLowerCase(); draw(); });
   $('#main').replaceChildren(h('div', { class: 'hub-top' }, h('div', { class: 'search' }, icon('search'), input), cats), sections);
-  $('#trust').replaceChildren(trust(true, 'Most tools run in your browser. The Shopify checkers send only the web address you type.'));
+  $('#trust').replaceChildren(trust(true, 'Most tools run in your browser. The website checkers send only the web address you type.'));
   draw();
 }
 

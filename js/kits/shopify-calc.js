@@ -3,7 +3,7 @@
 // Classes are prefixed shc- (see css/kit-shopify-calc.css).
 import { registerIcons } from '../core.js';
 import { h, icon, field, textarea, select, seg, check, panel, answer, note, copyButton, downloadButton, bind, announce, stack, row, stats, setStats, uid, debounce } from '../ui.js';
-import { ctaStack, ctaShopify, tableOf, pill } from './shopify-lib.js';
+import { ctaStack, ctaShopify, ctaServices, tableOf, pill } from './shopify-lib.js';
 import * as L from './shopify-calc-lib.js';
 
 registerIcons({
@@ -55,9 +55,9 @@ function mountProfit(root) {
   const adMode = seg({ label: 'How do you want to enter ad spend?', value: 'amount', choices: [{ v: 'amount', t: 'Cost per order' }, { v: 'roas', t: 'Set by a ROAS target' }], onInput: () => upd() });
   const ad = mny({ label: 'Ad cost per order', help: 'Total ad spend divided by orders. Leave empty for no ads.' });
   const roas = nbox({ label: 'Target ROAS', suffix: 'x', help: 'Revenue for each 1.00 spent on ads. A ROAS of 4 means ads cost 25% of the price.' }, v => { const r = L.parseDec(v, { maxDp: 2 }); if (r.kind === 'ok' && (r.n === 0n || Number(r.n) / 10 ** r.s > 1000)) return { kind: 'bad', msg: 'Enter a ROAS above 0 and up to 1000, for example 3.5.' }; return r; });
-  const fee = pct({ label: 'Payment processing fee', value: '2.9', help: 'Example rate. Your real rate depends on your Shopify plan, your country and your payment provider. Check Settings > Payments in your admin.' }, { max: 100, maxExcl: true });
+  const fee = pct({ label: 'Payment processing fee', value: '2.9', help: 'Example rate. Your real rate depends on your platform plan, your country and your payment provider. Check the payments settings in your admin.' }, { max: 100, maxExcl: true });
   const feeFixed = mny({ label: 'Fixed fee per order', value: '0.30', help: 'Example amount. Check your payment provider for the real figure.' });
-  const txn = pct({ label: 'Shopify transaction fee (optional)', value: '0', help: 'Some plans charge this when you use an outside payment provider. Check your plan. Leave 0 if it does not apply.' }, { max: 100, maxExcl: true });
+  const txn = pct({ label: 'Platform transaction fee (optional)', value: '0', help: 'Some platforms charge this when you use an outside payment provider. Check your plan. Leave 0 if it does not apply.' }, { max: 100, maxExcl: true });
   const refund = pct({ label: 'Refund and return rate (optional)', help: 'The share of orders you refund. Refunded orders count as lost revenue, and fees and costs are not recovered.' }, { max: 100 });
   const example = h('button', { class: 'btn btn-quiet btn-sm', type: 'button' }, icon('check', 'sm'), 'Fill in an example');
   example.addEventListener('click', () => {
@@ -81,7 +81,7 @@ function mountProfit(root) {
   const notes = h('div', { class: 'shc-notes' });
   const working = h('ol', { class: 'shc-working' });
   const workWrap = h('details', { class: 'shc-details', open: true }, h('summary', {}, 'Show the arithmetic'), working);
-  const cta = ctaStack(ctaShopify('tools'));
+  const cta = ctaStack(ctaServices('We build, speed up and grow online stores on Shopify, Wix, WooCommerce, BigCommerce and more. Tell us what you need.', null, 'Need help with your store?'), ctaShopify('tools'));
   const outputs = panel('Result', ans.el, notes, tiles, workWrap, cta);
   outputs.classList.add('shc-result');
   root.append(h('div', { class: 'lt-cols shc-cols' }, inputs, outputs));
@@ -151,27 +151,27 @@ function mountProfit(root) {
 }
 
 export const PROFIT_TOOL = {
-  id: 'shopify-profit-calculator', slug: 'shopify-profit-calculator', name: 'Shopify Profit Margin Calculator',
+  id: 'ecommerce-profit-margin-calculator', slug: 'ecommerce-profit-margin-calculator', name: 'Ecommerce Profit Margin Calculator',
   blurb: 'Work out profit, margin, markup and break-even ROAS per order, or the price you need for a target margin.',
-  keywords: 'shopify profit margin markup break even roas price fees ads refunds target margin calculator ecommerce',
+  keywords: 'ecommerce profit margin calculator markup break even roas price fees ads refunds target margin shopify wix woocommerce',
   icon: 'shc-profit', kind: 'live', trust: TRUST,
   seo: {
-    title: 'Shopify Profit Margin Calculator' + SUFFIX,
-    description: 'Shopify profit margin calculator: work out net profit, margin, markup and break-even ROAS per order after fees, shipping, ads and refunds.',
-    h1: 'Shopify Profit Margin Calculator',
-    intro: 'Shopify profit margin calculator: enter your price and costs to see what you keep from each order after payment fees, shipping, packaging, ads and refunds. You also get margin, markup, break-even ROAS, break-even price and profit at 10, 50 and 100 orders a month. The arithmetic is shown. It runs in your browser.',
+    title: 'Ecommerce Profit Margin Calculator' + SUFFIX,
+    description: 'Ecommerce profit margin calculator: work out net profit, margin, markup and break-even ROAS per order after fees, shipping, ads and refunds.',
+    h1: 'Ecommerce Profit Margin Calculator',
+    intro: 'Ecommerce profit margin calculator: enter your price and costs to see what you keep from each order after payment fees, shipping, packaging, ads and refunds. You also get margin, markup, break-even ROAS, break-even price and profit at 10, 50 and 100 orders a month. The arithmetic is shown. It works for any store, on Shopify, Wix, WooCommerce or anywhere else, and runs in your browser.',
     steps: ['Enter the selling price, any discount and your costs per order.', 'Set your ad cost, payment fees and refund rate. The fee rates are examples, so change them to match your plan.', 'Read the profit, margin and break-even figures, or switch to the target margin mode to find the price you need.'],
     faq: [
-      ['How is net profit per order worked out?', 'It starts with the price the customer pays after any discount. It then takes off the payment fee, any Shopify transaction fee, the expected refunds, your product cost, shipping, packaging and ad cost. The tool shows each step under the result.'],
+      ['How is net profit per order worked out?', 'It starts with the price the customer pays after any discount. It then takes off the payment fee, any platform transaction fee, the expected refunds, your product cost, shipping, packaging and ad cost. The tool shows each step under the result.'],
       ['What is the difference between margin and markup?', 'Margin is profit divided by the sale price. Markup is profit divided by your total cost. A product that sells for 100 and costs 60 in total has a 40% margin and a 66.67% markup.'],
-      ['Are the default payment fees right for my store?', 'No. 2.9% plus 0.30 is only an example. Your real rate depends on your Shopify plan, your country and your payment provider. Check Settings > Payments in your admin, then type your own rates.'],
+      ['Are the default payment fees right for my store?', 'No. 2.9% plus 0.30 is only an example. Your real rate depends on your platform plan, your country and your payment provider. Check the payments settings in your store admin, then type your own rates.'],
       ['How is break-even ROAS calculated?', 'It is the sale price divided by the profit you make before ad spend. If your ads return less revenue than that for each 1.00 spent, you lose money on those orders. When the order loses money before ads, the tool says no ad return can break even.'],
       ['How are refunds counted?', 'The refund rate is the share of orders you refund. Each refunded order counts as lost revenue. The tool assumes you do not get back fees, shipping, ad cost or the product, so the result is cautious. Set the rate to 0 to leave refunds out.'],
       ['How does the target margin mode find the price?', 'It solves for the price at which profit divided by price equals your target, rounds up to the next cent, then checks the answer by running the full profit sum at that price. If fees, refunds and your target add up to 100% or more, no price can reach it and the tool says so.'],
       ['Does this include sales tax or VAT?', 'No. Enter prices and costs without tax. Tax collected for the government is not your revenue.'],
       ['Is anything sent to a server?', 'No. The sums are done in your browser, nothing is uploaded and nothing is saved.'],
     ],
-    related: ['discount-calculator', 'percentage-calculator', 'shopify-policy-generator', 'shopify-csv-validator'],
+    related: ['discount-calculator', 'percentage-calculator', 'store-policy-generator', 'shopify-csv-validator'],
   },
   mount: mountProfit,
 };
@@ -291,7 +291,7 @@ export const CSV_TOOL = {
       ['Why are capital letters in a handle a warning?', 'Shopify handles are lower case, and handles that differ only by case point to the same product. Use lower-case letters, numbers and dashes.'],
       ['Is my file uploaded anywhere?', 'No. The file is read in your browser with your browser, up to 10 MB, and nothing is sent or saved.'],
     ],
-    related: ['shopify-redirect-mapper', 'shopify-profit-calculator', 'shopify-policy-generator', 'remove-duplicate-lines'],
+    related: ['shopify-redirect-mapper', 'ecommerce-profit-margin-calculator', 'store-policy-generator', 'remove-duplicate-lines'],
   },
   mount: mountCsv,
 };
@@ -330,7 +330,8 @@ function mountPolicy(root) {
   F.region = txt('State or region (optional)', { placeholder: 'Texas' });
   F.bizType = select({ label: 'What do you sell?', choices: [{ v: 'physical', t: 'Physical products' }, { v: 'digital', t: 'Digital products only' }, { v: 'both', t: 'Physical and digital products' }, { v: 'dropship', t: 'Physical products fulfilled by suppliers (dropshipping)' }], value: 'physical' });
   F.currency = txt('Currency', { placeholder: 'USD', help: 'Used in prices and the free shipping line.', maxlength: 12 });
-  F.payments = txt('Payment providers', { placeholder: 'Shopify Payments, PayPal', help: 'The providers a customer pays through.' });
+  F.platform = txt('Store platform', { placeholder: 'Shopify, Wix or WooCommerce', help: 'Named in the privacy policy as the platform your store runs on.' });
+  F.payments = txt('Payment providers', { placeholder: 'Stripe, PayPal', help: 'The providers a customer pays through.' });
   F.returnDays = txt('Return window, in days', { inputmode: 'numeric', placeholder: '30' });
   F.returnShip = select({ label: 'Who pays for return shipping?', choices: [{ v: '', t: 'Choose one' }, { v: 'customer', t: 'The customer' }, { v: 'store', t: 'We do' }, { v: 'fault', t: 'We do if it is our mistake, otherwise the customer' }], value: '' });
   F.restock = select({ label: 'Restocking fee', choices: [{ v: '', t: 'Choose one' }, { v: 'none', t: 'No restocking fee' }, { v: 'percent', t: 'Yes, a percentage of the item price' }], value: '' });
@@ -381,7 +382,7 @@ function mountPolicy(root) {
   const notice = h('div', { class: 'alert warn shc-notice', role: 'note' }, icon('alert'), h('div', { style: 'min-width:0' }, h('strong', {}, 'Starting templates, not legal advice. '), 'A lawyer should review these texts before you use them. Shopify can also create basic policy templates for you in Settings > Policies.'));
   const skip = h('a', { class: 'shc-skip', href: '#' }, 'Go to your policies');
   const form = panel('Your answers',
-    group('About your store', F.storeName, F.legalName, F.url, F.email, row(F.country, F.region), F.bizType, F.currency, F.payments),
+    group('About your store', F.storeName, F.legalName, F.url, F.email, row(F.country, F.region), F.bizType, F.currency, F.platform, F.payments),
     group('Returns and refunds', F.returnDays, F.returnShip, F.restock, F.restockPct, F.refundMethod, F.refundDays, F.unused, F.exchanges, F.nonReturnable, F.returnAddress),
     group('Shipping', F.shipRegions, row(F.procMin, F.procMax), F.carriers, F.delivery, F.freeAbove, F.duties, F.tracking),
     group('Privacy and data', F.collectEmails, F.analytics, F.analyticsTools, F.ads, F.adsPlatforms, F.euUk, F.retention));
@@ -408,7 +409,7 @@ function mountPolicy(root) {
   const dl = downloadButton(() => (docs ? L.policyToText(docs[cur]) : ''), () => FILES[cur], 'Download .txt', 'text/plain;charset=utf-8', 'btn btn-quiet');
   const docHost = h('div', { class: 'shc-dochost', role: 'tabpanel', id: panelId, tabindex: '0' });
   const bar = h('div', { class: 'shc-bar' }, tabInfo, h('div', { class: 'lt-bar shc-bar-b' }, copy, dl));
-  const cta = ctaStack(ctaShopify('tools'));
+  const cta = ctaStack(ctaServices('We build, speed up and grow online stores on Shopify, Wix, WooCommerce, BigCommerce and more. Tell us what you need.', null, 'Need help with your store?'), ctaShopify('tools'));
   const out = panel('Your policies', tablist, bar, docHost, cta);
   out.classList.add('shc-result'); out.id = panelId + '-out'; out.setAttribute('tabindex', '-1');
   skip.addEventListener('click', e => { e.preventDefault(); out.scrollIntoView({ block: 'start' }); out.focus({ preventScroll: true }); });
@@ -436,27 +437,27 @@ function mountPolicy(root) {
 }
 
 export const POLICY_TOOL = {
-  id: 'shopify-policy-generator', slug: 'shopify-policy-generator', name: 'Shopify Policy Generator',
+  id: 'store-policy-generator', slug: 'store-policy-generator', name: 'Store Policy Generator',
   blurb: 'Answer a few questions and get starting drafts of a refund, shipping, privacy and terms of service policy for your store.',
-  keywords: 'shopify policy generator refund return shipping privacy terms of service template store policies',
+  keywords: 'store policy generator refund policy shipping policy privacy policy terms of service template shopify wix woocommerce',
   icon: 'shc-policy', kind: 'live', trust: TRUST,
   seo: {
-    title: 'Shopify Policy Generator' + SUFFIX,
-    description: 'Shopify policy generator: answer a few questions to get starting drafts of a refund, shipping, privacy and terms of service policy for your store.',
-    h1: 'Shopify Policy Generator',
-    intro: 'Shopify policy generator: answer questions about your store, returns, shipping and data, and get four plain-text drafts: a refund policy, a shipping policy, a privacy policy and terms of service. The texts use only your answers, and anything you skip is marked with a [bracketed] placeholder. They are starting templates, not legal advice, and a lawyer should review them before you use them. It runs in your browser.',
-    steps: ['Answer the questions about your store, returns, shipping and customer data.', 'Open each tab and fill in any [bracketed] parts that are left.', 'Copy or download each policy, then paste it into Settings > Policies in your Shopify admin after a lawyer has reviewed it.'],
+    title: 'Store Policy Generator' + SUFFIX,
+    description: 'Store policy generator: answer a few questions to get starting drafts of a refund, shipping, privacy and terms of service policy for your store.',
+    h1: 'Store Policy Generator',
+    intro: 'Store policy generator: answer questions about your store, returns, shipping and data, and get four plain-text drafts: a refund policy, a shipping policy, a privacy policy and terms of service. The texts use only your answers, and anything you skip is marked with a [bracketed] placeholder. They are starting templates, not legal advice, and a lawyer should review them before you use them. It works for any online store and runs in your browser.',
+    steps: ['Answer the questions about your store, returns, shipping and customer data.', 'Open each tab and fill in any [bracketed] parts that are left.', 'Copy or download each policy, then paste it into your store\'s policy pages after a lawyer has reviewed it.'],
     faq: [
       ['Is this legal advice?', 'No. These are starting templates. Laws differ by country and state, so a lawyer who knows your business should review the texts before you use them.'],
       ['Does the privacy policy make my store GDPR or CCPA compliant?', 'No. The generator does not claim compliance with any law. If you accept customers in the EU or the UK it adds a section that lists common rights and leaves placeholders for the legal basis and data transfers, which you need to complete with legal advice.'],
       ['What are the [bracketed] parts?', 'Each one marks an answer you have not given. The generator never invents numbers or promises, so it leaves a placeholder instead. Fill it in or delete the sentence before you publish.'],
-      ['Where do I put the policies in Shopify?', 'Open Settings > Policies in your admin, choose the policy, and paste the text. Shopify can also create basic policy templates on that screen. The editor is rich text, so you can format the headings after you paste.'],
+      ['Where do I put the policies in my store?', 'In Shopify, open Settings > Policies, choose the policy and paste the text. In Wix, add a page or use the policy settings in your store dashboard. In WooCommerce and WordPress, create a page and paste the text. You can format the headings after you paste.'],
       ['What if I only sell digital products?', 'Choose digital products only. The shipping and return questions are hidden, the shipping policy says products are delivered electronically, and the refund policy leaves a placeholder for your digital refund rules.'],
       ['Why does the refund policy not say what happens with sale items?', 'It only says what you tell it. List sale items or any other exclusions under items that cannot be returned and they appear in the policy.'],
-      ['Can I use the text on another platform?', 'Yes, the drafts are plain text. The privacy policy mentions Shopify as the store platform, so change that line if you use something else.'],
+      ['Does it work for Wix, WooCommerce and other platforms?', 'Yes. Type your platform in the store platform box and the privacy policy names it. The drafts are plain text, so you can paste them anywhere.'],
       ['Is anything I type sent to a server?', 'No. The texts are built in your browser, nothing is uploaded and nothing is saved.'],
     ],
-    related: ['shopify-profit-calculator', 'shopify-csv-validator', 'shopify-redirect-mapper', 'word-counter'],
+    related: ['ecommerce-profit-margin-calculator', 'shopify-csv-validator', 'shopify-redirect-mapper', 'word-counter'],
   },
   mount: mountPolicy,
 };
@@ -630,7 +631,7 @@ export const REDIRECT_TOOL = {
       ['How many redirects can I import?', "Shopify's help page says a store can have up to 100,000 URL redirects, and Shopify Plus stores can have more. The tool warns when the file has more than 20,000 rows, because big imports are easier to check in batches."],
       ['Is anything uploaded?', 'No. Matching happens in your browser, nothing is uploaded and nothing is saved.'],
     ],
-    related: ['shopify-csv-validator', 'shopify-policy-generator', 'shopify-profit-calculator', 'text-to-slug'],
+    related: ['shopify-csv-validator', 'store-policy-generator', 'ecommerce-profit-margin-calculator', 'text-to-slug'],
   },
   mount: mountRedirects,
 };
