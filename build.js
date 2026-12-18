@@ -14,8 +14,9 @@ const noKits = { name: 'no-kits', setup(b) {
 const shopOnly = { name: 'shop-only', setup(b) {
   b.onResolve({ filter: /\/registry\.js$/ }, () => ({ path: 'registry-shop', namespace: 'shopreg' }));
   b.onResolve({ filter: /kit-(image|text|calc|qr|media)\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
-  b.onLoad({ filter: /.*/, namespace: 'shopreg' }, () => ({ contents: `import { SHOPIFY_TOOLS } from ${JSON.stringify(path.resolve('js/kits/shopify.js').replace(/\\/g, '/'))};
-export const KITS = [{ id: 'shopify', label: 'Website & store', title: 'Website and store tools', tools: SHOPIFY_TOOLS }];
+  b.onLoad({ filter: /.*/, namespace: 'shopreg' }, () => ({ contents: `import { SHOPIFY_TOOLS, WEBSITE_TOOLS } from ${JSON.stringify(path.resolve('js/kits/shopify.js').replace(/\\/g, '/'))};
+import { WORDPRESS_TOOLS } from ${JSON.stringify(path.resolve('js/kits/wordpress.js').replace(/\\/g, '/'))};
+export const KITS = [{ id: 'website', label: 'Website', title: 'Website tools', tools: WEBSITE_TOOLS }, { id: 'shopify', label: 'Shopify', title: 'Shopify tools', tools: SHOPIFY_TOOLS }, { id: 'wordpress', label: 'WordPress', title: 'WordPress tools', tools: WORDPRESS_TOOLS }];
 for (const k of KITS) for (const t of k.tools) { t.kit = k.id; t.category = k.label; }
 export const KIT_TOOLS = KITS.flatMap(k => k.tools);`, loader: 'js', resolveDir: path.resolve('js') }));
   b.onLoad({ filter: /.*/, namespace: 'stubcss' }, () => ({ contents: '', loader: 'text' }));

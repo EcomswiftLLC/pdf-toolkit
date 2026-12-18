@@ -70,7 +70,7 @@
 .shopify-tool .sh-dot{display:none}
 @keyframes sh-slide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
 /* tables with three columns or fewer wrap instead of clipping */
-.shopify-tool .sh-tbl .dt:not(:has(th:nth-child(4))) :is(th,td){white-space:normal;padding:8px 10px;overflow-wrap:anywhere}
+.shopify-tool .sh-tbl .dt :is(th,td){white-space:normal;padding:8px 10px;overflow-wrap:anywhere}
 
 /* ---- recommendations: sleek cards with an icon tile; the services card is a dark band ---- */
 :is(.shopify-tool,.shc-tool) .sh-cta-stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;margin-top:4px}
@@ -178,3 +178,8 @@
 .shopify-tool .sh-checks li.sh-check-pass p{font-size:13px;margin-top:2px;overflow-wrap:anywhere}
 @media (min-width:760px){.shopify-tool .sh-checks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .shopify-tool .sh-kv dd{font-family:inherit;overflow-wrap:anywhere}
+
+/* hub tile tints for the three kits */
+.tcard[data-cat="Website"]{--t:126,200,255}
+.tcard[data-cat="Shopify"]{--t:150,222,170}
+.tcard[data-cat="WordPress"]{--t:150,170,255}
