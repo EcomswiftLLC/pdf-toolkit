@@ -116,7 +116,7 @@ export function ctaPlatformPages(id) {
   if (!pg || !pg.products) return null;
   return cta({ cls: 'sh-cta-sleek', ico: 'shapps', title: pg.products.title, body: pg.products.body, actions: pg.products.links.map(([t, u], i) => ext(u, [t, icon('right', 'sm')], i ? 'btn btn-quiet' : 'btn btn-primary')) });
 }
-const SWITCH_TO_SHOPIFY = new Set(['magento', 'prestashop', 'opencart', 'salesforce', 'shopware', 'ecwid', 'weebly', 'godaddy']);
+const SWITCH_TO_SHOPIFY = new Set(['magento', 'prestashop', 'opencart', 'salesforce', 'shopware', 'ecwid', 'weebly', 'godaddy', 'volusion', 'shift4shop', 'bigcartel', 'lightspeed', 'shopline', 'shoplazza']);
 // The recommendation cards for a scanned site on any platform. platform = { id, name, isShopify } or null when unknown.
 export function platformCards(platform, what) {
   const id = platform ? platform.id : null;

@@ -20,7 +20,7 @@ registerIcons({
 const TOOL_BASE = 'https://www.ecomswiftllc.com/online-tools/';
 const toolLink = (slug, text) => h('a', { href: TOOL_BASE + slug, target: '_top' }, text);
 
-const platformKind = p => (p.isShopify ? 'good' : p.id === 'unknown' ? 'neutral' : 'info');
+const platformKind = p => (p.isShopify ? 'good' : p.id === 'unknown' || p.id === 'custom' ? 'neutral' : 'info');
 
 // ---- common scaffold: address form + results area ----
 function checker(container, { label, button, intro, run }) {
@@ -112,14 +112,15 @@ function mountPlatform(c) {
     intro: 'Type any website address to see which platform or CMS it is built on, such as Shopify, WooCommerce, Wix, Squarespace or BigCommerce.',
     run(d) {
       const p = d.platform, host = hostOf(d.url);
-      const head = resultHead(p.id === 'unknown' ? `We could not identify the platform of ${host}` : `${host} runs on ${p.name}`,
-        p.id === 'unknown' ? 'The page does not show a clear fingerprint. It may be a custom-built site, or it may hide its platform.' : `Confidence: ${p.confidence}. ${p.confidence === 'high' ? 'Several independent signs agree.' : 'One or two signs point to this platform.'}`,
+      const head = resultHead(p.id === 'unknown' ? `We could not identify the platform of ${host}` : p.id === 'custom' ? `${host} looks custom-built` : `${host} runs on ${p.name}`,
+        p.id === 'unknown' || p.id === 'custom' ? 'The page does not show a clear fingerprint of a known platform. It may be a custom-built site, or it may hide its platform.' : `Confidence: ${p.confidence}. ${p.confidence === 'high' ? 'Several independent signs agree.' : 'One or two signs point to this platform.'}`,
         pill(p.name, platformKind(p)));
       const ev = p.evidence.length ? panel('What we saw', h('ul', { class: 'sh-list' }, p.evidence.map(e => h('li', {}, e)))) : null;
+      const more = p.extras && p.extras.length ? panel('Also on this page', h('ul', { class: 'sh-chiplist' }, p.extras.map(x => h('li', {}, x)))) : null;
       const shop = p.isShopify ? panel('This is a Shopify store', h('p', {}, p.headless ? 'It uses a headless or custom storefront on top of Shopify.' : 'Use the other checkers to look closer.'),
         h('ul', { class: 'sh-list' }, [['shopify-theme-detector', 'Find its theme'], ['shopify-app-detector', 'See its apps'], ['shopify-store-info-checker', 'Read its store details'], ['shopify-store-product-viewer', 'Browse its products']].map(([s, t]) => h('li', {}, toolLink(s, t))))) : null;
       const cards = p.isShopify ? [sleekFor(d.apps), ctaServices()] : platformCards(p);
-      return h('div', {}, head, ev, shop, ctaStack(...cards));
+      return h('div', {}, head, ev, more, shop, ctaStack(...cards));
     },
   });
 }
