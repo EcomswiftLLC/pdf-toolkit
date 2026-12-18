@@ -12,7 +12,7 @@ const sec = ms => (ms == null ? 'No data' : ms >= 1000 ? (ms / 1000).toFixed(1) 
 const RATE = { fcp: [1800, 3000], lcp: [2500, 4000], tbt: [200, 600], cls: [0.1, 0.25], si: [3400, 5800], ttfb: [800, 1800] };
 function rate(key, v) { if (v == null) return ['neutral', 'No data']; const [g, n] = RATE[key]; return v <= g ? ['good', 'Good'] : v <= n ? ['warn', 'Needs work'] : ['bad', 'Poor']; }
 
-function ring(score) {
+export function ring(score) {
   const s = score ?? 0, kind = s >= 90 ? 'good' : s >= 50 ? 'warn' : 'bad', C = 2 * Math.PI * 52;
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 120 120'); svg.setAttribute('class', 'sh-ring-svg'); svg.setAttribute('aria-hidden', 'true');

@@ -156,7 +156,7 @@ export const PROFIT_TOOL = {
   keywords: 'ecommerce profit margin calculator markup break even roas price fees ads refunds target margin shopify wix woocommerce',
   icon: 'shc-profit', kind: 'live', trust: TRUST,
   seo: {
-    title: 'Ecommerce Profit Margin Calculator' + SUFFIX,
+    title: 'Ecommerce Profit Margin Calculator: Free' + SUFFIX,
     description: 'Ecommerce profit margin calculator: work out net profit, margin, markup and break-even ROAS per order after fees, shipping, ads and refunds.',
     h1: 'Ecommerce Profit Margin Calculator',
     intro: 'Ecommerce profit margin calculator: enter your price and costs to see what you keep from each order after payment fees, shipping, packaging, ads and refunds. You also get margin, markup, break-even ROAS, break-even price and profit at 10, 50 and 100 orders a month. The arithmetic is shown. It works for any store, on Shopify, Wix, WooCommerce or anywhere else, and runs in your browser.',
@@ -442,7 +442,7 @@ export const POLICY_TOOL = {
   keywords: 'store policy generator refund policy shipping policy privacy policy terms of service template shopify wix woocommerce',
   icon: 'shc-policy', kind: 'live', trust: TRUST,
   seo: {
-    title: 'Store Policy Generator' + SUFFIX,
+    title: 'Store Policy Generator: Refund and Privacy' + SUFFIX,
     description: 'Store policy generator: answer a few questions to get starting drafts of a refund, shipping, privacy and terms of service policy for your store.',
     h1: 'Store Policy Generator',
     intro: 'Store policy generator: answer questions about your store, returns, shipping and data, and get four plain-text drafts: a refund policy, a shipping policy, a privacy policy and terms of service. The texts use only your answers, and anything you skip is marked with a [bracketed] placeholder. They are starting templates, not legal advice, and a lawyer should review them before you use them. It works for any online store and runs in your browser.',

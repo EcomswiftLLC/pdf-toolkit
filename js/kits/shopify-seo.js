@@ -4,7 +4,7 @@ const LIMITS = ['Why can some stores not be checked?', 'A few sites block automa
 
 export const SEO = {
   'shopify-theme-detector': {
-    title: 'Shopify Theme Detector: Find a Store\'s Theme | Ecom Swift LLC',
+    title: 'Shopify Theme Detector: Find a Store Theme | Ecom Swift LLC',
     description: 'Shopify theme detector: find out which theme any Shopify store uses, its version and whether it is a Theme Store theme. Free, no sign-up.',
     h1: 'Shopify Theme Detector',
     intro: 'Shopify theme detector: enter any store address to see which theme it runs. The detector reads the theme name and version the store publishes, tells you whether it is a Shopify Theme Store theme such as Dawn or Prestige, and links you to it. It is free and needs no account.',
@@ -91,7 +91,7 @@ export const SEO = {
     related: ['website-speed-checker', 'website-seo-checker', 'website-cms-detector', 'shopify-store-info-checker'],
   },
   'shopify-store-product-viewer': {
-    title: 'Shopify Store Product Viewer: Browse Products | Ecom Swift LLC',
+    title: 'Shopify Store Product Viewer: See Products | Ecom Swift LLC',
     description: 'Shopify store product viewer: browse the products a Shopify store lists publicly, with prices, vendors and dates added. Sort, filter and export to CSV.',
     h1: 'Shopify Store Product Viewer',
     intro: 'Shopify store product viewer: enter a store address to list the products it shares publicly, with prices, vendors, product types, sale status and the date each product was added. Research a competitor or a niche, then sort, search, filter and download the list as a CSV file.',
