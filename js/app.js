@@ -99,7 +99,8 @@ function toolPage(t) {
     h('p', { class: 'crumbs' }, h('a', { href: hubHref(), ...linkAttrs }, hubName), ' / ', t.name),
     h('h1', {}, t.name), h('p', { class: 'lede' }, t.blurb));
   if (live) mountLive($('#main'), t); else mountTool($('#main'), t, { embed });
-  $('#trust').replaceChildren(trust(!!t.kit, t.trust));
+  // Website, Shopify and WordPress tools carry no trust strip under the tool (owner order 12-17).
+  if (['website', 'shopify', 'wordpress'].includes(t.kit)) $('#trust').replaceChildren(); else $('#trust').replaceChildren(trust(!!t.kit, t.trust));
   if (!embed) {
     const rel = t.kit ? KIT_TOOLS.filter(x => x !== t && x.kit === t.kit).slice(0, 4) : TOOLS.filter(x => x !== t && (x.category === t.category || ['merge', 'compress', 'split'].includes(x.id))).slice(0, 4);
     $('#related').replaceChildren(h('section', { class: 'related' }, h('h2', {}, t.kit ? 'More free tools' : 'More PDF tools'), h('ul', { class: 'tgrid', style: 'margin-top:12px' }, rel.map(x => card(x)))));

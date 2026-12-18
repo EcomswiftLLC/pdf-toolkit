@@ -58,7 +58,8 @@ export function addressForm(opts) {
   return { el: form, input: f.input, field: f, setValue: v => f.set(v), run: go };
 }
 
-export const placeholderBox = text => h('div', { class: 'sh-results', 'aria-live': 'polite' }, h('p', { class: 'lt-empty' }, text));
+// No empty-state text before a check runs (owner order 12-17); the address box above is the prompt.
+export const placeholderBox = () => document.createDocumentFragment();
 export const spinner = text => h('p', { class: 'sh-loading', role: 'status' }, h('span', { class: 'sh-dot', 'aria-hidden': 'true' }), text);
 
 // ---- result building blocks ----
