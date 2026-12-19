@@ -202,7 +202,7 @@ export async function toPDF(project, opts = {}) {
     page.setBleedBox((sl - scene.bleed) * k, (sl - scene.bleed) * k, (scene.page.w + 2 * scene.bleed) * k, (scene.page.h + 2 * scene.bleed) * k);
   }
   const gsCache = new Map(), imgCache = new Map();
-  const BM = { multiply: 'Multiply', screen: 'Screen', overlay: 'Overlay' };
+  const BM = { multiply: 'Multiply', screen: 'Screen', overlay: 'Overlay', darken: 'Darken', lighten: 'Lighten', 'color-dodge': 'ColorDodge', 'color-burn': 'ColorBurn', 'hard-light': 'HardLight', 'soft-light': 'SoftLight', difference: 'Difference', exclusion: 'Exclusion' };
   const gsName = (fa, sa, blend) => {
     const bm = BM[blend] || 'Normal', key = fa.toFixed(3) + '|' + sa.toFixed(3) + '|' + bm;
     let n = gsCache.get(key);

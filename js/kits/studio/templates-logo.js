@@ -6,8 +6,12 @@
 // light ones stay transparent. All names (1 to 40 characters, with or without tagline) are fitted by the layout toolkit.
 import { T, B, col, row, sp, R, D, RG, I, S, X, put, hair, rectEl, solidEl, iconEl, ellipseEl, resolveLook, widthEm, vm, mix } from './logo-layout.js';
 import { newEl } from './model.js';
+import { LUX_TEMPLATES } from './templates-logo-luxury-kit.js';
+import './templates-logo-luxury.js';
+import './templates-logo-luxury-b.js';
 
 export const LOGO_CATS = [
+  { id: 'luxury', label: 'Luxury' },
   { id: 'minimalist', label: 'Minimalist' },
   { id: 'wordmark', label: 'Wordmark' },
   { id: 'monogram', label: 'Monogram' },
@@ -446,7 +450,10 @@ tpl('fit-dumbbell', 'Heavy Lift', 'fitness', ['fitness', 'gym', 'bold'], { palet
   return put(col([I(L.icon('lucide:dumbbell'), 120, L.P.accent, 6), 30, name, L.tag ? 28 : null, tagB(L, { size: 29, ls: 340, w: 500 })])).els;
 });
 
-export const LOGO_COUNTS = () => ({ total: LOGO_TEMPLATES.length, minimalist: LOGO_TEMPLATES.filter(t => t.cat === 'minimalist').length });
+// Luxury designs lead the list (the editor's template panel and the start gallery both show them first). Ids stay stable.
+LOGO_TEMPLATES.unshift(...LUX_TEMPLATES);
+export const LUXURY_COUNT = LUX_TEMPLATES.length;
+export const LOGO_COUNTS = () => ({ total: LOGO_TEMPLATES.length, minimalist: LOGO_TEMPLATES.filter(t => t.cat === 'minimalist').length, luxury: LOGO_TEMPLATES.filter(t => t.cat === 'luxury').length });
 
 // icons that exist in data/icons.js, by industry (checked by studio-test/logo-verify.mjs)
 export const INDUSTRY_ICONS = {

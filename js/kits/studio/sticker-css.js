@@ -1,31 +1,6 @@
 // Styles for the Meme and Sticker Maker panels and start screen. Every selector starts with `.studio` (same scoping rule as kit-studio.css).
 // Injected once next to the editor by sticker.js and removed again on cleanup, so nothing outside the tool changes.
 export const STICKER_CSS = `
-.studio .sk-start{min-height:100%;display:grid;align-content:center;justify-items:center;padding:clamp(20px,4vw,48px) clamp(16px,4vw,40px);background:radial-gradient(1200px 520px at 50% -10%,#EEF1FF 0,rgba(238,241,255,0) 70%),#fff}
-.studio .sk-start-in{width:min(1020px,100%);display:grid;gap:26px}
-.studio .sk-h1{font-size:clamp(26px,3.4vw,40px);line-height:1.08;font-weight:750;letter-spacing:-.025em;color:var(--st-ink);max-width:24ch;text-wrap:balance}
-.studio .sk-lead{font-size:clamp(15px,1.5vw,17px);line-height:1.5;color:var(--st-slate);max-width:56ch;margin-top:10px}
-.studio .sk-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.studio .sk-path{position:relative;display:grid;grid-template-rows:auto 1fr;gap:14px;text-align:left;padding:14px 14px 18px;border:1px solid var(--st-line-d);border-radius:20px;background:#fff;transition:border-color .15s,box-shadow .2s,transform .2s;min-height:0}
-.studio .sk-path:hover,.studio .sk-path.over{border-color:var(--st-blue);box-shadow:0 18px 38px -24px rgba(69,88,232,.55);transform:translateY(-2px)}
-.studio .sk-path.over{background:var(--st-blue-t)}
-.studio .sk-path-art{aspect-ratio:16/9;border-radius:13px;background:var(--st-wash);display:grid;place-items:center;overflow:hidden;border:1px solid var(--st-line)}
-.studio .sk-path-art svg{width:100%;height:100%;display:block}
-.studio .sk-path-t{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--st-ink)}
-.studio .sk-path-d{display:block;font-size:13.5px;line-height:1.45;color:var(--st-slate);margin-top:4px}
-.studio .sk-start-foot{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;color:var(--st-slate);font-size:13px}
-.studio .sk-start-foot kbd{font:600 12px var(--st-font);padding:2px 7px;border:1px solid var(--st-line-d);border-bottom-width:2px;border-radius:6px;background:#fff;color:var(--st-ink)}
-.studio .sk-skip{margin-left:auto}
-.studio .sk-choose{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,3vw,36px);align-items:center}
-.studio .sk-choose-pic{aspect-ratio:1;border-radius:20px;border:1px solid var(--st-line-d);background:var(--st-wash);display:grid;place-items:center;overflow:hidden}
-.studio .sk-choose-pic canvas,.studio .sk-choose-pic img{max-width:100%;max-height:100%;display:block;object-fit:contain}
-.studio .sk-choose-main{display:grid;gap:14px}
-.studio .sk-opt{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;text-align:left;align-items:center;padding:16px 18px;border:1px solid var(--st-line-d);border-radius:16px;background:#fff;transition:border-color .15s,box-shadow .2s}
-.studio .sk-opt:hover:not([disabled]){border-color:var(--st-blue);box-shadow:0 14px 30px -22px rgba(69,88,232,.6)}
-.studio .sk-opt .st-i{width:26px;height:26px;color:var(--st-blue);grid-row:1/3}
-.studio .sk-opt strong{font-size:16px;font-weight:700}
-.studio .sk-opt small{font-size:13px;color:var(--st-slate);line-height:1.4}
-.studio .sk-opt[disabled]{opacity:.6;cursor:progress}
 .studio .sk-formatrow{display:flex;flex-wrap:wrap;gap:6px}
 .studio .sk-err{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:12px;background:var(--st-err-t);color:var(--st-err);font-size:13.5px;line-height:1.45;font-weight:600;border:1px solid #F4C7C3}
 .studio .sk-err .st-i{margin-top:1px;width:18px;height:18px}
@@ -33,7 +8,7 @@ export const STICKER_CSS = `
 .studio .sk-busy .sk-spin{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--st-blue-l);border-top-color:var(--st-blue);animation:sk-spin .8s linear infinite;flex:none}
 .studio .sk-busy .sk-grow{flex:1}
 @keyframes sk-spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.studio .sk-busy .sk-spin{animation:none;border-top-color:var(--st-blue-l);border-right-color:var(--st-blue)}.studio .sk-path,.studio .sk-opt{transition:none}.studio .sk-path:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.studio .sk-busy .sk-spin{animation:none;border-top-color:var(--st-blue-l);border-right-color:var(--st-blue)}}
 .studio .sk-pane{display:grid;gap:2px}
 .studio .sk-card{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:10px;border:1px solid var(--st-line);border-radius:14px;background:var(--st-wash);margin-bottom:6px}
 .studio .sk-card-pic{width:64px;height:64px;border-radius:10px;border:1px solid var(--st-line-d);background:repeating-conic-gradient(#e9ecf5 0 25%,#fff 0 50%) 0 0/12px 12px;display:grid;place-items:center;overflow:hidden}
@@ -83,14 +58,8 @@ export const STICKER_CSS = `
 .studio .sk-price{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--st-wash);border:1px solid var(--st-line);margin-top:12px;font-size:13px;line-height:1.45;color:var(--st-slate)}
 .studio .sk-price strong{color:var(--st-ink)}
 .studio .sk-price .st-i{width:18px;height:18px;margin-top:1px;color:var(--st-blue)}
-.studio.st-m .sk-paths{grid-template-columns:1fr}
-.studio.st-m .sk-path{grid-template-columns:96px 1fr;grid-template-rows:auto;align-items:center;padding:10px}
-.studio.st-m .sk-path-art{aspect-ratio:1}
-.studio.st-m .sk-choose{grid-template-columns:1fr}
-.studio.st-m .sk-choose-pic{max-height:34vh;aspect-ratio:auto;height:34vh}
 .studio.st-m .sk-skip{margin-left:0}
 .studio.st-m .sk-shape,.studio.st-m .sk-art-b,.studio.st-m .sk-style,.studio.st-m .sk-col{min-height:44px}
 .studio.st-m .sk-col{width:44px;height:44px}
 .studio.st-m .sk-col.sk-col-more{width:auto;min-width:44px}
-.studio.st-s .sk-paths{gap:12px}
 `;

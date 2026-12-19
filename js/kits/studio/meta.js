@@ -11,15 +11,15 @@ registerIcons({
 
 export const DESIGN_META = [
   { id: 'free-logo-maker', slug: 'free-logo-maker', name: 'Free Logo Maker', icon: 'dslogo',
-    blurb: 'Design a logo online with minimalist samples, premium fonts and icons. Edit freely, download from $0.99.',
-    keywords: 'logo maker free logo generator minimalist logo brand kit favicon business card' },
+    blurb: 'Design a logo online from luxury and minimalist samples, with premium fonts and icons. Edit freely, export when it is ready.',
+    keywords: 'logo maker free logo generator luxury logo minimalist logo brand kit favicon business card' },
   { id: 'free-flyer-maker', slug: 'free-flyer-maker', name: 'Free Flyer Maker', icon: 'dsflyer',
-    blurb: 'Make a flyer in minutes from premium templates, with QR codes and print-ready PDF. Download from $0.99.',
+    blurb: 'Make a flyer in minutes from premium templates, with QR codes and a print-ready PDF. Edit freely, export when it is ready.',
     keywords: 'flyer maker free flyer creator event flyer sale flyer print pdf template' },
   { id: 'free-poster-maker', slug: 'free-poster-maker', name: 'Free Poster Maker', icon: 'dsposter',
-    blurb: 'Create posters in any size, up to 24 by 36 inches, from designer templates. Download from $0.99.',
+    blurb: 'Create posters in any size, up to 24 by 36 inches, from designer templates. Edit freely, export when it is ready.',
     keywords: 'poster maker free poster creator event poster print poster template large format' },
   { id: 'meme-sticker-maker', slug: 'meme-sticker-maker', name: 'Meme and Sticker Maker', icon: 'dssticker',
-    blurb: 'Make memes and die-cut stickers with bold captions, emoji art and outlines. Download from $0.99.',
+    blurb: 'Make memes and die-cut stickers with bold captions, emoji art and outlines. Edit freely, export when it is ready.',
     keywords: 'meme maker sticker maker whatsapp stickers die cut sticker meme generator' },
 ];

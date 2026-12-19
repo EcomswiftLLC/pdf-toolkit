@@ -1,11 +1,12 @@
 // Design Studio tool: Free Flyer Maker (slug free-flyer-maker). Also holds printConfig(), the shared recipe poster.js uses
-// (print guide tab, desk and wall mockups, the $0.99 export with print-ready PDF, PNG, JPG and SVG).
+// (print guide tab, desk and wall mockups, the paid export with print-ready PDF, PNG, JPG and SVG).
 import { h } from '../../core.js';
 import { ic } from './editor-util.js';
 import { exportSizes } from './export.js';
 import { FLYER_TEMPLATES, FLYER_CATS } from './templates-flyer.js';
 import { FLYER_PAGES } from './pages-print.js';
 import { openDownloadDialog, standardFormats, slugify, sceneEl, dataUrl } from './export-ui.js';
+import { printStart } from './start-print.js';
 
 // a w x h box scaled to sit inside maxW x maxH
 const fitBox = (w, hh, maxW, maxH) => { const k = Math.min(maxW / w, maxH / hh); return { w: w * k, h: hh * k }; };
@@ -82,6 +83,7 @@ export function printConfig(o) {
   return {
     tool: kind, title: o.title, pages: o.pages.filter(p => !p.custom), defaultPage: o.defaultPage,
     templates: { cats: o.cats, items: o.items },
+    start: printStart({ kind, cats: o.cats, items: o.items, pages: o.pages.filter(p => !p.custom), defaultPage: o.defaultPage, featured: o.featured }),
     tabs: ['templates', 'text', 'elements', 'uploads', 'background', 'layers'],
     extraTabs: [{ id: 'guide', label: 'Print guide', icon: GUIDE_ICON, mount: guideTab(kind) }],
     mockups: printMockups(kind),
@@ -95,7 +97,7 @@ export function printConfig(o) {
 }
 
 export function flyerConfig() {
-  return printConfig({ kind: 'flyer', title: 'Flyer Maker', pages: FLYER_PAGES, defaultPage: 'letter', cats: FLYER_CATS, items: FLYER_TEMPLATES, defaultSize: 'd300' });
+  return printConfig({ kind: 'flyer', title: 'Flyer Maker', pages: FLYER_PAGES, defaultPage: 'letter', cats: FLYER_CATS, items: FLYER_TEMPLATES, defaultSize: 'd300', featured: 'winter-edit-private-sale' });
 }
 export const flyerTool = { slug: 'free-flyer-maker', config: flyerConfig };
 export default flyerTool;

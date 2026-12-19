@@ -1,0 +1,77 @@
+{
+ "01-logo-wordmark": {
+  "svg": "fa65d4b907fb3218787b2c9ca66169bc924bcf23",
+  "png": "bd3ebcb4099a07f7317b624b4d0dfc7f0a1d70df",
+  "roundTrip": true
+ },
+ "02-text-edge": {
+  "svg": "4c6e982cb302ef65909c5c408c21c275619d6885",
+  "png": "36d09658a215216ebcc2c23e4bd5f9ddb7525f78",
+  "roundTrip": true
+ },
+ "03-curved-text": {
+  "svg": "23341789a1f116743618f5c9b7e139a870a725f3",
+  "png": "5525d2acb326d83204eee473d58c27446d9f62bc",
+  "roundTrip": true
+ },
+ "04-text-styles": {
+  "svg": "ba93aaa958f6d3685ecf77e9782075389e688b52",
+  "png": "7474cc96a3d11c0595d28db98c95bf420ba33f60",
+  "roundTrip": true
+ },
+ "05-nonlatin": {
+  "svg": "c9c5bd99116ae558deb3b5c3f9604592fefed539",
+  "png": "d012deadcbc2734bcec6a82c40432b403c2a9402",
+  "roundTrip": true
+ },
+ "06-shapes": {
+  "svg": "b75710ff0c2690b58f5ff13a285d9a4ece3a68b0",
+  "png": "7a312e2331f7aa096fc478471d2cbb571efc2542",
+  "roundTrip": true
+ },
+ "07-images-masks": {
+  "svg": "c21514f9bca259060a8269b26c8df0455fc360cd",
+  "png": "ab6b7c44ccda221c3618c58f8b68ca7eef6da94f",
+  "roundTrip": true
+ },
+ "08-icons": {
+  "svg": "9deb98c924097ee4c445dc87e8d597a39f4478e5",
+  "png": "32adde859ff9d636e99b1821c71392c4328a8f27",
+  "roundTrip": true
+ },
+ "09-qr-groups": {
+  "svg": "1c9e8f78f79b3a8adee8b8a9d4b5581bea53571a",
+  "png": "a882740488ee3437ff5b701039c1fa17db0c7502",
+  "roundTrip": true
+ },
+ "10-poster-24x36": {
+  "svg": "6371d49bdcc1ee7b25230359b7abe106549e50fd",
+  "png": "1f6d0c036f414fa07f5901ccbedaa8a206db0edf",
+  "roundTrip": true
+ },
+ "11-flyer-bleed": {
+  "svg": "d3678f0f04f1a411da3fec3bf79f4ec448133960",
+  "png": "615283369b6be1b368576beeb3d5fdc67e8f7eb9",
+  "roundTrip": true
+ },
+ "12-sticker": {
+  "svg": "b217f2e70a8e9876ec7b9ed4fcc8467bacfb5bdb",
+  "png": "a1494cef94e9691457331ac873d04dbc567e6ce7",
+  "roundTrip": true
+ },
+ "13-bad-data": {
+  "svg": "c1641cfecf9747b9841e1cb3dc4b5cc9a7cd6fb4",
+  "png": "aef3887a33e681bc90b8669e66fd97a24fbb288f",
+  "roundTrip": true
+ },
+ "14-bg-image": {
+  "svg": "a575198da2295f22a92679601688f5fb25071e54",
+  "png": "6c3a5ff53ce277ca1c17afe97443630369494c6e",
+  "roundTrip": true
+ },
+ "15-lockup": {
+  "svg": "0ea77b9e803d5a2ec0175c12a4214111436faa97",
+  "png": "08f120579aa6b8edc5b9ed2ae21081ccca9af4f7",
+  "roundTrip": true
+ }
+}

@@ -4,10 +4,12 @@ import { PAGE_PRESETS, MASKS } from './model.js';
 import { h, ic, clamp, num, round, deepClone, paintCss, paintBase, isGrad, debounce, esc } from './editor-util.js';
 import { btn, segmented, switchRow, slider, numField, selectBox, textInput, section, uidl } from './editor-ui.js';
 import { swatchBtn } from './editor-colors.js';
+import { stylesFor, STYLE_GROUPS, applyStyle, previewEl } from './editor-styles.js';
 
 const WEIGHT_NAMES = { 100: 'Thin', 200: 'Extra light', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'Semibold', 700: 'Bold', 800: 'Extra bold', 900: 'Black' };
-const MASK_LABEL = { none: 'None', circle: 'Circle', rounded: 'Rounded', squircle: 'Squircle', star: 'Star', heart: 'Heart', hex: 'Hexagon' };
-const MASK_PATH = { none: 'M10 14h80v72H10z', circle: 'M50 12a38 38 0 1 0 .01 0z', rounded: 'M26 14h48a14 14 0 0 1 14 14v44a14 14 0 0 1-14 14H26a14 14 0 0 1-14-14V28a14 14 0 0 1 14-14z', squircle: 'M50 12C80 12 88 20 88 50S80 88 50 88 12 80 12 50 20 12 50 12z', star: 'm50 10 12 27 29 3-22 20 7 29-26-15-26 15 7-29-22-20 29-3z', heart: 'M50 88C20 66 12 48 12 34a20 20 0 0 1 38-8 20 20 0 0 1 38 8c0 14-8 32-38 54z', hex: 'M50 10l34 20v40L50 90 16 70V30z' };
+const MASK_LABEL = { none: 'None', circle: 'Circle', rounded: 'Rounded', squircle: 'Squircle', star: 'Star', heart: 'Heart', hex: 'Hexagon', triangle: 'Triangle', diamond: 'Diamond', pentagon: 'Pentagon', octagon: 'Octagon', arch: 'Arch', blob: 'Blob', leaf: 'Leaf', cross: 'Cross', seal: 'Seal' };
+const MASK_PATH = { none: 'M10 14h80v72H10z', circle: 'M50 12a38 38 0 1 0 .01 0z', rounded: 'M26 14h48a14 14 0 0 1 14 14v44a14 14 0 0 1-14 14H26a14 14 0 0 1-14-14V28a14 14 0 0 1 14-14z', squircle: 'M50 12C80 12 88 20 88 50S80 88 50 88 12 80 12 50 20 12 50 12z', star: 'm50 10 12 27 29 3-22 20 7 29-26-15-26 15 7-29-22-20 29-3z', heart: 'M50 88C20 66 12 48 12 34a20 20 0 0 1 38-8 20 20 0 0 1 38 8c0 14-8 32-38 54z', hex: 'M50 10l34 20v40L50 90 16 70V30z', triangle: 'M50 12 90 86H10z', diamond: 'M50 8 92 50 50 92 8 50z', pentagon: 'M50 9 90 38 75 86H25L10 38z', octagon: 'M33 10h34l23 23v34L67 90H33L10 67V33z', arch: 'M14 90V50a36 36 0 0 1 72 0v40z', blob: 'M50 8C70 7 92 18 94 40c3 22-8 40-30 50-18 8-44 0-54-20C0 50 6 24 24 14c8-4 16-6 26-6z', leaf: 'M12 88C12 44 44 12 88 12c0 44-32 76-76 76z', cross: 'M36 10h28v26h26v28H64v26H36V64H10V36h26z', seal: 'M50 6l8 7 10-3 6 9 11 1 2 11 9 6-4 10 4 10-9 6-2 11-11 1-6 9-10-3-8 7-8-7-10 3-6-9-11-1-2-11-9-6 4-10-4-10 9-6 2-11 11-1 6-9 10 3z' };
+const DUO_PAIRS = [['Midnight and gold', '#1b2342', '#f3e3b8'], ['Plum and blush', '#3b1f4a', '#f7c6d0'], ['Forest and cream', '#12372a', '#f4efd8'], ['Ink and sky', '#0b1b3f', '#9fd6ff'], ['Wine and peach', '#5a1224', '#ffd9b8'], ['Charcoal and silver', '#15171c', '#d8dce4']];
 const ALIGN_NEXT = { left: 'center', center: 'right', right: 'justify', justify: 'left' };
 const ALIGN_ICON = { left: 'alignL', center: 'alignC', right: 'alignR', justify: 'alignJ' };
 const FILTER_DEFS = [['brightness', 'Brightness', 0.4, 1.8, 0.01, 1], ['contrast', 'Contrast', 0.4, 1.8, 0.01, 1], ['saturate', 'Saturation', 0, 2, 0.01, 1], ['blur', 'Blur', 0, 20, 0.5, 0], ['gray', 'Greyscale', 0, 1, 0.01, 0], ['sepia', 'Sepia', 0, 1, 0.01, 0]];
@@ -33,6 +35,13 @@ export function createInspector({ store, actions, canvas, overlays, colors, cfg,
     b.addEventListener('click', () => colors.open(b, { value: o.get(), gradient: o.gradient, none: o.none, label: o.label, onLive: v => liveSet(el => o.set(el, v)), onCommit: v => { liveSet(el => o.set(el, v)); store.commit(); } }));
     list.push(paint); paint(); return b;
   }
+  // changing an icon's colour also recolours its fill (soft or solid) so the two never drift apart
+  const recolorIcon = (el, v) => {
+    const col = v || '#111111';
+    if (el.icon.startsWith('solid:')) { el.fill = col; return; }
+    el.stroke = { w: 2, cap: 'round', join: 'round', ...(el.stroke || {}), color: col };
+    if (typeof el.fill === 'string' && el.fill) { const a = el.fill.length === 9 ? el.fill.slice(7) : ''; el.fill = col.slice(0, 7) + a; }
+  };
   const group = (...k) => h('div', { class: 'st-tg' }, ...k.filter(Boolean));
   const sep = () => h('span', { class: 'st-tsep', role: 'separator', 'aria-orientation': 'vertical' });
   const tbtn = (list, o) => { const b = btn({ icon: o.icon, text: o.text, label: o.label, cls: 'st-tb ' + (o.cls || ''), pressed: o.pressed ? o.pressed() : undefined, onClick: (e, bb) => o.onClick(e, bb), disabled: false }); if (o.pressed) list.push(() => b.setAttribute('aria-pressed', String(!!o.pressed()))); if (o.disabled) list.push(() => { b.disabled = !!o.disabled(); }); return b; };
@@ -80,6 +89,7 @@ export function createInspector({ store, actions, canvas, overlays, colors, cfg,
     body.append(row(multi ? 'Align to each other' : 'Align to page', ...al.map(([m, i, l]) => btn({ icon: i, label: `Align ${l.toLowerCase()}`, title: `Align ${l.toLowerCase()}`, cls: 'st-btn-bordered', onClick: () => actions.align(m, false) }))));
     if (multi) { body.append(row('Align to page', ...al.map(([m, i, l]) => btn({ icon: i, label: `Align ${l.toLowerCase()} on page`, title: `Align ${l.toLowerCase()} on page`, cls: 'st-btn-bordered', onClick: () => actions.align(m, true) })))); }
     if (multi) body.append(row('Space evenly', btn({ icon: 'distH', label: 'Space evenly across', title: 'Space evenly across', text: 'Across', cls: 'st-btn-bordered st-btn-wide', onClick: () => actions.distribute('h') }), btn({ icon: 'distV', label: 'Space evenly down', title: 'Space evenly down', text: 'Down', cls: 'st-btn-bordered st-btn-wide', onClick: () => actions.distribute('v') })));
+    body.append(row('Rotate', btn({ icon: 'rotate', label: 'Rotate left 90 degrees', text: 'Left 90°', cls: 'st-btn-bordered st-btn-wide st-flipx', onClick: () => actions.rotate90(-1) }), btn({ icon: 'rotate', label: 'Rotate right 90 degrees', text: 'Right 90°', cls: 'st-btn-bordered st-btn-wide', onClick: () => actions.rotate90(1) })));
     body.append(row('Flip and group', btn({ icon: 'flipH', label: 'Flip horizontal', text: 'Flip', cls: 'st-btn-bordered st-btn-wide', onClick: () => actions.flip('x') }), btn({ icon: 'flipV', label: 'Flip vertical', text: 'Mirror', cls: 'st-btn-bordered st-btn-wide', onClick: () => actions.flip('y') }),
       multi ? btn({ icon: 'layers', label: 'Group', text: 'Group', cls: 'st-btn-bordered st-btn-wide', onClick: () => { actions.group(); } }) : null, s.some(e => e.type === 'group') ? btn({ icon: 'layers', label: 'Ungroup', text: 'Ungroup', cls: 'st-btn-bordered st-btn-wide', onClick: () => { actions.ungroup(); } }) : null));
     overlays.pop(anchor, body, { label: 'Arrange', cls: 'st-pop-arrange' });
@@ -115,12 +125,13 @@ export function createInspector({ store, actions, canvas, overlays, colors, cfg,
       out.push(group(!line ? colorButton(list, { label: 'Fill color', text: 'Fill', get: () => first() && first().fill, set: (el, v) => { el.fill = v; }, gradient: true, none: true }) : null,
         colorButton(list, { label: line ? 'Line color' : 'Outline color', text: line ? 'Color' : 'Outline', get: () => first() && first().stroke && first().stroke.color, set: (el, v) => { if (!v) el.stroke = null; else el.stroke = { color: v, w: 4 * scale(), dash: [], cap: 'round', join: 'round', ...(el.stroke || {}), color: v }; }, none: !line })),
         sep(), group(slider2(list, 'Weight', 0, 60 * scale(), 0.5, () => first() && first().stroke ? first().stroke.w : 0, v => upd(el => { el.stroke = { color: '#111111', dash: [], cap: 'round', join: 'round', ...(el.stroke || {}), w: v }; if (v <= 0) el.stroke = null; }, 'strokew'), 'st-slider-inline')),
-        ['rect', 'triangle'].includes(e.kind) ? group(slider2(list, 'Corners', 0, Math.round(Math.min(e.w, e.h) / 2), 1, () => first() && first().radius, v => upd({ radius: v }, 'radius'), 'st-slider-inline')) : null);
+        ['rect', 'triangle'].includes(e.kind) ? group(slider2(list, 'Corners', 0, Math.round(Math.min(e.w, e.h) / 2), 1, () => first() && first().radius, v => upd({ radius: v }, 'radius'), 'st-slider-inline')) : null,
+        sep(), group(tbtn(list, { icon: 'sparkle', label: 'Styles and effects', text: 'Styles', cls: 'st-tb-text', onClick: () => setDrawer(true, 'styles') })));
     } else if (kind === 'icon') {
       const solid = String(e0.icon).startsWith('solid:');
-      out.push(group(colorButton(list, { label: 'Icon color', text: 'Color', get: () => { const e = first(); if (!e) return null; return solid ? e.fill : (e.stroke && e.stroke.color); }, set: (el, v) => { if (el.icon.startsWith('solid:')) el.fill = v || '#111111'; else el.stroke = { w: 2, cap: 'round', join: 'round', ...(el.stroke || {}), color: v || '#111111' }; }, gradient: solid })),
+      out.push(group(colorButton(list, { label: 'Icon color', text: 'Color', get: () => { const e = first(); if (!e) return null; return solid ? e.fill : (e.stroke && e.stroke.color); }, set: (el, v) => recolorIcon(el, v), gradient: solid })),
         !solid ? group(slider2(list, 'Line weight', 0.5, 4, 0.1, () => first() && first().stroke ? first().stroke.w : 2, v => upd(el => { el.stroke = { color: '#111111', cap: 'round', join: 'round', ...(el.stroke || {}), w: v }; }, 'iconw'), 'st-slider-inline')) : null,
-        group(tbtn(list, { icon: 'flipH', label: 'Flip horizontal', onClick: () => actions.flip('x') })));
+        group(tbtn(list, { icon: 'flipH', label: 'Flip horizontal', onClick: () => actions.flip('x') }), tbtn(list, { icon: 'sparkle', label: 'Styles and effects', text: 'Styles', cls: 'st-tb-text', onClick: () => setDrawer(true, 'styles') })));
     } else if (kind === 'image') {
       const crop = canvas.cropId === e0.id;
       if (crop) {
@@ -192,16 +203,50 @@ export function createInspector({ store, actions, canvas, overlays, colors, cfg,
       return section(null, on.el, body);
     };
     const opacitySec = () => section('Appearance', sl('Opacity', 0, 100, 1, () => first() && Math.round(num(first().opacity, 1) * 100), v => ({ opacity: v / 100 }), 'opacity', v => Math.round(v) + '%'),
-      (() => { const b = selectBox({ label: 'Blend mode', value: e0.blend || 'normal', options: [{ v: 'normal', t: 'Normal' }, { v: 'multiply', t: 'Multiply' }, { v: 'screen', t: 'Screen' }, { v: 'overlay', t: 'Overlay' }], onChange: v => upd({ blend: v }) }); list.push(() => b.set(first() ? first().blend || 'normal' : 'normal')); return b.el; })());
+      (() => { const b = selectBox({ label: 'Blend mode', value: e0.blend || 'normal', options: [['normal', 'Normal'], ['multiply', 'Multiply'], ['screen', 'Screen'], ['overlay', 'Overlay'], ['darken', 'Darken'], ['lighten', 'Lighten'], ['color-dodge', 'Color dodge'], ['color-burn', 'Color burn'], ['hard-light', 'Hard light'], ['soft-light', 'Soft light'], ['difference', 'Difference'], ['exclusion', 'Exclusion']].map(([v, t]) => ({ v, t })), onChange: v => upd({ blend: v }) }); list.push(() => b.set(first() ? first().blend || 'normal' : 'normal')); return b.el; })());
+    const stylesSection = () => {
+      const wrap = h('div', { class: 'st-sty-wrap' });
+      for (const g of STYLE_GROUPS) {
+        const items = stylesFor(kind).filter(p => p.group === g); if (!items.length) continue;
+        wrap.append(h('h4', { class: 'st-sty-gh' }, g), h('div', { class: 'st-sty-grid' }, items.map(p => {
+          const face = previewEl(p, kind); face.setAttribute('aria-hidden', 'true');
+          const b = h('button', { type: 'button', class: 'st-sty', 'aria-label': 'Apply style ' + p.name, title: p.name }, face, h('span', { class: 'st-sty-n' }, p.name));
+          b.addEventListener('click', () => { upd(el => { applyStyle(el, p, sc); }); store.emit('toast', p.name + ' style applied'); overlays.say(p.name + ' style applied'); }); return b;
+        })));
+      }
+      return section('Styles', h('p', { class: 'st-hint st-hint-top' }, 'One tap sets the look. You can fine tune it below.'), wrap);
+    };
+    const iconExtra = () => {
+      const e = first(); if (!e) return null; const solid = e.icon.startsWith('solid:');
+      if (solid) {
+        const so = switchRow({ label: 'Outline', value: !!e.stroke, onChange: v => upd(el => { el.stroke = v ? { color: '#111111', w: 3 * sc, dash: [], cap: 'round', join: 'round' } : null; }) }); list.push(() => so.set(!!(first() && first().stroke)));
+        const body = h('div', { class: 'st-subsec' }, swRow('Outline color', () => first() && first().stroke && first().stroke.color, (el, v) => { el.stroke = { w: 3 * sc, dash: [], cap: 'round', join: 'round', ...(el.stroke || {}), color: v || '#111111' }; }), sl('Outline thickness', 0.5, 24 * sc, 0.5, () => first() && first().stroke ? first().stroke.w : 0, v => ({ stroke: { color: '#111111', dash: [], cap: 'round', join: 'round', ...(first().stroke || {}), w: v } }), 'strokew'));
+        list.push(() => { body.hidden = !(first() && first().stroke); });
+        return section(null, so.el, body);
+      }
+      const modeOf = el => !el.fill ? 'line' : (typeof el.fill === 'string' && el.fill.length === 9 ? 'soft' : 'solid');
+      const sg = segmented({ label: 'Icon style', value: modeOf(e), options: [{ v: 'line', text: 'Line' }, { v: 'soft', text: 'Soft fill' }, { v: 'solid', text: 'Solid' }], onChange: v => upd(el => { const col = (el.stroke && el.stroke.color || '#111111').slice(0, 7); el.fill = v === 'line' ? null : v === 'soft' ? col + '33' : col; }) });
+      list.push(() => { const f = first(); if (f) sg.set(modeOf(f)); });
+      return section('Icon style', sg.el, sl('Line weight', 0.5, 4, 0.1, () => first() && first().stroke ? first().stroke.w : 2, v => ({ stroke: { color: '#111111', cap: 'round', join: 'round', ...(first().stroke || {}), w: v } }), 'iconw'));
+    };
     const posSec = () => {
       const f = (label, key, min, max) => { const n = numField({ label, min, max, step: 1, value: e0[key], onInput: v => upd(el => { el[key] = v; }, 'pos' + key) }); list.push(() => n.set(first() && first()[key])); return n.el; };
-      return section('Position and size', h('div', { class: 'st-grid2' }, f('X', 'x', -9999, 9999), f('Y', 'y', -9999, 9999), f('Width', 'w', 2, 9999), f('Height', 'h', 2, 9999)), h('div', { class: 'st-grid2' }, (() => { const n = numField({ label: 'Rotation', min: -360, max: 360, step: 1, value: e0.rot || 0, suffix: '°', onInput: v => upd({ rot: ((v + 180) % 360 + 360) % 360 - 180 }, 'rot') }); list.push(() => n.set(first() && first().rot || 0)); return n.el; })(), h('div', { class: 'st-flipbtns' }, btn({ icon: 'flipH', label: 'Flip horizontal', cls: 'st-btn-bordered', onClick: () => actions.flip('x') }), btn({ icon: 'flipV', label: 'Flip vertical', cls: 'st-btn-bordered', onClick: () => actions.flip('y') }))));
+      return section('Position and size', h('div', { class: 'st-grid2' }, f('X', 'x', -9999, 9999), f('Y', 'y', -9999, 9999), f('Width', 'w', 2, 9999), f('Height', 'h', 2, 9999)), h('div', { class: 'st-grid2' }, (() => { const n = numField({ label: 'Rotation', min: -360, max: 360, step: 1, value: e0.rot || 0, suffix: '°', onInput: v => upd({ rot: ((v + 180) % 360 + 360) % 360 - 180 }, 'rot') }); list.push(() => n.set(first() && first().rot || 0)); return n.el; })(), h('div', { class: 'st-flipbtns' }, btn({ icon: 'flipH', label: 'Flip horizontal', cls: 'st-btn-bordered', onClick: () => actions.flip('x') }), btn({ icon: 'flipV', label: 'Flip vertical', cls: 'st-btn-bordered', onClick: () => actions.flip('y') }))),
+        h('div', { class: 'st-field-row' }, h('span', { class: 'st-lab' }, 'Quick rotate'), h('div', { class: 'st-flipbtns' }, btn({ icon: 'rotate', label: 'Rotate left 90 degrees', title: 'Rotate left 90 degrees', cls: 'st-btn-bordered st-flipx', onClick: () => actions.rotate90(-1) }), btn({ icon: 'rotate', label: 'Rotate right 90 degrees', title: 'Rotate right 90 degrees', cls: 'st-btn-bordered', onClick: () => actions.rotate90(1) }))));
     };
+    const CASE_FNS = {
+      title: t => t.toLowerCase().replace(/(^|[\s(\-\u2013\u2014"\u201c])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()),
+      lower: t => t.toLowerCase(),
+      sentence: t => t.toLowerCase().replace(/(^|[.!?]\s+|\n)(\p{L})/gu, (m, a, b) => a + b.toUpperCase()),
+    };
+    const caseRow = () => h('div', { class: 'st-case' }, h('span', { class: 'st-lab' }, 'Change case'), h('div', { class: 'st-case-b' }, [['title', 'Title Case', 'Capitalise each word'], ['sentence', 'Sentence', 'Capitalise the first word of each sentence'], ['lower', 'lowercase', 'Make all letters lowercase']].map(([k, t, tt]) => btn({ label: tt, title: tt, text: t, cls: 'st-btn-bordered', onClick: () => upd(el => { el.text = CASE_FNS[k](el.text || ''); el.upper = false; }) }))));
     if (kind === 'text') {
       const wt = selectBox({ label: 'Weight', value: String(e0.weight), options: weightOptions(e0), onChange: v => upd({ weight: +v }) });
       list.push(() => { const e = first(); if (!e) return; wt.sel.replaceChildren(...weightOptions(e).map(o => h('option', { value: o.v, selected: o.v === String(e.weight) }, o.t))); wt.set(String(e.weight)); });
+      out.push(stylesSection());
       out.push(section('Type', wt.el, sl('Letter spacing', -50, 400, 1, () => first() && first().ls, v => ({ ls: v }), 'ls', v => String(Math.round(v))), sl('Line spacing', 0.7, 2.6, 0.01, () => first() && first().lh, v => ({ lh: v }), 'lh', v => v.toFixed(2)),
         (() => { const sg = segmented({ label: 'Alignment', value: e0.align, options: [{ v: 'left', icon: 'alignL', label: 'Align left' }, { v: 'center', icon: 'alignC', label: 'Align centre' }, { v: 'right', icon: 'alignR', label: 'Align right' }, { v: 'justify', icon: 'alignJ', label: 'Justify' }], onChange: v => upd({ align: v }) }); list.push(() => sg.set(first() && first().align)); return sg.el; })(),
+        caseRow(),
         (() => { const s = switchRow({ label: 'Shrink to fit on one line', value: e0.fit === 'shrink', onChange: v => upd({ fit: v ? 'shrink' : 'none' }) }); list.push(() => s.set(first() && first().fit === 'shrink')); return s.el; })()));
       out.push(section('Curve', sl('Curve amount', -100, 100, 1, () => first() && first().curve, v => ({ curve: v }), 'curve', v => Math.round(v) + '%'), h('p', { class: 'st-hint' }, 'Positive arches up, negative dips down.')));
       const so = switchRow({ label: 'Outline', value: !!e0.stroke, onChange: v => upd(el => { el.stroke = v ? { color: '#111111', w: 3 * sc } : null; }) }); list.push(() => so.set(!!(first() && first().stroke)));
@@ -216,6 +261,7 @@ export function createInspector({ store, actions, canvas, overlays, colors, cfg,
       out.push(section(null, pill.el, pb));
     } else if (kind === 'shape') {
       const e = e0, line = e.kind === 'line';
+      out.push(stylesSection());
       if (!line) out.push(section('Fill', swRow('Fill color', () => first() && first().fill, (el, v) => { el.fill = v; }, { gradient: true, none: true })));
       out.push(section(line ? 'Line' : 'Outline', swRow('Color', () => first() && first().stroke && first().stroke.color, (el, v) => { if (!v) el.stroke = null; else el.stroke = { w: 4, dash: [], cap: 'round', join: 'round', ...(el.stroke || {}), color: v }; }, { none: !line }),
         sl('Thickness', 0, 60 * sc, 0.5, () => first() && first().stroke ? first().stroke.w : 0, v => { return el0 => { el0.stroke = v > 0 ? { color: '#111111', dash: [], cap: 'round', join: 'round', ...(el0.stroke || {}), w: v } : null; }; }, 'strokew'),
@@ -229,6 +275,11 @@ export function createInspector({ store, actions, canvas, overlays, colors, cfg,
     } else if (kind === 'image') {
       const fl = FILTER_DEFS.map(([k, label, a, b, st, def]) => sl(label, a, b, st, () => first() && first().filter ? first().filter[k] : def, v => ({ filter: { brightness: 1, contrast: 1, saturate: 1, blur: 0, gray: 0, sepia: 0, ...(first().filter || {}), [k]: v } }), 'f' + k, k === 'blur' ? undefined : v => Math.round(v * 100) + '%'));
       out.push(section('Adjust', ...fl, btn({ icon: 'rotate', label: 'Reset adjustments', text: 'Reset adjustments', cls: 'st-btn-bordered st-btn-wide', onClick: () => upd({ filter: { brightness: 1, contrast: 1, saturate: 1, blur: 0, gray: 0, sepia: 0 } }) })));
+      const duoOn = switchRow({ label: 'Duotone', value: !!(e0.filter && e0.filter.duo), onChange: v => upd(el => { const f = { brightness: 1, contrast: 1, saturate: 1, blur: 0, gray: 0, sepia: 0, ...(el.filter || {}) }; if (v) f.duo = { a: '#1b2342', b: '#f3e3b8' }; else delete f.duo; el.filter = f; }) }); list.push(() => duoOn.set(!!(first() && first().filter && first().filter.duo)));
+      const duoBody = h('div', { class: 'st-subsec' }, swRow('Shadow color', () => first() && first().filter && first().filter.duo && first().filter.duo.a, (el, v) => { el.filter = { ...(el.filter || {}), duo: { b: '#f3e3b8', ...((el.filter || {}).duo || {}), a: (v || '#1b2342').slice(0, 7).toLowerCase() } }; }), swRow('Highlight color', () => first() && first().filter && first().filter.duo && first().filter.duo.b, (el, v) => { el.filter = { ...(el.filter || {}), duo: { a: '#1b2342', ...((el.filter || {}).duo || {}), b: (v || '#f3e3b8').slice(0, 7).toLowerCase() } }; }),
+        h('div', { class: 'st-duos', role: 'group', 'aria-label': 'Duotone pairs' }, DUO_PAIRS.map(([n, a, b]) => { const bt = h('button', { type: 'button', class: 'st-duo', title: n, 'aria-label': 'Duotone ' + n, style: `background:linear-gradient(135deg,${a},${b})` }); bt.addEventListener('click', () => upd(el => { el.filter = { brightness: 1, contrast: 1, saturate: 1, blur: 0, gray: 0, sepia: 0, ...(el.filter || {}), duo: { a, b } }; })); return bt; })));
+      list.push(() => { duoBody.hidden = !(first() && first().filter && first().filter.duo); });
+      out.push(section('Duotone', duoOn.el, duoBody));
       const mk = (() => { const sg = selectBox({ label: 'Mask shape', value: e0.mask || 'none', options: MASKS.map(m => ({ v: m, t: MASK_LABEL[m] || m })), onChange: v => upd({ mask: v }) }); list.push(() => sg.set(first() && first().mask || 'none')); return sg.el; })();
       out.push(section('Shape', mk, sl('Corner roundness', 0, 50, 1, () => first() && first().radius, v => ({ radius: v }), 'radius')));
       const so = switchRow({ label: 'Border', value: !!e0.stroke, onChange: v => upd(el => { el.stroke = v ? { color: '#FFFFFF', w: 8 * sc } : null; }) }); list.push(() => so.set(!!(first() && first().stroke)));
@@ -237,7 +288,8 @@ export function createInspector({ store, actions, canvas, overlays, colors, cfg,
       out.push(section(null, so.el, sb), shadowSec());
     } else if (kind === 'icon') {
       const solid = String(e0.icon).startsWith('solid:');
-      out.push(section('Color', swRow('Color', () => { const e = first(); return e ? (solid ? e.fill : e.stroke && e.stroke.color) : null; }, (el, v) => { if (solid) el.fill = v || '#111111'; else el.stroke = { w: 2, cap: 'round', join: 'round', ...(el.stroke || {}), color: v || '#111111' }; }, { gradient: solid })), shadowSec());
+      out.push(stylesSection());
+      out.push(section('Color', swRow('Color', () => { const e = first(); return e ? (solid ? e.fill : e.stroke && e.stroke.color) : null; }, (el, v) => recolorIcon(el, v), { gradient: solid })), iconExtra(), shadowSec());
     } else if (kind === 'qr') {
       const d = textInput({ label: 'Content', multiline: true, rows: 3, value: e0.data, placeholder: 'https://example.com', onInput: v => upd({ data: v }, 'qrdata') }); list.push(() => d.set(first() && first().data));
       const ec = selectBox({ label: 'Error correction', value: e0.ecc || 'M', options: [{ v: 'L', t: 'Low (smallest code)' }, { v: 'M', t: 'Medium' }, { v: 'Q', t: 'High' }, { v: 'H', t: 'Highest (survives logos and wear)' }], onChange: v => upd({ ecc: v }) }); list.push(() => ec.set(first() && first().ecc || 'M'));
@@ -286,7 +338,7 @@ export function createInspector({ store, actions, canvas, overlays, colors, cfg,
     const body = kind === 'none' ? pageDrawer(list) : kind === 'multi' || kind === 'group' ? [section('Appearance', slider2(list, 'Opacity', 0, 100, 1, () => first() && Math.round(num(first().opacity, 1) * 100), v => upd({ opacity: v / 100 }, 'opacity'), '', v => Math.round(v) + '%'))] : drawerFor(kind, list);
     drawer.replaceChildren(h('div', { class: 'st-drawer-h' }, h('h2', { class: 'st-drawer-t' }, titles[kind] || 'Details'), btn({ icon: 'x', label: 'Close details', cls: 'st-btn-quiet', onClick: () => setDrawer(false) })), h('div', { class: 'st-drawer-b' }, ...body));
     drawSyncs.forEach(f => f());
-    if (drawerFocus) { const t = [...drawer.querySelectorAll('.st-sec-h')].find(x => new RegExp(drawerFocus === 'effects' ? 'Curve|Outline' : 'Adjust', 'i').test(x.textContent)); if (t) t.scrollIntoView({ block: 'start' }); drawerFocus = ''; }
+    if (drawerFocus) { const t = [...drawer.querySelectorAll('.st-sec-h')].find(x => new RegExp(drawerFocus === 'effects' || drawerFocus === 'styles' ? 'Styles' : 'Adjust', 'i').test(x.textContent)); if (t) t.scrollIntoView({ block: 'start' }); drawerFocus = ''; }
   }
   function setDrawer(open, focus) {
     drawerOpen = open; drawerFocus = focus || ''; drawer.hidden = !open; sigDraw = ''; sigBar = sigBar + '~'; rebuild(); store.emit('drawer', open);

@@ -5,8 +5,8 @@ export const SCHEMA_VERSION = 1;
 export const TOOLS = ['logo', 'flyer', 'poster', 'sticker'];
 export const ELEMENT_TYPES = ['text', 'shape', 'icon', 'image', 'qr', 'group'];
 export const SHAPE_KINDS = ['rect', 'ellipse', 'triangle', 'star', 'polygon', 'line', 'ring', 'heart', 'arrow', 'path', 'blob'];
-export const MASKS = ['none', 'circle', 'rounded', 'squircle', 'star', 'heart', 'hex'];
-export const BLENDS = ['normal', 'multiply', 'screen', 'overlay'];
+export const MASKS = ['none', 'circle', 'rounded', 'squircle', 'star', 'heart', 'hex', 'triangle', 'diamond', 'pentagon', 'octagon', 'arch', 'blob', 'leaf', 'cross', 'seal'];
+export const BLENDS = ['normal', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'color-dodge', 'color-burn', 'hard-light', 'soft-light', 'difference', 'exclusion'];
 export const ALIGNS = ['left', 'center', 'right', 'justify'];
 
 // ------------------------------------------------------------------ numbers and ids
@@ -429,6 +429,8 @@ function repairEl(raw, warn, seen) {
     e.mask = MASKS.includes(e.mask) ? e.mask : 'none'; e.radius = num(e.radius, 0, 0, 5000);
     const f = e.filter || {};
     e.filter = { brightness: num(f.brightness, 1, 0, 3), contrast: num(f.contrast, 1, 0, 3), saturate: num(f.saturate, 1, 0, 3), blur: num(f.blur, 0, 0, 100), gray: num(f.gray, 0, 0, 1), sepia: num(f.sepia, 0, 0, 1) };
+    // duotone (optional, added later): maps shadows to colour a and highlights to colour b. Absent in older projects.
+    if (isObj(f.duo)) { const da = normColor(f.duo.a), db = normColor(f.duo.b); if (da && db) e.filter.duo = { a: da.slice(0, 7), b: db.slice(0, 7) }; }
     e.stroke = normStroke(e.stroke, '#000000', false);
   } else if (type === 'qr') {
     e.data = typeof e.data === 'string' ? e.data.slice(0, 2500) : '';

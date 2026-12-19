@@ -1,7 +1,7 @@
 // Design Studio tool: Meme and Sticker Maker (slug meme-sticker-maker).
 // Start screen: upload a photo (meme or die-cut sticker), start from a template, or a blank sticker canvas.
 // Editor extras: Photo (remove background, crop to shape, fit), Die-cut (outline, vector sticker edge), Meme text, Emoji art, Pack.
-// Paid download: export $0.99 (WhatsApp WebP, transparent PNG, meme JPG and PNG, SVG for vector-only designs, and the sticker pack ZIP).
+// Paid export (WhatsApp WebP, transparent PNG, meme JPG and PNG, SVG for vector-only designs, and the sticker pack ZIP).
 import { h } from '../../core.js';
 import { ic, deepClone } from './editor-util.js';
 import { mountStudio } from './editor.js';
@@ -16,6 +16,7 @@ import { readPhotoFile, createPhotoEngine, baselineSk, canvasToDataUrl, PhotoErr
 import { photoPanel, diecutPanel, createEdgeController, WAND } from './sticker-panels.js';
 import { memeTextPanel, emojiPanel, packPanel, createPack, captionEl } from './sticker-panels2.js';
 import { STICKER_CSS } from './sticker-css.js';
+import { enter, displayVar, revealEditor } from './start-kit.js';
 
 const META = DESIGN_META.find(m => m.slug === 'meme-sticker-maker') || {};
 const INTENT_KEY = 'es-studio:sticker-intent';
@@ -34,18 +35,19 @@ const I = {
 
 // ------------------------------------------------------------------ start screen
 const ART = {
-  photo: `<svg viewBox="0 0 320 180" aria-hidden="true" focusable="false"><rect width="320" height="180" fill="#EEF1FF"/><rect x="34" y="30" width="116" height="120" rx="12" fill="#fff" stroke="#BCC8F5" stroke-width="2"/><circle cx="62" cy="62" r="11" fill="#FFD23F"/><path d="M34 128l34-36 26 26 18-18 38 38v12a12 12 0 0 1-12 12H46a12 12 0 0 1-12-12z" fill="#4558E8" opacity=".85"/><path d="M164 90h24m0 0-9-9m9 9-9 9" fill="none" stroke="#1B2342" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(250 90)"><circle r="52" fill="#fff" stroke="#fff" stroke-width="2" style="filter:drop-shadow(0 6px 8px rgba(27,35,66,.25))"/><circle r="41" fill="#4558E8"/><circle cy="-8" r="14" fill="#EBD093"/><path d="M-24 30a24 22 0 0 1 48 0z" fill="#EBD093"/></g></svg>`,
-  tpl: `<svg viewBox="0 0 320 180" aria-hidden="true" focusable="false"><rect width="320" height="180" fill="#EEF1FF"/><rect x="28" y="26" width="78" height="128" rx="10" fill="#1B2342"/><rect x="38" y="36" width="58" height="12" rx="3" fill="#fff"/><rect x="38" y="132" width="58" height="12" rx="3" fill="#fff"/><rect x="121" y="26" width="78" height="128" rx="10" fill="#fff" stroke="#BCC8F5" stroke-width="2"/><rect x="131" y="38" width="58" height="52" rx="7" fill="#EEF1FF"/><rect x="131" y="100" width="58" height="8" rx="3" fill="#1B2342"/><rect x="131" y="116" width="40" height="8" rx="3" fill="#9AA3B8"/><rect x="214" y="26" width="78" height="128" rx="10" fill="#4558E8"/><circle cx="253" cy="76" r="26" fill="#FFD23F"/><rect x="226" y="116" width="54" height="14" rx="7" fill="#fff"/></svg>`,
-  blank: `<svg viewBox="0 0 320 180" aria-hidden="true" focusable="false"><rect width="320" height="180" fill="#EEF1FF"/><circle cx="160" cy="90" r="58" fill="#fff" stroke="#4558E8" stroke-width="3" stroke-dasharray="8 9" stroke-linecap="round"/><path d="M160 66v48M136 90h48" stroke="#4558E8" stroke-width="5" stroke-linecap="round"/></svg>`,
+  photo: '<path d="M12 16V5m0 0-4 4m4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
+  tpl: '<rect x="3.500" y="3.500" width="7" height="9" rx="1.500"/><rect x="13.500" y="3.500" width="7" height="5" rx="1.500"/><rect x="13.500" y="11.500" width="7" height="9" rx="1.500"/><rect x="3.500" y="15.500" width="7" height="5" rx="1.500"/>',
+  blank: '<circle cx="12" cy="12" r="8.500" stroke-dasharray="3 3"/><path d="M12 8v8M8 12h8"/>',
 };
+const artEl = d => { const n = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); n.setAttribute('viewBox', '0 0 24 24'); n.setAttribute('class', 'st-i'); n.setAttribute('aria-hidden', 'true'); n.setAttribute('focusable', 'false'); n.innerHTML = d; return n; };
 
 function startScreen(ctx) {
   return function start(el, api) {
     el.replaceChildren(); el.hidden = false;
-    const root = h('div', { class: 'sk-start' }); const inner = h('div', { class: 'sk-start-in' }); root.append(inner); el.append(root);
+    const root = h('div', { class: 'lx lx-sticker', style: displayVar() }); const inner = h('div', { class: 'sk-start-in' }); root.append(inner); el.append(root); enter(root);
     let busy = false, meme = fmtOf(MEME_PICKS[0]).id;
     const isOpen = () => !el.hidden && el.isConnected;
-    const close = () => { api.closeStart(); };
+    const close = () => { api.closeStart(); revealEditor(api); };
     const errBox = h('div', { class: 'sk-err', role: 'alert', hidden: true }, ic('alert'), h('span', {}));
     const showErr = m => { errBox.hidden = !m; if (m) errBox.lastChild.textContent = m; };
 
@@ -54,15 +56,20 @@ function startScreen(ctx) {
     function home() {
       if (offChoose) { offChoose(); offChoose = null; }
       showErr('');
-      const mkPath = (art, title, desc, onClick) => { const b = h('button', { type: 'button', class: 'sk-path' }, h('span', { class: 'sk-path-art', html: art }), h('span', {}, h('span', { class: 'sk-path-t' }, title), h('span', { class: 'sk-path-d' }, desc))); b.addEventListener('click', onClick); return b; };
-      const pPhoto = mkPath(ART.photo, 'Upload a photo', 'Make a meme with captions, or cut it out as a die-cut sticker. You can also drop a file on this card.', () => ctx.chooseFile().then(f => f && gotFile(f)));
+      const mkPath = (art, title, desc, onClick, main) => {
+        const b = h('button', { type: 'button', class: 'sk-path' + (main ? ' sk-path-main' : '') }, main ? null : h('span', { class: 'sk-path-art' }, artEl(art)),
+          h('span', {}, h('span', { class: 'sk-path-t' }, title), h('span', { class: 'sk-path-d' }, desc)));
+        if (main) b.append(h('span', { class: 'lx-go', 'aria-hidden': 'true' }, 'Upload a photo'));
+        b.addEventListener('click', onClick); return b;
+      };
+      const pPhoto = mkPath(ART.photo, 'Start with a photo', 'Make a meme with captions, or cut it out as a die-cut sticker. You can also drop a file on this card.', () => ctx.chooseFile().then(f => f && gotFile(f)), true);
       const pTpl = mkPath(ART.tpl, 'Start from a template', `${STICKER_TEMPLATES.length} meme and sticker layouts: classic captions, reactions, badges, labels and WhatsApp starters.`, () => { close(); api.openPanel('templates'); });
       const pBlank = mkPath(ART.blank, 'Blank sticker canvas', 'A 512 by 512 transparent canvas for text, emoji art and shapes, ready for WhatsApp.', () => { api.set(newProject('sticker', { presetId: 'sticker-whatsapp', w: 512, h: 512, unit: 'px', dpi: 100 })); close(); api.openPanel('emoji'); });
       for (const p of [pPhoto, pTpl, pBlank]) { p.addEventListener('dragover', e => { if ([...(e.dataTransfer ? e.dataTransfer.types : [])].includes('Files')) { e.preventDefault(); pPhoto.classList.add('over'); } }); }
       pPhoto.addEventListener('dragleave', () => pPhoto.classList.remove('over'));
       const skip = h('button', { type: 'button', class: 'st-link sk-skip' }, 'Skip and open the editor'); skip.addEventListener('click', () => close());
       inner.replaceChildren(
-        h('div', {}, h('h2', { class: 'sk-h1', tabindex: '-1' }, 'Make a meme or a die-cut sticker'), h('p', { class: 'sk-lead' }, 'Add a photo, pick a template or start blank. Designing is free, and a download is $0.99 per design.')),
+        h('div', { class: 'lx-hero' }, h('h2', { class: 'sk-h1 lx-h', tabindex: '-1' }, 'Make a meme or a sticker'), h('p', { class: 'sk-lead lx-lead' }, 'Add a photo, pick a template or start blank. Designing is free, and you see the price before you export.')),
         h('div', { class: 'sk-paths' }, pPhoto, pTpl, pBlank), errBox,
         h('div', { class: 'sk-start-foot' }, h('span', {}, 'You can also drag a picture anywhere on this screen or press ', h('kbd', {}, 'Ctrl'), ' + ', h('kbd', {}, 'V'), ' to paste one.'), skip));
       if (focusOn) setTimeout(() => { const f = inner.querySelector('.sk-path'); if (f && isOpen()) f.focus({ preventScroll: true }); }, 60);
@@ -124,7 +131,7 @@ async function buildMeme(api, photo, f) {
   api.add([el], { keepPos: true, select: false });
   const top = captionEl(api.project().page, 'top', 'classic-impact'), bottom = captionEl(api.project().page, 'bottom', 'classic-impact');
   api.add([top, bottom], { keepPos: true, select: false }); api.select([top.id]);
-  api.closeStart(); api.openPanel('memetext'); api.fit();
+  api.closeStart(); revealEditor(api); api.openPanel('memetext'); api.fit();
 }
 
 async function buildSticker(api, ctx, photo, startEl, showErr, close, onFail, o = {}) {

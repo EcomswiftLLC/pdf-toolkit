@@ -189,8 +189,8 @@ export function packPanel(api, ctx) {
     const savMeta = debounce(() => pack.meta(nameIn.value.trim() || 'My sticker pack', authIn.value.trim()), 400);
     for (const i of [nameIn, authIn]) { i.addEventListener('input', savMeta); i.addEventListener('keydown', e => e.stopPropagation()); }
     const saveBtn = cta('Save this sticker to the pack', 'plus', 'st-cta-primary', async () => { saveBtn.disabled = true; try { await pack.addCurrent(); } catch (e) { console.error(e); api.toast('That sticker could not be saved. Try again.', { kind: 'err' }); } saveBtn.disabled = false; paint(); });
-    const dlBtn = cta('Download the pack', 'download', 'st-cta-gold', () => ctx.downloadPack());
-    const price = h('div', { class: 'sk-price' }, ic('shield'), h('div', {}, h('strong', {}, 'One $0.99 download covers the whole pack'), h('br'), 'It is one download for all the stickers in your tray, not a price per sticker. It comes with the same download pass as the design you have open, and that pass lasts 24 hours.'));
+    const dlBtn = cta('Export the pack', 'download', 'st-cta-gold', () => ctx.downloadPack());
+    const price = h('div', { class: 'sk-price' }, ic('shield'), h('div', {}, h('strong', {}, 'One export covers the whole pack'), h('br'), 'It is one export for all the stickers in your tray, not one per sticker. It comes with the same export pass as the design you have open, and that pass lasts 24 hours. You see the price before you pay.'));
     const ideaSel = h('select', { class: 'st-select', 'aria-label': 'Pack idea' }, STICKER_PACK_IDEAS.map(i => h('option', { value: i.id }, i.name)));
     const ideaBlurb = h('p', { class: 'sk-note' }), ideaChips = h('div', { class: 'sk-idea' });
     function paintIdea() {
@@ -208,11 +208,11 @@ export function packPanel(api, ctx) {
         return h('div', { class: 'sk-tray-i', role: 'listitem' }, h('img', { src: it.thumb, alt: '' }), h('div', { class: 'sk-tray-n' }, `${i + 1}. ${it.name}`),
           h('div', { class: 'sk-tray-a' }, mv('chevU', `Move ${it.name} earlier`, -1), mv('chevD', `Move ${it.name} later`, 1), btn({ icon: 'copy', label: `Open ${it.name} in the editor`, title: 'Open in the editor', cls: 'st-btn-quiet', onClick: () => ctx.openItem(it) }), btn({ icon: 'trash', label: `Remove ${it.name}`, cls: 'st-btn-quiet', onClick: () => pack.remove(it.id) })));
       }) : [h('p', { class: 'st-empty' }, 'Your pack is empty. Design a sticker, then save it here.')]));
-      dlBtn.lastChild.textContent = 'Download the pack for $0.99';
+      dlBtn.lastChild.textContent = 'Export the whole pack';
     }
     root.append(
       sec('Your sticker pack', 'Collect up to 12 stickers, then download them as WhatsApp-ready files with a tray icon. The tray is kept on this device.', meter, tray, h('div', { class: 'sk-row' }, saveBtn), h('p', { class: 'sk-note' }, 'WhatsApp needs at least 3 stickers in a pack.')),
-      sec('Download', null, h('div', { class: 'st-lab' }, 'Pack name'), nameIn, h('div', { class: 'st-lab', style: 'margin-top:10px' }, 'Author'), authIn, h('div', { class: 'sk-row' }, dlBtn), price),
+      sec('Export', null, h('div', { class: 'st-lab' }, 'Pack name'), nameIn, h('div', { class: 'st-lab', style: 'margin-top:10px' }, 'Author'), authIn, h('div', { class: 'sk-row' }, dlBtn), price),
       sec('Need ideas?', 'Starter phrases for eight stickers in a pack.', ideaSel, ideaBlurb, ideaChips));
     paintIdea(); paint(); pack.on(paint); pack.ready.then(paint);
   };

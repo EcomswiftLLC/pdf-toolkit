@@ -29,3 +29,14 @@ copy studio-deps/node_modules/opentype.js/dist/opentype.mjs vendor/studio/openty
 ```
 Licence texts: `vendor/licenses/studio-fonts-OFL-and-Apache.txt`, `vendor/licenses/opentype-MIT.txt`; version row in `vendor/VERSIONS.md`.
 Fontsource ships five Apache-2.0 families (Chewy, Luckiest Guy, Permanent Marker, Satisfy, Yellowtail); all others are SIL OFL 1.1. Both allow embedding and outlining.
+
+## Luxury logo templates (templates-logo-luxury*.js)
+Own port per run: `LOGO_PORT=8791 node studio-test/...` (the other logo scripts default to 8782).
+```
+node studio-test/luxury-check.mjs sheet --brand maison            # contact sheet of the 40 luxury templates (also: x, oak, long, max, cjk, cyr, digits; --pal <id>; --slice 0-12)
+node studio-test/luxury-check.mjs matrix [--quick]                # every luxury template x 9 brands x 6 palettes: render, 28 px edge clearance, no text overlap, text contrast (4.5 small / 3 large), console
+node studio-test/luxury-check.mjs suggest                         # generateSuggestions: luxury first, >= 24 luxury ideas, 10 palettes, seeds, locked palette, every category present
+node studio-test/luxury-palettes.mjs                              # WCAG contrast of the 10 "luxe" palettes and of every foil stop
+sh studio-test/luxury-kit-all.sh                                  # logo kit ZIP for every luxury template (2 brands each) through logo-kit-check.mjs
+node studio-test/logo-verify.mjs                                  # whole logo content (all templates, now including luxury)
+```

@@ -5,6 +5,7 @@ import { getPass, hasAccess, redeemReturn, PRICES } from './gate.js';
 import { createStore } from './editor-state.js';
 import { createOverlays, btn, segmented, switchRow, slider, numField, selectBox, uidl } from './editor-ui.js';
 import { createColors } from './editor-colors.js';
+import { createPicker } from './editor-pick.js';
 import { createCanvas } from './editor-canvas.js';
 import { createActions } from './editor-actions.js';
 import { createInspector } from './editor-inspector.js';
@@ -41,7 +42,7 @@ export function mountStudio(container, cfg = {}) {
   const canvas = createCanvas({ store, root, say, onTextEdit: v => root.classList.toggle('st-textediting', v) });
   const actions = createActions({ store, canvas, cfg, toast, say });
   let panelsApi;
-  const colors = createColors({ overlays, getSwatches: () => ({ doc: actions.docColors(), brand: actions.brandColors(), sets: panelsApi ? panelsApi.panels.palSets() : [], grid: panelsApi ? panelsApi.panels.swatchGrid() : null }) });
+  const colors = createColors({ overlays, pickFromDesign: createPicker({ root, canvas, store, overlays }), getSwatches: () => ({ doc: actions.docColors(), brand: actions.brandColors(), sets: panelsApi ? panelsApi.panels.palSets() : [], grid: panelsApi ? panelsApi.panels.swatchGrid() : null }) });
   const fileInput = h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/svg+xml,image/gif', class: 'st-file', tabindex: '-1', 'aria-hidden': 'true' });
   const pickImageFile = () => new Promise(res => { const done = () => { fileInput.removeEventListener('change', onc); fileInput.removeEventListener('cancel', onx); }; const onc = () => { const f = fileInput.files[0]; fileInput.value = ''; done(); res(f || null); }; const onx = () => { done(); res(null); }; fileInput.addEventListener('change', onc); fileInput.addEventListener('cancel', onx); fileInput.click(); });
 
@@ -82,7 +83,7 @@ export function mountStudio(container, cfg = {}) {
   sizeBtn.addEventListener('click', () => openPageSize(sizeBtn));
   const undoB = btn({ icon: 'undo', label: 'Undo', title: 'Undo (Ctrl+Z)', cls: 'st-btn-top', onClick: () => store.undo() }), redoB = btn({ icon: 'redo', label: 'Redo', title: 'Redo (Ctrl+Y)', cls: 'st-btn-top', onClick: () => store.redo() });
   const previewB = h('button', { type: 'button', class: 'st-cta st-cta-quiet st-cta-top', 'aria-haspopup': 'dialog' }, ic('eye'), h('span', {}, 'Preview'));
-  const dlB = h('button', { type: 'button', class: 'st-cta st-cta-gold st-cta-top st-dl', 'aria-haspopup': 'dialog' }, ic('download'), h('span', { class: 'st-dl-t' }, 'Download'), h('span', { class: 'st-dl-p' }));
+  const dlB = h('button', { type: 'button', class: 'st-cta st-cta-gold st-cta-top st-dl', 'aria-haspopup': 'dialog' }, ic('download'), h('span', { class: 'st-dl-t' }, 'Export'), h('span', { class: 'st-dl-p' }));
   dlB.addEventListener('click', () => paywall.open());
   const helpB = btn({ icon: 'keyboard', label: 'Keyboard shortcuts', title: 'Keyboard shortcuts (?)', cls: 'st-btn-top st-hide-m', onClick: () => openShortcuts() });
   const top = h('header', { class: 'st-top' }, h('div', { class: 'st-brand', 'aria-hidden': 'true' }, h('span', { class: 'st-mark' }, ic('sparkle')), h('span', { class: 'st-brand-t' }, cfg.title || 'Design Studio')),
@@ -95,10 +96,9 @@ export function mountStudio(container, cfg = {}) {
     undoB.disabled = !store.canUndo(); redoB.disabled = !store.canRedo();
     const prods = (cfg.products && cfg.products.length ? cfg.products : [{ sku: 'export', price: PRICES.export }]);
     const unlocked = prods.some(x => hasAccess(p.id, x.sku));
-    const min = Math.min(...prods.map(x => x.price ?? PRICES[x.sku] ?? 0.99));
-    dlB.querySelector('.st-dl-p').textContent = unlocked ? 'Unlocked' : '$' + min.toFixed(2);
+    dlB.querySelector('.st-dl-p').textContent = unlocked ? 'Unlocked' : '';
     dlB.classList.toggle('st-unlocked', unlocked);
-    dlB.setAttribute('aria-label', unlocked ? 'Download. Your pass for this design is active.' : `Download, from $${min.toFixed(2)}`);
+    dlB.setAttribute('aria-label', unlocked ? 'Export and download. Your pass for this design is active.' : 'Export and download');
   }
 
   // ---------- rail + panels ----------

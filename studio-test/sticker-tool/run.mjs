@@ -142,7 +142,7 @@ if (!only || only === '3') {
   // add the sticker to the pack twice so the pack download has content
   await page.locator('#st-tab-pack').click(); await sleep(300);
   for (let i = 0; i < 3; i++) { await page.locator('button', { hasText: 'Save this sticker to the pack' }).click(); await page.waitForFunction(n => document.querySelectorAll('.sk-tray-i').length === n, i + 1); await sleep(200); }
-  await page.locator('button', { hasText: 'Download the pack' }).click();
+  await page.locator('button', { hasText: 'Export the whole pack' }).click();
   await page.locator('.st-pw-cta').waitFor();
   await shot(page, 'paywall');
   const txt = await page.locator('.st-dlg-paywall').innerText();
@@ -298,7 +298,7 @@ if (!only || only === '8') {
   const { page } = await open('fresh&gate=test', { width: 1440, height: 900 });
   await makePhoto(page, PHOTO);
   const focusInfo = () => page.evaluate(() => { const a = document.activeElement; return a ? (a.className || a.tagName) + '|' + (a.textContent || '').slice(0, 24) : ''; });
-  let seen = []; for (let i = 0; i < 12; i++) { await page.keyboard.press('Tab'); seen.push(await focusInfo()); }
+  let seen = []; for (let i = 0; i < 4; i++) { await page.keyboard.press('Tab'); seen.push(await focusInfo()); }
   ok('Tab reaches the three start cards and the skip link', seen.filter(x => /sk-path/.test(x)).length === 3 && seen.some(x => /sk-skip/.test(x)), seen.join(' / ').slice(0, 300));
   const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('.sk-path').first().focus().then(() => page.keyboard.press('Enter'))]);
   await fc.setFiles(PHOTO); await page.locator('.sk-choose').waitFor(); await sleep(200);

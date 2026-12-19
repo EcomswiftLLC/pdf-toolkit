@@ -13,7 +13,7 @@ const noKits = { name: 'no-kits', setup(b) {
 // Website and store tools only (js/element.shop.bundle.js): the lighter file the tool pages of that kit load, so they open fast.
 const shopOnly = { name: 'shop-only', setup(b) {
   b.onResolve({ filter: /\/registry\.js$/ }, () => ({ path: 'registry-shop', namespace: 'shopreg' }));
-  b.onResolve({ filter: /kit-(image|text|calc|qr|media|studio)\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
+  b.onResolve({ filter: /kit-(image|text|calc|qr|media|studio|studio-tools)\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
   b.onLoad({ filter: /.*/, namespace: 'shopreg' }, () => ({ contents: `import { SHOPIFY_TOOLS, WEBSITE_TOOLS } from ${JSON.stringify(path.resolve('js/kits/shopify.js').replace(/\\/g, '/'))};
 import { WORDPRESS_TOOLS } from ${JSON.stringify(path.resolve('js/kits/wordpress.js').replace(/\\/g, '/'))};
 export const KITS = [{ id: 'website', label: 'Website', title: 'Website tools', tools: WEBSITE_TOOLS }, { id: 'shopify', label: 'Shopify', title: 'Shopify tools', tools: SHOPIFY_TOOLS }, { id: 'wordpress', label: 'WordPress', title: 'WordPress tools', tools: WORDPRESS_TOOLS }];
@@ -23,13 +23,13 @@ export const KIT_TOOLS = KITS.flatMap(k => k.tools);`, loader: 'js', resolveDir:
 } };
 // Hub / other kits: the studio stylesheet is not needed (the hub only lists the design tools).
 const noStudioCss = { name: 'no-studio-css', setup(b) {
-  b.onResolve({ filter: /kit-studio\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
+  b.onResolve({ filter: /kit-studio(-tools)?\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
   b.onLoad({ filter: /.*/, namespace: 'stubcss' }, () => ({ contents: '', loader: 'text' }));
 } };
 // Design Studio tools only (js/element.design.bundle.js): the editor, renderer, fonts logic and templates. Loaded on the four design tool pages.
 const designOnly = { name: 'design-only', setup(b) {
   b.onResolve({ filter: /\/registry\.js$/ }, () => ({ path: 'registry-design', namespace: 'designreg' }));
-  b.onResolve({ filter: /kit-[a-z-]+\.css$/ }, a => (/kit-studio\.css$/.test(a.path) ? undefined : { path: a.path, namespace: 'stubcss' })); // Go regexps have no lookahead: keep the studio sheet by returning undefined
+  b.onResolve({ filter: /kit-[a-z-]+\.css$/ }, a => (/kit-studio(-tools)?\.css$/.test(a.path) ? undefined : { path: a.path, namespace: 'stubcss' })); // Go regexps have no lookahead: keep the studio sheet by returning undefined
   b.onLoad({ filter: /.*/, namespace: 'designreg' }, () => ({ contents: `import { DESIGN_TOOLS } from ${JSON.stringify(path.resolve('js/kits/studio/index.js').replace(/\\/g, '/'))};
 export const KITS = [{ id: 'design', label: 'Design', title: 'Design tools', tools: DESIGN_TOOLS }];
 for (const k of KITS) for (const t of k.tools) { t.kit = k.id; t.category = k.label; }

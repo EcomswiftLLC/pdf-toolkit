@@ -28,26 +28,25 @@ async function journey(browser, tool, vn, vp) {
 
   // ---------------- start ----------------
   if (tool === 'logo') {
-    if (mobile) await page.locator('.st-w-gal').scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => document.querySelector('pdf-toolkit-app').shadowRoot.querySelectorAll('.st-w-thumb img').length >= 2, null, { timeout: 40000 });
+    await page.waitForFunction(() => document.querySelector('pdf-toolkit-app').shadowRoot.querySelectorAll('.lx-thumb.ready').length >= 2, null, { timeout: 40000 });
     await shot(page, `logo-${vn}-1b-wizard-gallery`);
-    ok(`${tag} wizard shows live logo ideas`, await page.locator('.st-w-card').count() >= 12);
-    ok(`${tag} Minimalist is the active style filter`, (await page.locator('.st-w-filters .st-chip[aria-pressed="true"]').innerText()).startsWith('Minimalist'));
+    ok(`${tag} start shows live logo ideas`, await page.locator('.lx-card').count() >= 12);
+    const firstTab = (await page.locator('.lx-tab[aria-pressed="true"]').innerText()).replace(/\d+$/, '').trim();
+    ok(`${tag} the first style tab is Luxury (or Minimalist) and active`, /^(Luxury|Minimalist)$/.test(firstTab), firstTab);
     await shot(page, `logo-${vn}-1-wizard-sample`);
-    await page.locator('.st-w-in').first().scrollIntoViewIfNeeded(); await page.locator('.st-w-in').first().fill('Maple & Stone'); await page.locator('.st-w-in').nth(1).fill('Honest woodwork');
-    await page.locator('select.st-w-in').selectOption('real estate'); await sleep(900);
-    if (mobile) await page.locator('.st-w-grid').scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => document.querySelector('pdf-toolkit-app').shadowRoot.querySelectorAll('.st-w-thumb img').length >= 2, null, { timeout: 40000 });
+    await page.locator('.lx-name').fill('Maple & Stone');
+    await page.locator('.lx-refine-t').click(); await page.locator('.lx-in').first().fill('Honest woodwork');
+    await page.locator('select.lx-in').selectOption('real estate'); await page.locator('.lx-go').click(); await sleep(900);
+    await page.waitForFunction(() => document.querySelector('pdf-toolkit-app').shadowRoot.querySelectorAll('.lx-thumb.ready').length >= 2, null, { timeout: 40000 });
     await sleep(1200); await shot(page, `logo-${vn}-2-wizard-brand`);
-    const names = await page.locator('.st-w-card .st-w-cap small').allInnerTexts();
-    ok(`${tag} first ideas are all minimalist`, names.slice(0, 8).every(n => n === 'Minimalist'), names.slice(0, 4).join('|'));
-    await page.locator('.st-w-card').nth(2).scrollIntoViewIfNeeded(); await page.locator('.st-w-card').nth(2).click(); await sleep(1500);
+    const names = await page.locator('.lx-card .lx-cap small').allInnerTexts();
+    ok(`${tag} first ideas all belong to the active style`, names.slice(0, 8).every(n => n === names[0]), names.slice(0, 4).join('|'));
+    await page.locator('.lx-card').nth(2).scrollIntoViewIfNeeded(); await page.locator('.lx-card').nth(2).click(); await sleep(1500);
   } else {
-    if (mobile) { await page.locator('#st-tab-templates').click(); await sleep(400); }
-    await page.waitForFunction(() => document.querySelector('pdf-toolkit-app').shadowRoot.querySelectorAll('.st-tthumb img').length >= 2, null, { timeout: 40000 });
+    await page.waitForFunction(() => document.querySelector('pdf-toolkit-app').shadowRoot.querySelectorAll('.lx-pg-box.ready').length >= 2, null, { timeout: 40000 });
     await shot(page, `${tool}-${vn}-1-templates`);
-    const n = await page.locator('.st-tcard').count(); ok(`${tag} template gallery has templates`, n >= 12, 'count ' + n);
-    await page.locator('.st-tcard').nth(1).click(); await sleep(1800);
+    const n = await page.locator('.lx-card-pg').count(); ok(`${tag} start gallery has templates`, n >= 12, 'count ' + n);
+    await page.locator('.lx-card-pg').nth(1).scrollIntoViewIfNeeded(); await page.locator('.lx-card-pg').nth(1).click(); await sleep(1800);
   }
   await page.waitForFunction(k => { const s = document.querySelector('pdf-toolkit-app').shadowRoot; return s && s.querySelector('.st-pagebox'); }, null, { timeout: 10000 });
   await sleep(1200); await shot(page, `${tool}-${vn}-3-editor`);
@@ -97,7 +96,7 @@ async function journey(browser, tool, vn, vp) {
 
   // ---------------- download: paywall -> pass -> dialog ----------------
   await page.locator('.st-dl').click(); await page.waitForSelector('.st-pw-cta', { timeout: 10000 });
-  ok(`${tag} paywall shows $0.99 and never says free download`, /0\.99/.test(await page.locator('.st-dlg').innerText()) && !/free download/i.test(await page.locator('.st-dlg').innerText()));
+  ok(`${tag} the dialog shows the price and never says free download`, /0\.99/.test(await page.locator('.st-dlg').innerText()) && !/free download/i.test(await page.locator('.st-dlg').innerText()));
   await shot(page, `${tool}-${vn}-7-paywall`);
   await page.locator('.st-pw-cta').click(); await page.waitForSelector('.st-x-go', { timeout: 20000 }); await sleep(900);
   await shot(page, `${tool}-${vn}-8-download-dialog`);

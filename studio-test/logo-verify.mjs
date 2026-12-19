@@ -17,7 +17,7 @@ try {
     const T = tpl.LOGO_TEMPLATES;
     out.stats.templates = T.length; out.stats.minimalist = T.filter(t => t.cat === 'minimalist').length; out.stats.cats = [...new Set(T.map(t => t.cat))];
     if (new Set(T.map(t => t.id)).size !== T.length) F('duplicate template ids');
-    if (T[0].cat !== 'minimalist') F('minimalist not first');
+    if (T[0].cat !== 'luxury') F('luxury not first'); if (tpl.LOGO_CATS[0].id !== 'luxury') F('luxury is not the first category'); out.stats.luxury = T.filter(t => t.cat === 'luxury').length; if (out.stats.luxury < 30) F('fewer than 30 luxury templates');
     const catIds = tpl.LOGO_CATS.map(c => c.id); for (const t of T) if (!catIds.includes(t.cat)) F(t.id + ' has unknown cat ' + t.cat);
     const fontIds = new Set(FONTS.map(f => f.id));
     for (const t of T) { if (!PALETTES[t.look.palette]) F(t.id + ' unknown palette ' + t.look.palette); const pr = PAIRINGS.find(p => p.id === t.look.pairing); if (!pr) F(t.id + ' unknown pairing'); }
@@ -77,7 +77,7 @@ try {
     out.stats.renders = n; out.warnings = [...warns]; out.offcentre = worstC;
     // suggestions
     const sg = BR.generateSuggestions(BR.defaultBrand('Lumen & Oak', 'Slow furniture', 'coffee'), 24);
-    out.stats.suggestions = sg.length; out.stats.sugMin = sg.filter(s => s.template.cat === 'minimalist').length; out.stats.sugFirst = sg.slice(0, 6).map(s => s.template.cat).join(',');
+    out.stats.suggestions = sg.length; out.stats.sugMin = sg.filter(s => s.template.cat === 'minimalist').length; out.stats.sugFirst = sg.slice(0, 6).map(s => s.template.cat).join(','); if (!sg.every(s => s.template.cat === 'luxury')) F('the first 24 suggestions are not all luxury');
     if (sg.length !== 24) F('suggestions length ' + sg.length);
     if (new Set(sg.map(s => s.template.id)).size !== sg.length) F('suggestions repeat a template');
     const sg2 = BR.generateSuggestions(BR.defaultBrand('Lumen & Oak', 'Slow furniture', 'coffee'), 24); if (JSON.stringify(sg2.map(s => s.id)) !== JSON.stringify(sg.map(s => s.id))) F('suggestions not deterministic');

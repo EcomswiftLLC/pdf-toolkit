@@ -45,6 +45,8 @@ export function createActions({ store, canvas, cfg, toast, say }) {
     if (kind === 'polygon') props.sides = 6;
     return A.add(newEl('shape', { ...props, ...o }))[0];
   };
+  A.inkColor = inkColor; A.accentColor = accentColor;
+  A.iconColor = () => (inkColor() === '#FFFFFF' ? '#FFFFFF' : accentColor());
   A.addIcon = (id, o = {}) => {
     const side = Math.min(P().page.w, P().page.h) * 0.22;
     return A.add(newEl('icon', { icon: id.includes(':') ? id : 'lucide:' + id, w: side, h: side, stroke: { color: inkColor() === '#FFFFFF' ? '#FFFFFF' : accentColor(), w: 2, cap: 'round', join: 'round' }, fill: null, ...o }))[0];
@@ -105,6 +107,8 @@ export function createActions({ store, canvas, cfg, toast, say }) {
   A.selectAll = () => store.select(P().els.filter(e => !e.hidden && !e.locked).map(e => e.id));
   A.toggleLock = (ids) => { ids = ids ? new Set(ids) : selIds(); store.update(p => { const some = p.els.some(e => ids.has(e.id) && !e.locked); for (const e of p.els) if (ids.has(e.id)) e.locked = some; }); };
   A.toggleHide = (ids) => { ids = ids ? new Set(ids) : selIds(); store.update(p => { const some = p.els.some(e => ids.has(e.id) && !e.hidden); for (const e of p.els) if (ids.has(e.id)) e.hidden = some; }); };
+  // turn the selection a quarter turn (dir -1 = left, 1 = right); each element turns about its own centre
+  A.rotate90 = dir => A.updateSel(e => { if (!e.locked) e.rot = ((((e.rot || 0) + (dir < 0 ? -90 : 90)) + 180) % 360 + 360) % 360 - 180; });
   A.flip = axis => A.updateSel(e => { if (axis === 'x') e.flipX = !e.flipX; else e.flipY = !e.flipY; });
   A.rename = (id, name) => store.update(p => { const e = p.els.find(x => x.id === id); if (e) e.name = String(name).slice(0, 60); }, { coalesce: 'rename' + id });
 

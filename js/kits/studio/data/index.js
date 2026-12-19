@@ -5,3 +5,4 @@ export * from './palettes.js';
 export * from './pairings.js';
 export * from './patterns.js';
 export * from './stickers.js';
+export { EXTRA_SOLIDS, EXTRA_SOLID_CATS } from './shapes-extra.js';

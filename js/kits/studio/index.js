@@ -18,12 +18,8 @@ const TOOLS = { 'free-logo-maker': logoTool, 'free-flyer-maker': flyerTool, 'fre
 function mountDesign(container, ctx, config) {
   container.classList.add('studio-host');
   const root = container.closest && container.closest('.root'); if (root) root.classList.add('studio-root');
-  let had = false; try { had = !!localStorage.getItem('es-studio:' + config.tool) || /[?&]tp=/.test(location.search); } catch (e) { had = true; }
   const studio = mountStudio(container, config);
-  // A first visit to the flyer or poster maker opens on a finished template instead of an empty page.
-  if (!had && (config.tool === 'flyer' || config.tool === 'poster') && config.templates && config.templates.items && config.templates.items[0]) {
-    try { studio.api.applyTemplate(config.templates.items[0]); } catch (e) { console.error(e); }
-  }
+  // Every tool opens on its own start screen (start-kit.js, start-print.js, logo.js, sticker.js); a returning visitor goes straight to the saved design.
   return () => { try { studio.destroy(); } catch (e) { console.error(e); } container.classList.remove('studio-host'); if (root) root.classList.remove('studio-root'); };
 }
 

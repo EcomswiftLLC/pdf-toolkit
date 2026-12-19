@@ -190,6 +190,15 @@ function maskSegs(mask, x, y, w, h, radius) {
     case 'star': return polySegs(ngonPoints(x, y, w, h, 5, .45), 0);
     case 'heart': return fitSegs(parsePath(HEART), [0, 0, 100, 95], x, y, w, h);
     case 'hex': return polySegs(ngonPoints(x, y, w, h, 6, null), 0);
+    case 'triangle': return polySegs([[x + w / 2, y], [x + w, y + h], [x, y + h]], 0);
+    case 'diamond': return polySegs([[x + w / 2, y], [x + w, y + h / 2], [x + w / 2, y + h], [x, y + h / 2]], 0);
+    case 'pentagon': return polySegs(ngonPoints(x, y, w, h, 5, null), 0);
+    case 'octagon': return polySegs(ngonPoints(x, y, w, h, 8, null), 0);
+    case 'seal': return polySegs(ngonPoints(x, y, w, h, 12, .84), 0);
+    case 'arch': return fitSegs(parsePath('M0 100V50A50 50 0 0 1 100 50V100Z'), [0, 0, 100, 100], x, y, w, h);
+    case 'blob': return fitSegs(parsePath(BLOB), [0, 0, 100, 100], x, y, w, h);
+    case 'leaf': return fitSegs(parsePath('M2 98C2 40 40 2 98 2C98 60 60 98 2 98Z'), [0, 0, 100, 100], x, y, w, h);
+    case 'cross': return polySegs([[x + w * .34, y], [x + w * .66, y], [x + w * .66, y + h * .34], [x + w, y + h * .34], [x + w, y + h * .66], [x + w * .66, y + h * .66], [x + w * .66, y + h], [x + w * .34, y + h], [x + w * .34, y + h * .66], [x, y + h * .66], [x, y + h * .34], [x + w * .34, y + h * .34]], 0);
     default: return rectSegs(x, y, w, h, radius);
   }
 }
@@ -198,7 +207,7 @@ function maskSegs(mask, x, y, w, h, radius) {
 let iconsMod, solidsMod, qrMod;
 const lazy = (cache, loader) => cache || loader().catch(() => null);
 const getIcons = () => (iconsMod = lazy(iconsMod, () => import('./data/icons.js')));
-const getSolids = () => (solidsMod = lazy(solidsMod, () => import('./data/shapes.js')));
+const getSolids = () => (solidsMod = lazy(solidsMod, () => import('./data/shapes-all.js')));
 const getQR = () => (qrMod = lazy(qrMod, () => import('../qr-core.js')));
 
 // Convert the inner markup of a 24x24 stroke icon into primitives: [{ segs, fill:'none'|'stroke' }]
@@ -704,7 +713,7 @@ async function buildImage(el, node, ctx, dec) {
   if (el.fit !== 'contain') { if (dw >= w) ix = clamp(ix, x + w - dw, x); if (dh >= h) iy = clamp(iy, y + h - dh, y); }
   const clip = maskSegs(el.mask || 'none', x, y, w, h, el.radius || 0);
   const f = el.filter || {};
-  const filter = (f.brightness !== 1 || f.contrast !== 1 || f.saturate !== 1 || f.blur > 0 || f.gray > 0 || f.sepia > 0) ? { brightness: f.brightness, contrast: f.contrast, saturate: f.saturate, blur: f.blur, gray: f.gray, sepia: f.sepia } : null;
+  const filter = (f.brightness !== 1 || f.contrast !== 1 || f.saturate !== 1 || f.blur > 0 || f.gray > 0 || f.sepia > 0 || f.duo) ? { brightness: f.brightness, contrast: f.contrast, saturate: f.saturate, blur: f.blur, gray: f.gray, sepia: f.sepia, ...(f.duo ? { duo: f.duo } : {}) } : null;
   node.prims.push({ t: 'i', href: img.href, nw: img.w, nh: img.h, x: ix, y: iy, w: dw, h: dh, clip, clipD: segsToD(clip, dec), filter, box });
   if (el.stroke && el.stroke.w > 0) node.prims.push(pathPrim(clip, null, { color: el.stroke.color, w: el.stroke.w, dash: null, cap: 'butt', join: 'round' }, 'nonzero', box, dec));
 }
@@ -823,6 +832,11 @@ function imageFilterDef(f, defs) {
     if (f.saturate !== 1) add('feColorMatrix', `type="saturate" values="${fmt(f.saturate, 3)}"`);
     if (f.gray > 0) add('feColorMatrix', `type="saturate" values="${fmt(1 - f.gray, 3)}"`);
     if (f.sepia > 0) { const a = f.sepia, m = [.393, .769, .189, .349, .686, .168, .272, .534, .131].map((v, i) => fmt((i % 3 === 0 ? 1 - a + a * v : (i % 3 === Math.floor(i / 3) ? 1 - a + a * v : a * v)), 4)); add('feColorMatrix', `type="matrix" values="${m[0]} ${m[1]} ${m[2]} 0 0 ${m[3]} ${m[4]} ${m[5]} 0 0 ${m[6]} ${m[7]} ${m[8]} 0 0 0 0 0 1 0"`); }
+    if (f.duo) { // duotone: luminance, then a two-colour ramp (shadows -> a, highlights -> b)
+      const A = parseColor(f.duo.a), B = parseColor(f.duo.b), t = (p, q) => `${fmt(p / 255, 4)} ${fmt(q / 255, 4)}`;
+      add('feColorMatrix', 'type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0"');
+      add('feComponentTransfer', '', `<feFuncR type="table" tableValues="${t(A.r, B.r)}"/><feFuncG type="table" tableValues="${t(A.g, B.g)}"/><feFuncB type="table" tableValues="${t(A.b, B.b)}"/>`);
+    }
     if (f.blur > 0) add('feGaussianBlur', `stdDeviation="${fmt(f.blur / 2, 2)}" edgeMode="duplicate"`);
     defs.add(`<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">${x}</filter>`);
     return id;

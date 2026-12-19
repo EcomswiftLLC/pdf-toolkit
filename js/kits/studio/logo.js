@@ -1,9 +1,9 @@
 // Design Studio tool: Free Logo Maker (slug free-logo-maker).
-// Start experience: a brand wizard (name, tagline, industry, colours) with a gallery of live logo suggestions, minimalist first.
+// Start experience: a hero (huge name field, gold "Create my logo" button) with a live gallery of logo ideas, luxury first.
 // Editor extras: a Brand tab (palette picker, font pairings, icon swap, colour variants), a Preview dialog with mockups
 // (business card, favicon, app icon, social avatar, light and dark backdrops) and the two paid downloads:
-//   export  $0.99  transparent PNG, PNG on white (or with its own background), SVG, PDF
-//   logokit $3.99  the full brand package as one ZIP (built by logo-kit.js), with the single files also on offer
+//   export  one-time  transparent PNG, PNG on white (or with its own background), SVG, PDF
+//   logokit one-time  the full brand package as one ZIP (built by logo-kit.js), with the single files also on offer
 import { h } from '../../core.js';
 import { ic } from './editor-util.js';
 import { renderSVG } from './render.js';
@@ -15,8 +15,11 @@ import { PALETTES, PALETTE_CATS } from './data/palettes.js';
 import { PAIRINGS, PAIRING_CATS } from './data/pairings.js';
 import { ICONS, ICON_META } from './data/icons.js';
 import { openDownloadDialog, standardFormats, slugify, sceneEl, dataUrl, esc } from './export-ui.js';
+import * as LB from './logo-brand.js';
+import { enter, displayVar, styleTabs, plateFor, scrollToEl, reducedMotion, revealEditor } from './start-kit.js';
 
-const SAMPLE = { name: 'Lumen & Oak', tagline: 'Slow furniture' };
+// The luxury sample name comes from logo-brand.js (SAMPLE_LUXURY); the fallback keeps this file working on its own.
+const SAMPLE = (LB.SAMPLE_LUXURY && LB.SAMPLE_LUXURY.name) ? LB.SAMPLE_LUXURY : { name: 'Maison Aurelle', tagline: 'Fine jewellery' };
 const debounce = (fn, ms) => { let t; const f = (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; f.cancel = () => clearTimeout(t); return f; };
 const kitModule = () => import('./logo-kit.js');
 const memory = { name: '', tagline: '', industry: '', paletteId: '' };
@@ -90,22 +93,25 @@ function applyPairing(p, pr) {
   return p;
 }
 
-// ---------------------------------------------------------------------------------------------------- start: the brand wizard
+// ---------------------------------------------------------------------------------------------------- start: the hero
+// One huge headline, one huge name field with the gold "Create my logo" button, and the live gallery right below it.
+// Secondary controls (tagline, industry, colours) sit in a quiet "Refine" row. The screen takes its natural height, so only the page scrolls.
 function startScreen(el, api) {
-  const st = { name: memory.name, tagline: memory.tagline, industry: memory.industry, paletteId: memory.paletteId, filter: 'minimalist', seed: 0, limit: 24 };
+  const st = { name: memory.name, tagline: memory.tagline, industry: memory.industry, paletteId: memory.paletteId, filter: '', seed: 0, limit: 24 };
   let gen = 0, io = null, list = [], queue = Promise.resolve();
   const urls = new Set(), cache = new Map();
   const uid = 'stw' + Math.random().toString(36).slice(2, 7);
 
-  const nameIn = h('input', { class: 'st-input st-w-in', id: uid + 'n', type: 'text', maxlength: '40', autocomplete: 'off', spellcheck: 'false', placeholder: 'For example: ' + SAMPLE.name, value: st.name });
-  const tagIn = h('input', { class: 'st-input st-w-in', id: uid + 't', type: 'text', maxlength: '60', autocomplete: 'off', placeholder: 'For example: ' + SAMPLE.tagline, value: st.tagline });
-  const indSel = h('select', { class: 'st-select st-w-in', id: uid + 'i' }, h('option', { value: '' }, 'General business'), INDUSTRIES.map(i => h('option', { value: i.id, selected: i.id === st.industry }, i.label)));
-  const palRow = h('div', { class: 'st-w-pals', role: 'group', 'aria-label': 'Logo colours' });
-  const chipRow = h('div', { class: 'st-chips st-w-filters', role: 'group', 'aria-label': 'Logo style' });
-  const grid = h('ul', { class: 'st-w-grid' });
-  const more = h('button', { type: 'button', class: 'st-cta st-cta-quiet st-w-more' }, 'Show more ideas');
-  const count = h('p', { class: 'st-w-count', role: 'status', 'aria-live': 'polite' });
-  const gh = h('h2', { class: 'st-w-gh' }, 'Your logo ideas');
+  const nameIn = h('input', { class: 'lx-name', id: uid + 'n', type: 'text', maxlength: '40', autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'go', placeholder: 'Your business name', value: st.name, 'aria-describedby': uid + 'hint' });
+  const tagIn = h('input', { class: 'lx-in', id: uid + 't', type: 'text', maxlength: '60', autocomplete: 'off', placeholder: 'For example: ' + SAMPLE.tagline, value: st.tagline });
+  const indSel = h('select', { class: 'lx-in', id: uid + 'i' }, h('option', { value: '' }, 'General business'), INDUSTRIES.map(i => h('option', { value: i.id, selected: i.id === st.industry }, i.label)));
+  const palRow = h('div', { class: 'st-w-pals lx-pals', role: 'group', 'aria-label': 'Logo colours' });
+  const grid = h('ul', { class: 'lx-grid' });
+  const more = h('button', { type: 'button', class: 'lx-ghost lx-more' }, 'Show more ideas');
+  const count = h('p', { class: 'lx-count', role: 'status', 'aria-live': 'polite' });
+  const gh = h('h3', { class: 'lx-gh', id: uid + 'g', tabindex: '-1' }, 'Logo ideas');
+  const hint = h('p', { class: 'lx-hint', id: uid + 'hint', role: 'status' }, 'Type your name and press Enter. For example: ' + SAMPLE.name + '.');
+  const tabs = styleTabs({ label: 'Logo style', onPick: id => { st.filter = id; st.limit = 24; drawTabs(); drawGrid(); } });
 
   const brandNow = () => {
     const name = (st.name || '').trim() || SAMPLE.name, tag = (st.name || '').trim() ? (st.tagline || '').trim() : (st.tagline || '').trim() || SAMPLE.tagline;
@@ -115,7 +121,15 @@ function startScreen(el, api) {
     if (pal) { b.palette = { ...pal.colors }; b.paletteId = pal.id; b.lockPalette = true; }
     return b;
   };
-  const filters = () => [{ id: 'minimalist', label: 'Minimalist' }, { id: 'all', label: 'All styles' }, ...LOGO_CATS.filter(c => c.id !== 'minimalist')];
+  // Luxury first, then Minimalist, then every style, then the rest in the order of the catalogue.
+  const labelOf = id => (LOGO_CATS.find(c => c.id === id) || {}).label || (id === 'luxury' ? 'Luxury' : id);
+  const orderedFilters = () => {
+    const rest = LOGO_CATS.filter(c => c.id !== 'luxury' && c.id !== 'minimalist').map(c => c.id);
+    const has = id => id === 'all' || list.some(s => s.cat === id);
+    return ['luxury', 'minimalist', 'all', ...rest].filter(has);
+  };
+  const countOf = id => (id === 'all' ? list.length : list.filter(s => s.cat === id).length);
+  const labelFor = id => (id === 'all' ? 'All styles' : labelOf(id));
 
   function drawPalettes() {
     const ind = industryOf(st.industry || 'consulting');
@@ -126,12 +140,10 @@ function startScreen(el, api) {
     };
     palRow.replaceChildren(one('', 'Auto', h('span', { class: 'st-w-bar st-w-auto', 'aria-hidden': 'true' }, ic('sparkle'))), ...ids.map(id => one(id, PALETTES[id].name, h('span', { class: 'st-w-bar', 'aria-hidden': 'true' }, [PALETTES[id].colors.bg, PALETTES[id].colors.fg, PALETTES[id].colors.accent].map(c => h('i', { style: `background:${c}` }))))));
   }
-  function drawChips() {
-    chipRow.replaceChildren(...filters().map(f => {
-      const n = f.id === 'all' ? list.length : list.filter(s => s.cat === f.id).length;
-      const b = h('button', { type: 'button', class: 'st-chip' + (f.id === 'minimalist' ? ' st-w-chip-main' : ''), 'aria-pressed': String(st.filter === f.id) }, f.label, n ? h('span', { class: 'st-w-n' }, String(n)) : null);
-      b.addEventListener('click', () => { st.filter = f.id; st.limit = 24; drawChips(); drawGrid(); }); return b;
-    }));
+  function drawTabs() {
+    const ids = orderedFilters();
+    if (!ids.includes(st.filter)) st.filter = ids[0] || 'all';
+    tabs.set(ids.map(id => ({ id, label: labelFor(id), n: countOf(id) })), st.filter);
   }
 
   const thumb = s => {
@@ -139,33 +151,34 @@ function startScreen(el, api) {
     const pr = (async () => {
       const built = api.actions.buildTemplate(s.template, s.brand);
       const proj = { v: 1, id: 'thumb', tool: 'logo', name: s.name, page: { w: 1000, h: 1000, bleed: 0, unit: 'px', presetId: 'logo-square' }, bg: built.bg, els: built.els, meta: {} };
-      const out = await renderSVG(proj, built.bg ? { forThumb: true } : { forThumb: true, crop: { x: 90, y: 90, w: 820, h: 820 } }); const u = URL.createObjectURL(new Blob([out.svg], { type: 'image/svg+xml' })); urls.add(u); return u;
+      const out = await renderSVG(proj, built.bg ? { forThumb: true } : { forThumb: true, crop: { x: 90, y: 90, w: 820, h: 820 } }); const u = URL.createObjectURL(new Blob([out.svg], { type: 'image/svg+xml' })); urls.add(u);
+      return { u, plate: plateFor(built) };
     })(); cache.set(key, pr); return pr;
   };
   function drawGrid() {
     if (io) io.disconnect();
     const myGen = gen;
-    io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); const s = list.find(x => x.id === e.target.dataset.id); if (s) queue = queue.then(async () => { if (myGen !== gen || !e.target.isConnected) return; try { const u = await thumb(s); const box = e.target.querySelector('.st-w-thumb'); if (box && box.isConnected) box.replaceChildren(h('img', { src: u, alt: '', draggable: 'false' })); } catch (err) { console.error(err); } }); } }, { rootMargin: '300px' });
+    io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); const s = list.find(x => x.id === e.target.dataset.id); if (s) queue = queue.then(async () => { if (myGen !== gen || !e.target.isConnected) return; try { const r = await thumb(s); const box = e.target.querySelector('.lx-thumb'); if (box && box.isConnected) { box.replaceChildren(h('img', { src: r.u, alt: '', draggable: 'false' })); box.classList.add('ready', 'lx-plate-' + r.plate); } } catch (err) { console.error(err); } }); } }, { rootMargin: '400px' });
     const shown = list.filter(s => st.filter === 'all' || s.cat === st.filter);
     const page = shown.slice(0, st.limit);
     grid.replaceChildren(...(page.length ? page.map(s => {
-      const b = h('button', { type: 'button', class: 'st-w-card', 'data-id': s.id, 'aria-label': `Use the logo idea ${s.name}, ${(LOGO_CATS.find(c => c.id === s.cat) || {}).label || s.cat}` },
-        h('span', { class: 'st-w-thumb' }), h('span', { class: 'st-w-cap' }, h('strong', {}, s.name), h('small', {}, s.minimalist ? 'Minimalist' : (LOGO_CATS.find(c => c.id === s.cat) || {}).label || '')));
+      const b = h('button', { type: 'button', class: 'lx-card', 'data-id': s.id, 'aria-label': `Use the logo idea ${s.name}, ${labelOf(s.cat)}` },
+        h('span', { class: 'lx-thumb' }), h('span', { class: 'lx-cap' }, h('strong', {}, s.name), h('small', {}, labelOf(s.cat))));
       b.addEventListener('click', () => pick(s)); io.observe(b); return h('li', {}, b);
-    }) : [h('li', { class: 'st-empty' }, 'No ideas in this style yet. Try All styles.')]));
+    }) : [h('li', { class: 'lx-empty' }, 'No ideas in this style yet. Try All styles.')]));
     more.hidden = shown.length <= st.limit;
     const nm = (st.name || '').trim();
-    gh.textContent = nm ? `Logo ideas for ${nm}` : 'Logo ideas, shown with a sample name';
-    count.textContent = `${shown.length} ${shown.length === 1 ? 'idea' : 'ideas'} in this style, ${page.length} shown.`;
+    gh.textContent = `Logo ideas for ${nm || SAMPLE.name}`;
+    const ct = `${nm ? '' : 'Shown with a sample name. '}${shown.length} ${shown.length === 1 ? 'idea' : 'ideas'} in this style, ${page.length} shown.`; if (count.textContent !== ct) count.textContent = ct;
   }
   const regen = debounce(() => {
     gen++; list = generateSuggestions(brandNow(), 96, { seed: st.seed, minimalShare: .6 });
-    drawChips(); drawGrid();
+    drawTabs(); drawGrid();
   }, 220);
 
   function commitBrand(s) {
     const b = s ? { ...s.brand } : brandNow();
-    if (!(st.name || '').trim()) { b.name = SAMPLE.name; b.tagline = SAMPLE.tagline; b.initials = 'LO'; }
+    if (!(st.name || '').trim()) { b.name = SAMPLE.name; b.tagline = SAMPLE.tagline; b.initials = initialsOf(SAMPLE.name); }
     return b;
   }
   function pick(s) {
@@ -173,38 +186,55 @@ function startScreen(el, api) {
     const built = api.actions.buildTemplate(s.template, s.brand);
     api.set({ ...base, name: `${brand.name} logo`, page: { ...base.page, w: 1000, h: 1000, unit: 'px', presetId: 'logo-square' }, bg: built.bg, els: built.els, meta: { ...(base.meta || {}), brand, templateId: s.template.id } });
     memory.name = st.name; memory.tagline = st.tagline; memory.industry = st.industry;
-    api.closeStart(); api.fit();
+    api.closeStart(); revealEditor(api); api.fit();
     api.toast((st.name || '').trim() ? `Loaded "${s.name}". Double-click any text to edit it.` : 'Loaded with a sample name. Double-click the name to type your own.', { ms: 4200 });
   }
   function blank(browse) {
     const brand = commitBrand(null); memory.name = st.name; memory.tagline = st.tagline; memory.industry = st.industry;
     api.update(p => { p.meta = { ...(p.meta || {}), brand }; if ((st.name || '').trim()) p.name = `${brand.name} logo`; });
-    api.closeStart(); api.fit(); if (browse) api.openPanel('templates');
+    api.closeStart(); revealEditor(api); api.fit(); if (browse) api.openPanel('templates');
   }
 
-  const field = (label, ctl, id, hint) => h('div', { class: 'st-w-f' }, h('label', { class: 'st-lab', for: id }, label), ctl, hint ? h('small', { class: 'st-w-hint' }, hint) : null);
-  const form = h('section', { class: 'st-w-form', 'aria-labelledby': uid + 'h' },
-    h('p', { class: 'st-w-eyebrow' }, 'Logo maker'),
-    h('h2', { class: 'st-w-h', id: uid + 'h' }, 'Let us design your logo'),
-    h('p', { class: 'st-w-lead' }, 'Tell us about your business. We show you logo ideas with your name on them, ready to edit. Designing is free.'),
-    field('Business name', nameIn, uid + 'n'),
-    field('Tagline (optional)', tagIn, uid + 't'),
-    field('Industry', indSel, uid + 'i'),
-    h('div', { class: 'st-w-f' }, h('span', { class: 'st-lab', id: uid + 'c' }, 'Colours (optional)'), palRow),
-    h('div', { class: 'st-w-side-actions' },
-      (() => { const b = h('button', { type: 'button', class: 'st-cta st-cta-quiet' }, ic('plus'), 'Start from a blank canvas'); b.addEventListener('click', () => blank(false)); return b; })(),
-      (() => { const b = h('button', { type: 'button', class: 'st-link' }, 'Browse all templates'); b.addEventListener('click', () => blank(true)); return b; })()));
-  const shuffle = h('button', { type: 'button', class: 'st-cta st-cta-quiet st-cta-sm st-w-shuffle' }, ic('rotate'), 'New ideas');
-  shuffle.addEventListener('click', () => { st.seed++; regen(); });
-  more.addEventListener('click', () => { st.limit += 24; drawGrid(); });
-  const gal = h('section', { class: 'st-w-gal', 'aria-labelledby': uid + 'g' }, h('div', { class: 'st-w-gtop' }, h('div', { class: 'st-w-gt' }, gh, count), shuffle), chipRow, grid, more);
-  gh.id = uid + 'g';
-  el.replaceChildren(h('div', { class: 'st-w' }, form, gal));
+  // "Create my logo": show the ideas for this name now and take the visitor to them.
+  function create() {
+    if (!(st.name || '').trim()) {
+      hint.textContent = 'Enter your business name to see logo ideas.'; hint.classList.add('lx-bad'); nameIn.setAttribute('aria-invalid', 'true'); nameIn.focus(); return;
+    }
+    hint.classList.remove('lx-bad'); nameIn.removeAttribute('aria-invalid'); hint.textContent = 'Choose the one you like. You can change everything afterwards.';
+    regen.cancel(); gen++; list = generateSuggestions(brandNow(), 96, { seed: st.seed, minimalShare: .6 }); drawTabs(); drawGrid();
+    scrollToEl(gal); const first = grid.querySelector('.lx-card'); if (first) setTimeout(() => first.focus({ preventScroll: true }), reducedMotion() ? 0 : 450);
+  }
 
-  nameIn.addEventListener('input', () => { st.name = nameIn.value; memory.name = st.name; regen(); });
+  const goBtn = h('button', { type: 'submit', class: 'lx-go' }, 'Create my logo');
+  const bar = h('form', { class: 'lx-bar', novalidate: '', 'aria-label': 'Create your logo' }, h('label', { class: 'st-sr', for: uid + 'n' }, 'Your business name'), nameIn, goBtn);
+  bar.addEventListener('submit', e => { e.preventDefault(); create(); });
+  nameIn.addEventListener('input', () => { st.name = nameIn.value; memory.name = st.name; if (st.name.trim() && nameIn.hasAttribute('aria-invalid')) { nameIn.removeAttribute('aria-invalid'); hint.classList.remove('lx-bad'); hint.textContent = 'Press Enter or Create my logo to see your ideas.'; } regen(); });
   tagIn.addEventListener('input', () => { st.tagline = tagIn.value; memory.tagline = st.tagline; regen(); });
   indSel.addEventListener('change', () => { st.industry = indSel.value; memory.industry = st.industry; drawPalettes(); regen(); });
-  drawPalettes(); gen++; list = generateSuggestions(brandNow(), 96, { seed: 0, minimalShare: .6 }); drawChips(); drawGrid();
+
+  const refineBody = h('div', { class: 'lx-refine-b', id: uid + 'r', hidden: true },
+    h('div', { class: 'lx-f' }, h('label', { class: 'lx-lab', for: uid + 't' }, 'Tagline (optional)'), tagIn),
+    h('div', { class: 'lx-f' }, h('label', { class: 'lx-lab', for: uid + 'i' }, 'Industry'), indSel),
+    h('div', { class: 'lx-f lx-f-wide' }, h('span', { class: 'lx-lab' }, 'Colours (optional)'), palRow));
+  const refineBtn = h('button', { type: 'button', class: 'lx-refine-t', 'aria-expanded': 'false', 'aria-controls': uid + 'r' }, 'Refine tagline, industry and colours', ic('chevD'));
+  refineBtn.addEventListener('click', () => { const on = refineBtn.getAttribute('aria-expanded') !== 'true'; refineBtn.setAttribute('aria-expanded', String(on)); refineBody.hidden = !on; });
+  const quiet = h('div', { class: 'lx-quiet' },
+    (() => { const b = h('button', { type: 'button', class: 'lx-link' }, 'Start from a blank canvas'); b.addEventListener('click', () => blank(false)); return b; })(),
+    (() => { const b = h('button', { type: 'button', class: 'lx-link' }, 'Browse all templates'); b.addEventListener('click', () => blank(true)); return b; })());
+
+  const hero = h('section', { class: 'lx-hero', 'aria-labelledby': uid + 'h' },
+    h('h2', { class: 'lx-h', id: uid + 'h' }, 'Create your logo'),
+    h('p', { class: 'lx-lead' }, 'Type your business name and see logo ideas on it, ready to edit. Designing is free, and you see the price before you export.'),
+    bar, hint,
+    h('div', { class: 'lx-refine' }, refineBtn, refineBody), quiet);
+  const shuffle = h('button', { type: 'button', class: 'lx-ghost lx-shuffle' }, ic('rotate'), 'New ideas');
+  shuffle.addEventListener('click', () => { st.seed++; regen(); });
+  more.addEventListener('click', () => { st.limit += 24; drawGrid(); });
+  const gal = h('section', { class: 'lx-gal', 'aria-labelledby': uid + 'g' }, h('div', { class: 'lx-gtop' }, h('div', { class: 'lx-gt' }, gh, count), shuffle), tabs.el, grid, more);
+  const rootEl = h('div', { class: 'lx lx-logo', style: displayVar() }, hero, gal);
+  el.replaceChildren(rootEl); enter(rootEl);
+
+  drawPalettes(); gen++; list = generateSuggestions(brandNow(), 96, { seed: 0, minimalShare: .6 }); drawTabs(); drawGrid();
   setTimeout(() => { if (el.isConnected && !el.hidden && el.clientWidth > 700) nameIn.focus({ preventScroll: true }); }, 60);
 }
 

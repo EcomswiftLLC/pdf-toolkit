@@ -6,23 +6,13 @@ import { h, ic, clamp, debounce, esc, paintCss, isGrad, fingerprint, deepClone, 
 import { btn, segmented, slider, switchRow, textInput } from './editor-ui.js';
 import { swatchBtn } from './editor-colors.js';
 import { describeEl } from './editor-canvas.js';
+import { stylesFor, STYLE_GROUPS, applyStyle, previewEl, TEXT_LAYOUT_STYLES } from './editor-styles.js';
 
 const safe = f => f().catch(() => null);
 const SHAPES = [
   ['rect', 'Square', 'M12 16h76v68H12z'], ['rect-round', 'Rounded square', 'M28 16h44a16 16 0 0 1 16 16v36a16 16 0 0 1-16 16H28a16 16 0 0 1-16-16V32a16 16 0 0 1 16-16z'], ['ellipse', 'Circle', 'M50 10a40 40 0 1 0 .01 0z'],
   ['triangle', 'Triangle', 'M50 12 92 86H8z'], ['star', 'Star', 'm50 8 12.4 28 30.6 3-23 20.4 6.8 30L50 74.6 23.2 89.4l6.8-30-23-20.4 30.6-3z'], ['polygon', 'Hexagon', 'M50 8l36 21v42L50 92 14 71V29z'],
   ['heart', 'Heart', 'M50 88C20 66 10 48 10 34a21 21 0 0 1 40-9 21 21 0 0 1 40 9c0 14-10 32-40 54z'], ['arrow', 'Arrow', 'M8 38h50V16l34 34-34 34V62H8z'], ['ring', 'Ring', 'M50 8a42 42 0 1 0 .01 0zM50 28a22 22 0 1 1-.01 0z'], ['line', 'Line', 'M8 50h84'],
-];
-const TEXT_STYLES = [
-  { id: 'soft', name: 'Soft shadow', css: 'color:#1B2342;text-shadow:0 5px 12px rgba(27,35,66,.35)', props: s => ({ fill: '#1B2342', shadow: { x: 0, y: 8 * s, blur: 18 * s, color: '#1B234266' } }) },
-  { id: 'hard', name: 'Offset', css: 'color:#fff;text-shadow:3px 3px 0 #1B2342', props: s => ({ fill: '#FFFFFF', shadow: { x: 6 * s, y: 6 * s, blur: 0, color: '#1B2342' } }) },
-  { id: 'outline', name: 'Outline', css: 'color:#fff;-webkit-text-stroke:1.5px #1B2342', props: s => ({ fill: '#FFFFFF', stroke: { color: '#1B2342', w: 3 * s } }) },
-  { id: 'mark', name: 'Highlight', css: 'color:#1B2342;background:#FFE08A;padding:0 6px;border-radius:5px', props: s => ({ fill: '#1B2342', bg: { color: '#FFE08A', padX: 22 * s, padY: 10 * s, radius: 14 * s } }) },
-  { id: 'arch', name: 'Arch', css: 'color:#1B2342', icon: 'curve', props: () => ({ curve: 55, align: 'center' }) },
-  { id: 'dip', name: 'Dip', css: 'color:#1B2342', icon: 'curve', flip: true, props: () => ({ curve: -55, align: 'center' }) },
-  { id: 'gold', name: 'Gold', css: 'background:linear-gradient(135deg,#F3E3B8,#B8924A);-webkit-background-clip:text;background-clip:text;color:transparent', props: () => ({ fill: { type: 'linear', angle: 135, stops: [[0, '#F3E3B8'], [1, '#B8924A']] } }) },
-  { id: 'spaced', name: 'Spaced caps', css: 'color:#1B2342;letter-spacing:.14em;text-transform:uppercase;font-size:.8em', props: s => ({ upper: true, ls: 220, weight: 500, size: 34 * s }) },
-  { id: 'neon', name: 'Glow', css: 'color:#fff;text-shadow:0 0 6px #22D3EE,0 0 16px #22D3EE;background:#141A33;padding:0 8px;border-radius:6px', props: s => ({ fill: '#FFFFFF', shadow: { x: 0, y: 0, blur: 22 * s, color: '#22D3EE' } }) },
 ];
 const PAIRS_FALLBACK = [
   { name: 'Quiet luxury', head: 'cormorant-garamond', body: 'jost' }, { name: 'Modern editorial', head: 'playfair-display', body: 'inter' }, { name: 'Clean and bold', head: 'montserrat', body: 'inter' },
@@ -39,7 +29,7 @@ export function createPanels({ store, actions, canvas, overlays, colors, cfg, op
   let dataIcons = null, dataSolids = null, dataPal = null, dataPairs = null, dataPat = null, dataSt = null;
   const loadData = async () => {
     if (!dataIcons) dataIcons = await safe(() => import('./data/icons.js')) || {};
-    if (!dataSolids) dataSolids = await safe(() => import('./data/shapes.js')) || {};
+    if (!dataSolids) dataSolids = await safe(() => import('./data/shapes-all.js')) || {};
     if (!dataPal) dataPal = await safe(() => import('./data/palettes.js')) || {};
     if (!dataPairs) dataPairs = await safe(() => import('./data/pairings.js')) || {};
     if (!dataPat) dataPat = await safe(() => import('./data/patterns.js')) || {};
@@ -98,7 +88,7 @@ export function createPanels({ store, actions, canvas, overlays, colors, cfg, op
   {
     const mkBtn = (label, cls, fn, sub) => { const b = h('button', { type: 'button', class: 'st-addtext ' + cls }, h('span', {}, label), sub ? h('small', {}, sub) : null); b.addEventListener('click', fn); return b; };
     const pairs = h('div', { class: 'st-pairs' });
-    const styles = h('div', { class: 'st-styles' });
+    const styles = h('div', { class: 'st-styles-wrap' });
     const pairChips = h('div', { class: 'st-chips', role: 'group', 'aria-label': 'Pairing styles' }); let pcat = 'all';
     const drawPairs = () => {
       const cats = (dataPairs && dataPairs.PAIRING_CATS) || {};
@@ -116,11 +106,13 @@ export function createPanels({ store, actions, canvas, overlays, colors, cfg, op
         return b;
       }));
     };
-    TEXT_STYLES.forEach(s => {
-      const b = h('button', { type: 'button', class: 'st-style', 'aria-label': `Text style ${s.name}` }, h('span', { class: 'st-style-s', style: s.css + ';font-family:' + fontCss('montserrat') + ';font-weight:700' }, s.icon ? (s.flip ? 'Lumen' : 'Lumen') : 'Lumen'), h('small', {}, s.name));
-      b.addEventListener('click', () => { const sel = store.selected(); const sc = actions.scale(); if (sel.length === 1 && sel[0].type === 'text') { actions.updateSel(el => { Object.assign(el, { stroke: null, shadow: null, bg: null, curve: 0, upper: false, ls: 0 }); Object.assign(el, deepClone(s.props(sc))); }); } else { const el = actions.addText('heading', { text: 'Lumen & Oak', w: Math.min(P().page.w * .8, 900 * sc), ...s.props(sc) }); } });
-      styles.append(b);
-    });
+    const styleCard = (p, face, onPick) => { face.setAttribute('aria-hidden', 'true'); const b = h('button', { type: 'button', class: 'st-style', 'aria-label': 'Text style ' + p.name }, face, h('small', {}, p.name)); b.addEventListener('click', onPick); return b; };
+    const pickTextStyle = fn => { const sel = store.selected(), sc = actions.scale(); if (sel.length === 1 && sel[0].type === 'text') actions.updateSel(el => fn(el, sc)); else { actions.addText('heading', { text: 'Lumen & Oak', w: Math.min(P().page.w * .8, 900 * sc) }); actions.updateSel(el => fn(el, sc)); } };
+    for (const g of STYLE_GROUPS) {
+      const items = stylesFor('text').filter(p => p.group === g); if (!items.length) continue;
+      styles.append(h('h4', { class: 'st-sty-gh' }, g), h('div', { class: 'st-styles st-styles-grid' }, items.map(p => styleCard(p, previewEl(p, 'text'), () => pickTextStyle(el => applyStyle(el, p, actions.scale()))))));
+    }
+    styles.append(h('h4', { class: 'st-sty-gh' }, 'Shape of the text'), h('div', { class: 'st-styles st-styles-grid' }, TEXT_LAYOUT_STYLES.map(p => styleCard(p, h('span', { class: 'st-sty-face st-sty-text is-light' }, h('span', { class: 'st-sty-t', style: p.css + ';font-family:' + fontCss('montserrat') + ';font-weight:700' }, 'Lumen')), () => pickTextStyle((el, sc) => { Object.assign(el, { stroke: null, shadow: null, bg: null, curve: 0, upper: false, ls: 0 }); Object.assign(el, deepClone(p.props(sc))); })))));
     const el = mk('text', 'Text',
       h('div', { class: 'st-addtexts' }, mkBtn('Add a heading', 'st-at-h', () => actions.addText('heading')), mkBtn('Add a subheading', 'st-at-s', () => actions.addText('sub')), mkBtn('Add body text', 'st-at-b', () => actions.addText('body'))),
       h('h3', { class: 'st-sec-h' }, 'Font pairings'), pairChips, pairs, h('h3', { class: 'st-sec-h' }, 'Text styles'), h('p', { class: 'st-hint' }, 'Select text first to restyle it, or tap a style to add new text.'), styles);
@@ -130,52 +122,187 @@ export function createPanels({ store, actions, canvas, overlays, colors, cfg, op
 
   // ======================= Elements =======================
   {
-    let term = '', icat = 'all', gcat = 'all', iconLimit = 90;
-    const search = h('input', { class: 'st-input', type: 'search', placeholder: 'Search shapes, icons and graphics', 'aria-label': 'Search shapes, icons and graphics', autocomplete: 'off' });
+    const GROUPS = [['all', 'All'], ['shapes', 'Shapes'], ['frames', 'Frames'], ['badges', 'Badges and ribbons'], ['arrows', 'Arrows'], ['dividers', 'Dividers and corners'], ['graphics', 'Graphics'], ['stickers', 'Stickers'], ['icons', 'Icons'], ['qr', 'QR code']];
+    const SOLID_GROUP = { frame: 'frames', burst: 'badges', banner: 'badges', arrow: 'arrows', ornament: 'dividers', divider: 'dividers' };
+    const ISKEY = 'es-studio:icon-style';
+    const loadIS = () => { try { const v = JSON.parse(localStorage.getItem(ISKEY) || '{}'); return { w: clamp(+v.w || 2, 0.75, 3.5), color: typeof v.color === 'string' ? v.color : null, mode: ['line', 'soft', 'solid'].includes(v.mode) ? v.mode : 'line' }; } catch (e) { return { w: 2, color: null, mode: 'line' }; } };
+    const saveIS = () => { try { localStorage.setItem(ISKEY, JSON.stringify(IS)); } catch (e) { /* storage may be blocked */ } };
+    const IS = loadIS();
+    let term = '', group = 'all', icat = 'all', gcat = 'all', scat = 'all';
+    const search = h('input', { class: 'st-input', type: 'search', placeholder: 'Search icons and shapes', 'aria-label': 'Search shapes, icons and graphics', autocomplete: 'off' });
+    const groupChips = h('div', { class: 'st-chips st-chips-scroll', role: 'group', 'aria-label': 'Element groups' });
     const body = h('div', { class: 'st-el-body' });
-    const shapeGrid = () => h('div', { class: 'st-shapegrid' }, SHAPES.map(([k, label, d]) => { const line = k === 'line'; const b = h('button', { type: 'button', class: 'st-shape', 'aria-label': 'Add ' + label.toLowerCase(), title: label, html: `<svg viewBox="0 0 100 100" aria-hidden="true">${line ? `<path d="${d}" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>` : `<path d="${d}" fill="currentColor" fill-rule="evenodd"/>`}</svg>` }); b.addEventListener('click', () => { actions.addShape(k); }); return b; }));
-    const qrBox = () => { const t = textInput({ label: 'QR code content', value: 'https://', placeholder: 'Web address, email or text', hideLabel: true }); const add = btn({ icon: 'qr', label: 'Add QR code', text: 'Add QR code', cls: 'st-btn-bordered st-btn-wide', onClick: () => { const v = t.input.value.trim(); if (!v || v === 'https://') { overlays.toast('Type the address or text the QR code should open.'); t.input.focus(); return; } actions.addQR(v); } }); return h('div', { class: 'st-qrbox' }, t.el, add); };
-    const solidList = () => { const S = (dataSolids && dataSolids.SOLIDS) || {}; return Object.entries(S).map(([id, v]) => ({ id, ...v })); };
+    let io = null;
+
+    // ---- small builders ----
+    const vb = (inner, cls = 'st-gicon') => `<svg viewBox="0 0 100 100" class="${cls}" aria-hidden="true">${inner}</svg>`;
+    const seeAll = (id, label) => h('div', { class: 'st-sec-row' }, h('h3', { class: 'st-sec-h' }, label), btn({ text: 'See all', label: 'See all ' + label.toLowerCase(), cls: 'st-btn-link', onClick: () => setGroup(id) }));
+    const secHead = (label, n) => h('h3', { class: 'st-sec-h' }, label, n != null ? h('span', { class: 'st-sec-n' }, n.toLocaleString('en-US')) : null);
+    const chipRow = (cats, cur, onPick, label) => { const row = h('div', { class: 'st-chips st-chips-scroll', role: 'group', 'aria-label': label }); [['all', 'All'], ...Object.entries(cats)].forEach(([id, l]) => { const b = h('button', { type: 'button', class: 'st-chip', 'aria-pressed': String(id === cur) }, l); b.addEventListener('click', () => onPick(id)); row.append(b); }); return row; };
+
+    // ---- plain shapes and lines ----
+    const shapeBtn = ([k, label, d]) => { const line = k === 'line'; const b = h('button', { type: 'button', class: 'st-shape', 'aria-label': 'Add ' + label.toLowerCase(), title: label, html: vb(`<path d="${d}" ${line ? 'fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"' : 'fill="currentColor" fill-rule="evenodd"'}/>`, '') }); b.addEventListener('click', () => actions.addShape(k)); return b; };
+    const shapeGrid = list => h('div', { class: 'st-shapegrid' }, list.map(shapeBtn));
+    const lineKinds = [
+      ['Thin line', '<path d="M10 50h80" stroke-width="3"/>', 'thin'], ['Bold line', '<path d="M10 50h80" stroke-width="10"/>', 'bold'], ['Dashed line', '<path d="M8 50h84" stroke-width="6" stroke-dasharray="14 10"/>', 'dash'],
+      ['Dotted line', '<path d="M10 50h80" stroke-width="8" stroke-dasharray="0.1 14"/>', 'dot'], ['Double rule', '<path d="M10 42h80M10 58h80" stroke-width="3"/>', 'double'],
+    ];
+    const addLine = kind => {
+      const pg = P().page, sc = actions.scale(), m = Math.min(pg.w, pg.h), col = actions.inkColor(), w0 = (kind === 'bold' ? 10 : kind === 'thin' ? 2.5 : 5) * sc;
+      const mk = (y, w) => newEl('shape', { kind: 'line', w: m * .45, h: Math.max(10, 8 * sc), fill: null, stroke: { color: col, w, dash: kind === 'dash' ? [w * 3, w * 2] : kind === 'dot' ? [0.01, w * 2.2] : [], cap: kind === 'dot' ? 'round' : (kind === 'dash' ? 'butt' : 'round'), join: 'round' }, x: pg.w / 2 - m * .225, y });
+      const els = kind === 'double' ? [mk(pg.h / 2 - 6 * sc - 4 * sc, 2.5 * sc), mk(pg.h / 2 + 6 * sc - 4 * sc, 2.5 * sc)] : [mk(pg.h / 2 - 4 * sc, w0)];
+      actions.add(els, { keepPos: true });
+    };
+    const lineGrid = () => h('div', { class: 'st-linegrid' }, lineKinds.map(([label, d, k]) => { const b = h('button', { type: 'button', class: 'st-shape st-linebtn', 'aria-label': 'Add ' + label.toLowerCase(), title: label, html: vb(`<g fill="none" stroke="currentColor" stroke-linecap="round">${d}</g>`, '') }); b.addEventListener('click', () => addLine(k)); return b; }));
+
+    // ---- frames built from plain shapes (colour, outline, corners and dashes stay editable) ----
+    const frameKinds = [
+      ['Square frame', '<rect x="14" y="14" width="72" height="72"/>', { kind: 'rect', radius: 0 }],
+      ['Rounded frame', '<rect x="14" y="14" width="72" height="72" rx="14"/>', { kind: 'rect', rr: .06 }],
+      ['Circle frame', '<circle cx="50" cy="50" r="38"/>', { kind: 'ellipse', circle: true }],
+      ['Hexagon frame', '<path d="M50 11l33 19v40L50 89 17 70V30z"/>', { kind: 'polygon', sides: 6, circle: true }],
+      ['Dashed frame', '<rect x="14" y="14" width="72" height="72" rx="8" stroke-dasharray="9 6"/>', { kind: 'rect', rr: .03, dash: true }],
+      ['Double frame', '<rect x="12" y="12" width="76" height="76"/><rect x="22" y="22" width="56" height="56" stroke-width="2.5"/>', { kind: 'rect', radius: 0, double: true }],
+    ];
+    const addFrame = d => {
+      const pg = P().page, sc = actions.scale(), m = Math.min(pg.w, pg.h), col = actions.inkColor(), w = 6 * sc;
+      const side = d.circle ? m * .8 : null, fw = side || pg.w * .88, fh = side || pg.h * .88;
+      const base = { kind: d.kind, fill: null, w: fw, h: fh, x: pg.w / 2 - fw / 2, y: pg.h / 2 - fh / 2, radius: d.rr ? m * d.rr : (d.radius || 0), sides: d.sides || 5, stroke: { color: col, w, dash: d.dash ? [w * 2.2, w * 1.6] : [], cap: 'round', join: 'round' } };
+      const els = [newEl('shape', base)];
+      if (d.double) { const k = Math.min(pg.w, pg.h) * .035; els.push(newEl('shape', { ...base, x: base.x + k, y: base.y + k, w: fw - 2 * k, h: fh - 2 * k, stroke: { ...base.stroke, w: w * .4 } })); }
+      actions.add(els, { keepPos: true });
+    };
+    const frameGrid = () => h('div', { class: 'st-gridbtns st-gridwide' }, frameKinds.map(([label, inner, d]) => { const b = h('button', { type: 'button', class: 'st-gbtn st-frame', 'aria-label': 'Add ' + label.toLowerCase(), title: label, html: vb(`<g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round">${inner}</g>`) }); b.addEventListener('click', () => addFrame(d)); return b; }));
+
+    // ---- filled graphics ----
+    const solidList = () => { const S = (dataSolids && dataSolids.SOLIDS) || {}; return Object.entries(S).map(([id, v]) => ({ id, ...v, grp: SOLID_GROUP[v.cat] || 'graphics' })); };
     const addSolid = s => { const side = Math.min(P().page.w, P().page.h) * 0.3, r = (s.vb[3] / s.vb[2]) || 1, fr = s.cat === 'frame'; const w = fr ? Math.min(P().page.w, P().page.h) * 0.7 : (r > 1 ? side / r : side), hh = w * r; actions.add(newEl('icon', { icon: 'solid:' + s.id, w, h: hh, fill: fr ? '#1B2342' : (actions.brand().palette.accent || '#4558E8'), stroke: null, name: s.name })); };
-    let scat = 'all';
+    const solidBtn = s => { const b = h('button', { type: 'button', class: 'st-gbtn st-gsolid', 'aria-label': 'Add ' + s.name.toLowerCase(), title: s.name, html: `<svg viewBox="${s.vb.join(' ')}" class="st-gicon" aria-hidden="true"><path d="${s.d}" fill="currentColor" fill-rule="evenodd"/></svg>` }); b.addEventListener('click', () => addSolid(s)); return b; };
+    const solidGrid = (list, wide) => h('div', { class: 'st-gridbtns' + (wide ? ' st-gridwide' : '') }, list.map(solidBtn));
+
+    // ---- stickers ----
     const stickerList = () => Object.entries((dataSt && dataSt.STICKER_ART) || {}).map(([id, v]) => ({ id, ...v }));
     const stickerUrl = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${s.vb.join(' ')}" width="${s.vb[2] * 4}" height="${s.vb[3] * 4}">${s.svg}</svg>`);
     const addSticker = s => { const side = Math.min(P().page.w, P().page.h) * 0.3; actions.add(newEl('image', { src: stickerUrl(s), w: side, h: side * s.vb[3] / s.vb[2], fit: 'contain', name: s.name })); };
     const stickerBtn = s => { const b = h('button', { type: 'button', class: 'st-gbtn st-gart', 'aria-label': 'Add sticker ' + s.name, title: s.name, html: `<svg viewBox="${s.vb.join(' ')}" class="st-gicon" aria-hidden="true">${s.svg}</svg>` }); b.addEventListener('click', () => addSticker(s)); return b; };
-    function draw() {
-      const ICONS = (dataIcons && dataIcons.ICONS) || {}, META = (dataIcons && dataIcons.ICON_META) || {}, ICATS = (dataIcons && dataIcons.ICON_CATS) || {}, GCATS = (dataSolids && dataSolids.SOLID_CATS) || {};
-      const q = term.trim().toLowerCase(); const frag = [];
-      const iconBtn = id => { const b = h('button', { type: 'button', class: 'st-gbtn', 'aria-label': 'Add icon ' + id.replace(/-/g, ' '), title: id.replace(/-/g, ' '), html: iconSvg(id, ICONS) }); b.addEventListener('click', () => actions.addIcon(id)); return b; };
-      const solidBtn = s => { const b = h('button', { type: 'button', class: 'st-gbtn st-gsolid', 'aria-label': 'Add graphic ' + s.name, title: s.name, html: `<svg viewBox="${s.vb.join(' ')}" class="st-gicon" aria-hidden="true"><path d="${s.d}" fill="currentColor" fill-rule="evenodd"/></svg>` }); b.addEventListener('click', () => addSolid(s)); return b; };
-      const chipRow = (cats, cur, onPick, label) => { const row = h('div', { class: 'st-chips', role: 'group', 'aria-label': label }); [['all', 'All'], ...Object.entries(cats)].forEach(([id, l]) => { const b = h('button', { type: 'button', class: 'st-chip', 'aria-pressed': String(id === cur) }, l); b.addEventListener('click', () => onPick(id)); row.append(b); }); return row; };
-      if (q) {
-        const sh = SHAPES.filter(s => s[1].toLowerCase().includes(q)); if (sh.length) frag.push(h('h3', { class: 'st-sec-h' }, 'Shapes'), h('div', { class: 'st-shapegrid' }, sh.map(([k, label, d]) => { const b = h('button', { type: 'button', class: 'st-shape', 'aria-label': 'Add ' + label.toLowerCase(), title: label, html: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${d}" ${k === 'line' ? 'fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"' : 'fill="currentColor" fill-rule="evenodd"'}/></svg>` }); b.addEventListener('click', () => actions.addShape(k)); return b; })));
-        const ic2 = Object.keys(ICONS).filter(id => id.replace(/-/g, ' ').includes(q) || ((ICATS[(META[id] || {}).cat] || '').toLowerCase().includes(q))).slice(0, 120);
-        const gs = solidList().filter(s => (s.name + ' ' + (s.tags || []).join(' ') + ' ' + (GCATS[s.cat] || '')).toLowerCase().includes(q)).slice(0, 80);
-        if (gs.length) frag.push(h('h3', { class: 'st-sec-h' }, 'Graphics'), h('div', { class: 'st-gridbtns' }, gs.map(solidBtn)));
-        const sts = stickerList().filter(s => (s.name + ' ' + (s.tags || []).join(' ')).toLowerCase().includes(q)).slice(0, 40);
-        if (sts.length) frag.push(h('h3', { class: 'st-sec-h' }, 'Stickers'), h('div', { class: 'st-gridbtns' }, sts.map(stickerBtn)));
-        if (ic2.length) frag.push(h('h3', { class: 'st-sec-h' }, 'Icons'), h('div', { class: 'st-gridbtns' }, ic2.map(iconBtn)));
-        if (!sh.length && !ic2.length && !gs.length && !sts.length) frag.push(h('p', { class: 'st-empty' }, `Nothing matches "${term}". Try a simple word such as leaf, coffee, arrow or frame.`));
-      } else {
-        frag.push(h('h3', { class: 'st-sec-h' }, 'Shapes and lines'), shapeGrid());
-        const sol = solidList(), frames = sol.filter(s => s.cat === 'frame' || s.cat === 'ornament' || s.cat === 'divider');
-        if (frames.length) frag.push(h('h3', { class: 'st-sec-h' }, 'Frames, corners and dividers'), h('div', { class: 'st-gridbtns st-gridwide' }, frames.map(solidBtn)));
-        const others = sol.filter(s => !['frame', 'ornament', 'divider'].includes(s.cat));
-        if (others.length) { const gc = Object.fromEntries(Object.entries(GCATS).filter(([k]) => !['frame', 'ornament', 'divider'].includes(k))); const list = others.filter(s => gcat === 'all' || s.cat === gcat); frag.push(h('h3', { class: 'st-sec-h' }, 'Graphics'), chipRow(gc, gcat, id => { gcat = id; draw(); }, 'Graphic categories'), h('div', { class: 'st-gridbtns' }, list.map(solidBtn))); }
-        const stl = stickerList(); if (stl.length) frag.push(h('h3', { class: 'st-sec-h' }, 'Stickers'), chipRow((dataSt && dataSt.STICKER_CATS) || {}, scat, id => { scat = id; draw(); }, 'Sticker categories'), h('div', { class: 'st-gridbtns' }, stl.filter(s => scat === 'all' || s.cat === scat).map(stickerBtn)));
-        const ids = Object.keys(ICONS).filter(id => icat === 'all' || (META[id] || {}).cat === icat);
-        if (ids.length) { frag.push(h('h3', { class: 'st-sec-h' }, 'Icons'), chipRow(ICATS, icat, id => { icat = id; iconLimit = 90; draw(); }, 'Icon categories'), h('div', { class: 'st-gridbtns' }, ids.slice(0, iconLimit).map(iconBtn)));
-          if (ids.length > iconLimit) { const more = btn({ label: 'Show more icons', text: `Show more icons (${ids.length - iconLimit} left)`, cls: 'st-btn-bordered st-btn-wide', onClick: () => { iconLimit += 120; draw(); } }); frag.push(more); } }
-        frag.push(h('h3', { class: 'st-sec-h' }, 'QR code'), qrBox());
+
+    // ---- QR ----
+    const qrBox = () => { const t = textInput({ label: 'QR code content', value: 'https://', placeholder: 'Web address, email or text', hideLabel: true }); const add = btn({ icon: 'qr', label: 'Add QR code', text: 'Add QR code', cls: 'st-btn-bordered st-btn-wide', onClick: () => { const v = t.input.value.trim(); if (!v || v === 'https://') { overlays.toast('Type the address or text the QR code should open.'); t.input.focus(); return; } actions.addQR(v); } }); return h('div', { class: 'st-qrbox' }, t.el, add); };
+
+    // ---- icons: search, categories, a style bar, and a grid that renders in chunks ----
+    const ICONS = () => (dataIcons && dataIcons.ICONS) || {}, META = () => (dataIcons && dataIcons.ICON_META) || {}, ICATS = () => (dataIcons && dataIcons.ICON_CATS) || {};
+    const iconLabel = id => id.replace(/-/g, ' ');
+    const addIconStyled = id => {
+      const col = IS.color || actions.iconColor(), stroke = { color: col, w: IS.w, cap: 'round', join: 'round' };
+      actions.addIcon(id, { stroke, fill: IS.mode === 'line' ? null : (IS.mode === 'soft' ? col.slice(0, 7) + '33' : col.slice(0, 7)) });
+    };
+    const iconBtn = id => h('button', { type: 'button', class: 'st-gbtn st-gicon-b', 'aria-label': 'Add icon ' + iconLabel(id), title: iconLabel(id), 'data-icon': id, tabindex: '-1', html: `<svg class="st-gicon st-ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS()[id] || ''}</svg>` });
+    function searchIcons(q) {
+      const I = ICONS(), M = META(), C = ICATS(), words = q.split(/\s+/).filter(Boolean), out = [];
+      for (const id of Object.keys(I)) {
+        const name = iconLabel(id), m = M[id] || {}, tags = (m.tags || []).join(' ').toLowerCase(), cat = (C[m.cat] || '').toLowerCase(); let score = 0, ok = true;
+        for (const w of words) { let s = 0; if (name === w) s = 100; else if (name.startsWith(w)) s = 60; else if (name.split(' ').some(x => x.startsWith(w))) s = 45; else if (name.includes(w)) s = 25; else if ((m.tags || []).some(t => t.toLowerCase() === w)) s = 20; else if (tags.includes(w)) s = 10; else if (cat.includes(w)) s = 4; if (!s) { ok = false; break; } score += s; }
+        if (ok) out.push([score, id]);
       }
-      const keepScroll = body.parentNode ? body.parentNode.scrollTop : 0;
-      body.replaceChildren(...frag.filter(Boolean)); if (body.parentNode) body.parentNode.scrollTop = keepScroll;
+      return out.sort((a, b) => b[0] - a[0] || a[1].localeCompare(b[1])).map(x => x[1]);
     }
+    function iconList() {
+      const I = ICONS(), M = META(), ids = Object.keys(I); if (icat !== 'all') return ids.filter(id => (M[id] || {}).cat === icat);
+      const order = Object.keys(ICATS()); const rank = id => { const i = order.indexOf((M[id] || {}).cat); return i < 0 ? 99 : i; }; // the library opens on luxury, fashion and wellness, not on the alphabet
+      return ids.map((id, i) => [rank(id), i, id]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+    }
+    // grid that appends more buttons as the sentinel scrolls into view
+    function chunkedGrid(ids, chunk = 96) {
+      const grid = h('div', { class: 'st-gridbtns st-icongrid', role: 'group', 'aria-label': 'Icons' }); let n = 0;
+      const sentinel = h('div', { class: 'st-sentinel', 'aria-hidden': 'true' });
+      const more = () => { const frag = document.createDocumentFragment(); for (const id of ids.slice(n, n + chunk)) frag.append(iconBtn(id)); n += chunk; grid.append(frag); if (n >= ids.length) { sentinel.remove(); if (io) io.disconnect(); } if (!grid.querySelector('[tabindex="0"]')) { const f = grid.firstElementChild; if (f) f.tabIndex = 0; } };
+      more();
+      grid.addEventListener('click', e => { const b = e.target.closest('.st-gicon-b'); if (b) addIconStyled(b.dataset.icon); });
+      grid.addEventListener('keydown', e => {
+        if (!/^(Arrow(Left|Right|Up|Down)|Home|End)$/.test(e.key)) return; const btns = [...grid.querySelectorAll('.st-gicon-b')], i = btns.indexOf(grid.getRootNode().activeElement); if (i < 0) return;
+        e.preventDefault(); const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length || 4; let t = i;
+        if (e.key === 'ArrowLeft') t = i - 1; else if (e.key === 'ArrowRight') t = i + 1; else if (e.key === 'ArrowUp') t = i - cols; else if (e.key === 'ArrowDown') t = i + cols; else if (e.key === 'Home') t = 0; else t = btns.length - 1;
+        while (t >= btns.length && n < ids.length) { more(); btns.push(...[...grid.querySelectorAll('.st-gicon-b')].slice(btns.length)); }
+        t = clamp(t, 0, btns.length - 1); btns.forEach(b => { b.tabIndex = -1; }); btns[t].tabIndex = 0; btns[t].focus();
+      });
+      if (n < ids.length) { if (io) io.disconnect(); io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) more(); }, { root: null, rootMargin: '400px' }); io.observe(sentinel); }
+      return h('div', { class: 'st-icongrid-wrap' }, grid, ids.length > n ? sentinel : null);
+    }
+    function styleBar() {
+      const wrap = h('div', { class: 'st-iconstyle', role: 'group', 'aria-label': 'Icon style for new icons' });
+      const col = h('button', { type: 'button', class: 'st-swbtn', 'aria-label': 'Icon color for new icons', title: 'Icon color', 'aria-haspopup': 'dialog' }, h('span', { class: 'st-swbtn-c' }), h('span', { class: 'st-swbtn-t' }, 'Color'));
+      const paint = () => { const c = col.firstChild; c.style.background = IS.color || ''; c.classList.toggle('none', !IS.color); col.lastChild.textContent = IS.color ? 'Color' : 'Auto'; };
+      col.addEventListener('click', () => colors.open(col, { value: IS.color || actions.iconColor(), label: 'Icon color', onLive: v => { IS.color = typeof v === 'string' ? v : IS.color; paint(); applyVars(); showReset(); }, onCommit: v => { IS.color = typeof v === 'string' ? v : IS.color; saveIS(); paint(); applyVars(); showReset(); } }));
+      const w = slider({ label: 'Line weight', min: 0.75, max: 3.5, step: 0.25, value: IS.w, fmt: v => String(Math.round(v * 100) / 100), onInput: v => { IS.w = v; applyVars(); showReset(); }, onChange: () => saveIS() });
+      const mode = segmented({ label: 'Icon style', value: IS.mode, options: [{ v: 'line', text: 'Line', label: 'Line only' }, { v: 'soft', text: 'Soft', label: 'Soft fill' }, { v: 'solid', text: 'Solid', label: 'Solid fill' }], onChange: v => { IS.mode = v; saveIS(); applyVars(); showReset(); } });
+      const showReset = () => { auto.hidden = IS.w === 2 && !IS.color && IS.mode === 'line'; };
+      const auto = btn({ text: 'Reset icon style', label: 'Reset icon style', cls: 'st-btn-link st-is-reset', onClick: () => { IS.w = 2; IS.color = null; IS.mode = 'line'; saveIS(); paint(); w.set(2); mode.set('line'); applyVars(); showReset(); } });
+      wrap.append(h('div', { class: 'st-is-row' }, mode.el, col), w.el, auto);
+      wrap.title = 'Applies to icons you add next. Select an icon on the page to change it.';
+      paint(); showReset(); return wrap;
+    }
+    // live preview: the grid takes the chosen weight, colour and fill
+    function applyVars() {
+      const host = body.querySelector('.st-iconsec') || body; if (!host) return;
+      const col = IS.color || '', fill = IS.mode === 'line' ? 'none' : IS.mode === 'soft' ? (IS.color || '#4558E8').slice(0, 7) + '33' : (IS.color || 'currentColor');
+      host.style.setProperty('--iw', IS.w); if (col) host.style.setProperty('--ic', col); else host.style.removeProperty('--ic'); host.style.setProperty('--ifill', fill);
+    }
+    function iconsSection(full) {
+      const sec = h('div', { class: 'st-iconsec' }); const I = ICONS(), total = Object.keys(I).length;
+      if (!total) return h('p', { class: 'st-empty' }, 'Icons are loading.');
+      const ids = iconList();
+      sec.append(secHead('Icons', ids.length), chipRow(ICATS(), icat, id => { icat = id; draw(); }, 'Icon categories'), styleBar(), chunkedGrid(full ? ids : ids.slice(0, 24)));
+      return sec;
+    }
+
+    function draw() {
+      if (io) io.disconnect(); const q = term.trim().toLowerCase(); const frag = [];
+      groupChips.querySelectorAll('.st-chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === group)));
+      const S = solidList(), I = ICONS();
+      if (q) {
+        const sh = SHAPES.filter(s => s[1].toLowerCase().includes(q)); if (sh.length) frag.push(secHead('Shapes'), shapeGrid(sh));
+        if (/frame|border|square|circle|hex|dash|double|round/.test(q)) frag.push(secHead('Frames'), frameGrid());
+        const gs = S.filter(s => (s.name + ' ' + (s.tags || []).join(' ') + ' ' + ((dataSolids && dataSolids.SOLID_CATS || {})[s.cat] || '')).toLowerCase().includes(q)).slice(0, 80); if (gs.length) frag.push(secHead('Graphics', gs.length), solidGrid(gs));
+        const sts = stickerList().filter(s => (s.name + ' ' + (s.tags || []).join(' ')).toLowerCase().includes(q)).slice(0, 40); if (sts.length) frag.push(secHead('Stickers'), h('div', { class: 'st-gridbtns' }, sts.map(stickerBtn)));
+        const ids = searchIcons(q); if (ids.length) frag.push(h('div', { class: 'st-iconsec' }, secHead('Icons', ids.length), chunkedGrid(ids)));
+        if (!frag.length) frag.push(h('p', { class: 'st-empty' }, `Nothing matches "${term}". Try a simple word such as leaf, coffee, arrow or frame.`));
+      } else if (group === 'all') {
+        frag.push(h('h3', { class: 'st-sec-h' }, 'Shapes and lines'), shapeGrid(SHAPES), lineGrid());
+        const fr = S.filter(s => s.grp === 'frames').slice(0, 6); frag.push(seeAll('frames', 'Frames'), frameGrid(), fr.length ? solidGrid(fr, true) : null);
+        for (const [g, label, n, wide] of [['badges', 'Badges and ribbons', 8, false], ['arrows', 'Arrows', 8, false], ['dividers', 'Dividers and corners', 6, true]]) { const l = S.filter(s => s.grp === g).slice(0, n); if (l.length) frag.push(seeAll(g, label), solidGrid(l, wide)); }
+        if (Object.keys(I).length) frag.push(seeAll('icons', 'Icons'), chunkedGrid(featuredIcons().length ? featuredIcons() : Object.keys(I).slice(0, 24)));
+        const stl = stickerList(); if (stl.length) frag.push(seeAll('stickers', 'Stickers'), h('div', { class: 'st-gridbtns' }, stl.slice(0, 8).map(stickerBtn)));
+      } else if (group === 'shapes') {
+        frag.push(h('h3', { class: 'st-sec-h' }, 'Shapes'), shapeGrid(SHAPES), h('h3', { class: 'st-sec-h' }, 'Lines'), lineGrid());
+        const l = S.filter(s => s.grp === 'graphics' && s.cat === 'geometric'); if (l.length) frag.push(h('h3', { class: 'st-sec-h' }, 'Geometric marks'), solidGrid(l));
+      } else if (group === 'frames') {
+        frag.push(secHead('Frames from shapes'), h('p', { class: 'st-hint st-hint-top' }, 'Plain outlines you can recolor, thicken, round or dash.'), frameGrid(), secHead('Decorative frames', S.filter(s => s.grp === 'frames').length), solidGrid(S.filter(s => s.grp === 'frames'), true));
+      } else if (['badges', 'arrows', 'dividers'].includes(group)) {
+        const l = S.filter(s => s.grp === group); const lab = GROUPS.find(g => g[0] === group)[1];
+        if (group === 'dividers') { frag.push(secHead('Dividers', l.filter(s => s.cat === 'divider').length), solidGrid(l.filter(s => s.cat === 'divider'), true), secHead('Corner ornaments', l.filter(s => s.cat === 'ornament').length), solidGrid(l.filter(s => s.cat === 'ornament'))); }
+        else frag.push(secHead(lab, l.length), solidGrid(l, false));
+      } else if (group === 'graphics') {
+        const gc = Object.fromEntries(Object.entries((dataSolids && dataSolids.SOLID_CATS) || {}).filter(([k]) => !SOLID_GROUP[k])); const l = S.filter(s => s.grp === 'graphics' && (gcat === 'all' || s.cat === gcat));
+        frag.push(secHead('Graphics', l.length), chipRow(gc, gcat, id => { gcat = id; draw(); }, 'Graphic categories'), solidGrid(l));
+      } else if (group === 'stickers') {
+        frag.push(secHead('Stickers'), chipRow((dataSt && dataSt.STICKER_CATS) || {}, scat, id => { scat = id; draw(); }, 'Sticker categories'), h('div', { class: 'st-gridbtns' }, stickerList().filter(s => scat === 'all' || s.cat === scat).map(stickerBtn)));
+      } else if (group === 'icons') {
+        frag.push(iconsSection(true));
+      } else if (group === 'qr') {
+        frag.push(secHead('QR code'), qrBox());
+      }
+      const scroller = body.parentNode, keep = scroller ? scroller.scrollTop : 0;
+      body.replaceChildren(...frag.filter(Boolean)); if (scroller) scroller.scrollTop = keep; applyVars();
+    }
+    // a hand-picked first look for the overview (luxury, retail, food, wellness, home, tech)
+    const FEATURED = 'gem crown sparkles key-round flower-2 wine coffee scissors camera house shopping-bag heart star leaf feather award gift utensils sprout rocket palette watch sun moon'.split(' ');
+    const featuredIcons = () => FEATURED.filter(id => ICONS()[id]);
+    function setGroup(id) { group = id; term = ''; search.value = ''; draw(); const sc = body.parentNode; if (sc) sc.scrollTop = 0; }
+    GROUPS.forEach(([id, label]) => { const b = h('button', { type: 'button', class: 'st-chip', 'data-g': id, 'aria-pressed': String(id === group) }, label); b.addEventListener('click', () => setGroup(id)); groupChips.append(b); });
     search.addEventListener('input', debounce(() => { term = search.value; draw(); }, 140));
-    const el = mk('elements', 'Elements', h('div', { class: 'st-search' }, ic('search'), search), body);
+    const el = mk('elements', 'Elements', h('div', { class: 'st-search' }, ic('search'), search), groupChips, body);
     hooks.elements = async () => { await loadData(); draw(); };
-    P_.elements = { el };
+    P_.elements = { el, setGroup };
   }
 
   // ======================= Uploads =======================
