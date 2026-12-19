@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Design tools inside the real custom element</title><link rel="icon" href="data:,"></head>
+<body style="margin:0;background:#fff">
+<pdf-toolkit-app id="el"></pdf-toolkit-app>
+<script src="../../js/pdf-toolkit-element.js"></script>
+<script>
+  // tests set ?tool=<slug> (live element script, shadow DOM, kit mode) or ?hub=all for the combined hub
+  var q = new URLSearchParams(location.search), el = document.getElementById('el');
+  if (q.get('hub')) { el.setAttribute('hub', q.get('hub')); } else { el.setAttribute('kit', '1'); el.setAttribute('tool', q.get('tool') || 'free-logo-maker'); }
+</script>
+</body></html>

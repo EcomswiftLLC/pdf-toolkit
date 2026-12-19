@@ -29,7 +29,7 @@ const noStudioCss = { name: 'no-studio-css', setup(b) {
 // Design Studio tools only (js/element.design.bundle.js): the editor, renderer, fonts logic and templates. Loaded on the four design tool pages.
 const designOnly = { name: 'design-only', setup(b) {
   b.onResolve({ filter: /\/registry\.js$/ }, () => ({ path: 'registry-design', namespace: 'designreg' }));
-  b.onResolve({ filter: /kit-(?!studio)[a-z-]+\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
+  b.onResolve({ filter: /kit-[a-z-]+\.css$/ }, a => (/kit-studio\.css$/.test(a.path) ? undefined : { path: a.path, namespace: 'stubcss' })); // Go regexps have no lookahead: keep the studio sheet by returning undefined
   b.onLoad({ filter: /.*/, namespace: 'designreg' }, () => ({ contents: `import { DESIGN_TOOLS } from ${JSON.stringify(path.resolve('js/kits/studio/index.js').replace(/\\/g, '/'))};
 export const KITS = [{ id: 'design', label: 'Design', title: 'Design tools', tools: DESIGN_TOOLS }];
 for (const k of KITS) for (const t of k.tools) { t.kit = k.id; t.category = k.label; }
