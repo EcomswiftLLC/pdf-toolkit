@@ -150,7 +150,7 @@ export function buildSamples() {
     { type: 'text', text: 'Still renders', x: 'a', y: NaN, w: Infinity, size: -4, font: 'does-not-exist' },
     { type: 'nope' }, null, 7, { type: 'shape', kind: 'blorp', w: 100, h: 100, fill: 'not-a-colour' },
     { type: 'text', text: 'Dup', id: 'x', x: 20, y: 300, w: 300 }, { type: 'text', text: 'Dup2', id: 'x', x: 20, y: 400, w: 300 },
-    { type: 'image', src: 12345, w: 100, h: 100 }, { type: 'group', els: [{ type: 'shape' }, 5] },
+    { type: 'image', src: 12345, w: 100, h: 100 }, { type: 'image', src: 'data:image/png;base64,AAAA"onload="alert(1)', w: 100, h: 100 }, { type: 'group', els: [{ type: 'shape' }, 5] },
   ] }, 'must not throw');
 
   // 14 background image with dim and text on top
@@ -160,7 +160,7 @@ export function buildSamples() {
 
   // 15 luxury minimal lockup: monogram + stacked text (look check for kerning and spacing)
   add('15-lockup', P('logo', { presetId: 'logo-wide' }, 'Lockup', [
-    T('L&O', { font: 'bodoni-moda', weight: 500, size: 300, x: 120, y: 190, w: 420, align: 'center', fill: '#111111', ls: -20 }),
+    T('L&O', { font: 'bodoni-moda', weight: 500, size: 300, x: 120, y: 190, w: 420, align: 'center', fill: '#111111', ls: -20, fit: 'shrink' }),
     newEl('shape', { kind: 'rect', x: 580, y: 230, w: 2, h: 340, fill: '#b08d57' }),
     T('LUMEN\n& OAK', { font: 'tenor-sans', size: 118, x: 640, y: 250, w: 860, fill: '#111111', ls: 120, lh: 1.1 }),
     T('Furniture atelier · Est. 2011', { font: 'jost', weight: 300, size: 36, x: 640, y: 520, w: 860, fill: '#6b7280', ls: 160 }),

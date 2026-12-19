@@ -1,7 +1,6 @@
 # Design Studio core engine: public API (model.js, fonts.js, render.js, export.js)
 
-Status: model.js is final. fonts.js, render.js, export.js follow the signatures below (they are the contract; behaviour notes
-are added as the modules land). Everything is an ES module under `js/kits/studio/`. Nothing here touches the network except
+Status: all four modules are implemented and tested (see the end of this file). Everything is an ES module under `js/kits/studio/`. Nothing here touches the network except
 `ensureFont` (fetches `vendor/studio/fonts/*.woff` from this repo) and the on-demand loads of `pdf-lib` / `fflate`.
 
 Units: design units (du). 100 du = 1 inch on print pages (unit `in` / `mm`), 1 du = 1 px on `px` pages. Angles are degrees,
@@ -47,31 +46,42 @@ Text `stroke` is an OUTLINE drawn outside the glyph (`w` = visible thickness). I
 import { FONTS, ensureFont, fontCss, previewFont, fontInfo, hasGlyphs } from './fonts.js';
 ```
 
-* `FONTS` = `[{id,name,cat:'sans'|'serif'|'display'|'script'|'fun'|'mono',weights:[...],italics:[...],tags:[...]}]`; `FONT_CATS`, `FONT_TAGS`, `fontInfo(id)`.
-* `await ensureFont(id, weight=400, italic=false)` -> `{id, weight, italic, face, ot, url, fallback}`. Loads the .woff once (cached, in-flight shared),
-  parses with opentype.js, registers a `FontFace` on `document.fonts` (family name from `fontCss`). Unknown ids / failed loads resolve to the `inter` fallback with `fallback:true`; it never rejects.
-  `weight` snaps to the nearest weight the family ships.
-* `fontCss(id)` -> CSS `font-family` value (e.g. `"ES Montserrat", sans-serif`) for previews in the UI. Use with `font-weight`/`font-style` after `await previewFont(id, weight, italic)` (FontFace only, no parse: cheap for the font picker list).
-* `hasGlyphs(ot, text)` / `await coverage(id, weight, italic, text)` -> boolean.
-* `setFontBase(url)` overrides the folder holding the .woff files (default `<vendor>/studio/fonts/`).
+* `FONTS` = `[{id,name,cat:'sans'|'serif'|'display'|'script'|'fun'|'mono',weights:[...],italics:[...],tags:[...]}]` (68 families, all shipped in `vendor/studio/fonts`, latin subset). `FONT_CATS` (`[{id,label}]`), `FONT_TAGS`, `FONT_BY_ID`, `fontInfo(id)`.
+  `weights` / `italics` list exactly the weights that exist as files; other weights snap to the nearest one (`resolveFace(id, weight, italic)`), a requested italic that the family lacks is drawn as a 12 degree slant (`synthItalic`).
+* `await ensureFont(id, weight=400, italic=false)` -> `{id, weight, italic, synthItalic, face, ot, url, fallback}`. Loads the .woff once (cached, in-flight shared), parses it with opentype.js, registers a `FontFace` on `document.fonts`.
+  Never rejects: an unknown id or a failed download resolves to Inter with `fallback:true`; if even that fails `ot` is null and the renderer draws SVG `<text>` with a system font.
+* `fontCss(id)` -> CSS `font-family` value (`"ES Montserrat", system-ui, ...`) for previews in the UI; pair it with `font-weight` / `font-style` after `await previewFont(id, weight, italic)` (FontFace only, no outline parsing: use it for the font picker list; the file is shared with `ensureFont`).
+* `missingChars(ot, text)` -> array of characters the font has no glyph for; `hasGlyphs(ot, text)` -> boolean; `await coverage(id, weight, italic, text)` -> boolean. `isFontLoaded(id, weight, italic)`.
+* `setFontBase(url)` overrides the folder holding the .woff files (default `<vendor>/studio/fonts/`, resolved with `js/vendor-url.js`). `fontUrl(id, weight, italic)` returns the file URL.
 
 ## render.js
 
 ```js
-import { renderSVG, layoutText, warmFonts, buildScene } from './render.js';
-const { svg, width, height, warnings } = await renderSVG(project, { scale: 1, outlines: true });
+import { renderSVG, layoutText, warmFonts, buildScene, sceneToSVG } from './render.js';
+const { svg, width, height, warnings } = await renderSVG(project, { scale: 1 });
 ```
 
-`opts`: `scale` (pixel size = page du * scale, default 1), `outlines` (default true), `only: null|[ids]` (render just those top-level elements, bg hidden),
-`transparent` (omit page background), `bleed: false|true|number` (extend canvas by page.bleed or the number of du on every side, background fills the bleed),
-`cropMarks` (marks in the bleed area, needs bleed), `hideBg`, `grid` (draws a 50 du helper grid, preview only), `forThumb` (skips shadows/blur filters, fewer decimals),
-`crop:{x,y,w,h}` (render only that rectangle of the page; used for rasterising single elements).
-Result `warnings` are strings (missing glyphs, unknown icon, font fallback, unreadable image, bad element skipped). Output is deterministic: same project, same bytes.
+`opts` (all optional): `scale` (pixel size = page du * scale, default 1), `outlines` (default true; false draws live SVG `<text>`, preview only),
+`only: null|[ids]` (render just those top-level elements, background hidden), `transparent` (omit the page background), `bleed: false|true|number`
+(extend the canvas by `page.bleed` (or 12.5 du when 0), or by the number of du, on every side; the background fills the bleed), `cropMarks` (adds a white slug around the bleed and draws trim marks in it),
+`hideBg`, `grid` (50 du helper grid, preview only), `forThumb` (no shadow/blur filters, 1 decimal: use for template thumbnails),
+`crop:{x,y,w,h}` (render only that rectangle of the page; used to rasterise single elements), `imageHref(dataUri) -> url` (preview speed-up: emit a blob URL instead of repeating a multi-MB data URI in the markup; never use it for exports).
+`width`/`height` are pixels (viewBox size * scale). `warnings` are plain-English strings: missing glyph / system font, unknown icon, picture that could not be read, font that failed to load, element skipped.
+Output is deterministic (same project, same bytes). It never throws; on a hard failure you get an empty SVG and a warning. Input is run through `normalise` first, so bad data is repaired, not rejected.
 
-* `await layoutText(textEl)` -> `{ lines:[{text,x,y,w}], w, h, size, curved, fallback }`. `y` is the baseline relative to the element top, `x` relative to the element left; `h` is what `autoH` uses.
-  Call it after text/size/font changes to refresh `el.h` (the renderer also does this internally: it never mutates your project).
-* `await warmFonts(project)` loads every font the project uses.
-* `buildScene(project, opts)` -> display list used by the PDF exporter (advanced).
+Rendering rules worth knowing:
+* Text is glyph outlines (kerning on, GPOS pair kerning across several lookups, applied across spaces too: widths match Chrome's own text layout to < 1 px per 1400 px). Ligatures are off (so letter-spacing behaves). Lines wrap on spaces to the box width, a single word wider than the box is broken by characters, `\n` starts a new line, `align:'justify'` stretches every line except the last of each paragraph.
+  `fit:'shrink'` forces one line and shrinks the size until it fits `w` (curved text: until the chord fits). Curved text never wraps (one line per paragraph); use `fit:'shrink'` to keep it inside the box. `curve` is a percent of a half circle (100 = the text spans 180 degrees); `+` arches up, `-` dips down.
+  The element's box for rotation, shadows and selection is `{x, y, w, h: layout height}` when `autoH` (call `layoutText` and store its `h`; curved text adds the arc height).
+* Gradients use CSS angles (`0` = to top, `90` = to right, `180` = to bottom) and span the element box; `radial` radius reaches the farthest corner; stop colours may carry alpha (`#rrggbbaa`).
+* Shadow: `{x,y,blur,color}` in du, offsets stay in page space (they do not rotate with the element); `blur` is the CSS blur radius.
+* Images: `fit:'cover'|'contain'` + `fx`, masks, `radius` (rounded corners for `mask:'none'`/`'rounded'`), filters. Sources: data URLs (PNG/JPEG/GIF/WebP/SVG), or http(s)/blob URLs that the page can fetch (converted to data URIs so exports are standalone). Anything else is skipped with a warning.
+* Icons: `lucide:<name>` from `data/icons.js` (`ICONS`), `solid:<id>` from `data/shapes.js` (`SOLIDS`, stretched to the box); both modules are imported lazily, a missing module or name only produces a warning. QR: encoded with `js/kits/qr-core.js`; optional `style:'square'|'rounded'|'dots'`; `bg:null` makes it transparent; `radius` rounds the plate.
+* Everything that is vector in the model stays vector in SVG and PDF.
+
+* `await layoutText(textEl)` -> `{ lines:[{text,x,y,w}], w, h, size, curved, fallback }`. `x` is relative to the element's left, `y` is the baseline relative to its top, `h` is the text height (`autoH`), `size` is the size after `fit:'shrink'`, `fallback` true when a system font is used. Does not mutate the element.
+* `await warmFonts(project)` loads every font the project uses (call before a first render to avoid a flash).
+* `await buildScene(project, opts)` -> display list `{view, page, bleed, slug, items, bg, marks, warnings}` and `sceneToSVG(scene, opts)`; this is what `toPDF` walks. Also exported: path helpers (`parsePath`, `transformSegs`, `segsToD`), `resolveImage(src)`, `sniffImageSize`, `gradientGeometry`.
 
 ## export.js
 
@@ -79,7 +89,21 @@ Result `warnings` are strings (missing glyphs, unknown icon, font fallback, unre
 import { toPNG, toJPG, toSVG, toPDF, toICO, zip, exportSizes } from './export.js';
 ```
 
-`toPNG(project,{scale, transparent, maxPixels=64e6})`, `toJPG(project,{scale, quality=.92})` -> Blob (scale is lowered automatically to respect `maxPixels` and the browser canvas limit);
-`toSVG(project, opts)` -> Blob (standalone, outlined text, embedded images); `toPDF(project,{bleed, cropMarks, vector:true})` -> Blob (real vector paths via pdf-lib, loaded on demand from `vendor/pdf-lib.min.js`);
-`toICO([blobs])` -> Blob; `zip({ 'name.png': Blob|Uint8Array|string })` -> Blob; `exportSizes(project)` -> `[{id,label,pxW,pxH,dpi,scale}]` honest pixel sizes under the pixel cap.
-All of them work inside a Shadow DOM page and in a plain page.
+All async, all return a `Blob`. `toPNG/toJPG/toSVG/toPDF` blobs also carry `.warnings` (array of strings; show them before download), and raster blobs carry `.pxW .pxH .scale`.
+
+| call | notes |
+|---|---|
+| `toPNG(project, {scale, transparent, maxPixels=64e6, bleed, cropMarks})` | default scale = 1 on `px` pages, `page.dpi/100` on print pages. `scale` is lowered automatically so pixels <= `maxPixels` and each side <= 16384. `transparent` drops the page background (a design with `bg:null` is always transparent). |
+| `toJPG(project, {scale, quality=.92, matte='#ffffff'})` | white matte, no alpha. |
+| `toSVG(project, opts)` | standalone file: outlined text, pictures embedded, units = design units * `scale`. Warns when text uses a system font. |
+| `toPDF(project, {bleed, cropMarks, vector=true})` | loads `vendor/pdf-lib.min.js` on first use. `bleed`: number of du, `true` (page.bleed or 12.5 du) or falsy (default: `page.bleed`). Page size comes from the design (print pages: 1 du = 0.72 pt = 1/100 in; `px` pages: 0.75 pt), plus bleed and crop-mark slug; TrimBox and BleedBox are set. Shapes, text outlines, QR, icons, masked pictures, solid and gradient fills (linear/radial, opaque stops), opacity and blend modes are real PDF vector operators. Elements with a shadow, blur/colour filters, translucent gradients, or system-font text are placed as a 3x raster picture (a warning is added). `vector:false` embeds the whole page as one picture. |
+| `toICO([pngBlobs])` | PNG-compressed icon with one entry per input (16..256 px). |
+| `zip({ 'name.ext': Blob\|Uint8Array\|string })` | loads `vendor/fflate.js` on first use; images/PDFs are stored, text is deflated. |
+| `exportSizes(project, {maxPixels})` | `[{id,label,pxW,pxH,dpi,scale,capped}]`: `1x/2x/4x` (+`512` for stickers) on px pages, `screen/d150/d300` on print pages; sizes are honest (a 24 x 36 in poster at 300 dpi is reported as reduced to the cap). Pass `scale` to `toPNG`. `capScale(project, scale)` is exported too. |
+
+Both libraries are loaded with a script tag into `document.head`, with any AMD `define` hidden while they load, so everything also works inside the Shadow DOM element and on pages that ship a module loader.
+`loadPdfLib()` and `loadFflate()` are exported for the logo kit builder (pdf-lib is the `PDFLib` global; use it to build the business card, letterhead and brand guide PDFs).
+
+## Tests
+
+`studio-test/README.md`: `node studio-test/run.mjs` (needs `python -m http.server`), 15 sample projects, all export formats, timing and determinism checks.

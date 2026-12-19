@@ -284,6 +284,7 @@ export function resolveImage(src) {
       if (/^data:/i.test(src)) {
         const m = parseDataUrl(src); if (!m) return null;
         if (!/^image\//.test(m.mime)) return null;
+        if (m.b64 && !/^[A-Za-z0-9+/=\s]*$/.test(m.body)) return null; // never let a stray quote into an attribute
         if (m.mime.startsWith('image/svg') && !m.b64) { try { href = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(decodeURIComponent(m.body)))); } catch (e) { return null; } }
       } else if (/^(https?:|blob:|\/|\.)/i.test(src)) {
         try { const r = await fetch(src); if (!r.ok) return null; href = await blobToDataUrl(await r.blob()); } catch (e) { return null; }
@@ -309,7 +310,13 @@ const metricsCache = new WeakMap();
 function glyphCache(ot) {
   let c = metricsCache.get(ot);
   if (!c) {
-    let kern = null; try { kern = ot.position && ot.position.getKerningTables ? ot.position.getKerningTables(ot.position.getDefaultScriptName()) : null; } catch (e) { kern = null; }
+    let kern = null;
+    try {
+      if (ot.position && ot.position.getKerningTables) {
+        const gp = ot.tables.gpos, has = t => gp && gp.scripts && gp.scripts.some(s => s.tag === t);
+        kern = ot.position.getKerningTables(has('latn') ? 'latn' : ot.position.getDefaultScriptName());
+      }
+    } catch (e) { kern = null; }
     c = { paths: new Map(), adv: new Map(), kern, map: new Map() };
     metricsCache.set(ot, c);
   }
@@ -320,9 +327,29 @@ function glyphFor(ot, ch) {
   if (!g) { g = ot.charToGlyph(ch); c.map.set(ch, g); }
   return g;
 }
+// Pair kerning like HarfBuzz: every lookup of the kern feature contributes (the first subtable that matches inside a lookup wins).
+// opentype.js stops at the first lookup, which misses fonts that spread kerning over several lookups.
 const kernPair = (ot, a, b) => {
-  const c = glyphCache(ot);
-  try { return c.kern ? ot.position.getKerningValue(c.kern, a.index, b.index) : ot.getKerningValue(a, b); } catch (e) { return 0; }
+  const c = glyphCache(ot), pos = ot.position;
+  if (!c.kern) { try { return ot.getKerningValue(a, b); } catch (e) { return 0; } }
+  let total = 0;
+  try {
+    for (const lk of c.kern) {
+      for (const st of lk.subtables) {
+        const ci = pos.getCoverageIndex(st.coverage, a.index);
+        if (ci < 0) continue;
+        if (st.posFormat === 1) {
+          const pr = st.pairSets[ci].find(p => p.secondGlyph === b.index);
+          if (pr) { total += (pr.value1 && pr.value1.xAdvance) || 0; break; }
+        } else if (st.posFormat === 2) {
+          const rec = st.classRecords[pos.getGlyphClass(st.classDef1, a.index)];
+          const pr = rec && rec[pos.getGlyphClass(st.classDef2, b.index)];
+          total += (pr && pr.value1 && pr.value1.xAdvance) || 0; break;
+        }
+      }
+    }
+  } catch (e) { return 0; }
+  return total;
 };
 // Outline of a glyph in font units, y down, baseline at 0.
 function glyphSegs(ot, g) {
@@ -361,6 +388,7 @@ function fallbackWidth(str, size, weight, italic) {
 }
 
 // Core layout. `font` is { ot } or null (system-font fallback). Returns everything the renderer and the editor need.
+// Lines are shaped as whole strings (kerning also applies across spaces, like the browser does).
 function layoutCore(el, font) {
   const ot = font && font.ot;
   const raw = String(el.text || '');
@@ -377,62 +405,59 @@ function layoutCore(el, font) {
   const desc = ot ? (ot.descender || ot.tables.hhea.descender || -0.25 * upm) : -0.22 * upm;
   let size = size0;
   const lsOf = s => (el.ls || 0) / 1000 * s;
-  // measure a word at a size
-  const measure = (str, s) => fallback ? fallbackWidth(str, s, el.weight, el.italic) + lsOf(s) * Math.max(0, Array.from(str).length - 1) : shapeRun(ot, str, s, lsOf(s)).w;
-  const spaceW = s => fallback ? fallbackWidth(' ', s, el.weight, el.italic) + lsOf(s) : shapeRun(ot, ' ', s, 0).w + lsOf(s);
-
+  const memo = new Map();
+  const measure = (str, s) => {
+    const k = s + '|' + str; let v = memo.get(k);
+    if (v === undefined) {
+      v = fallback ? fallbackWidth(str, s, el.weight, el.italic) + lsOf(s) * Math.max(0, Array.from(str).length - 1) : shapeRun(ot, str, s, lsOf(s)).w;
+      memo.set(k, v);
+    }
+    return v;
+  };
   const paras = (el.fit === 'shrink' ? text.replace(/\n+/g, ' ') : text).split('\n');
   if (el.fit === 'shrink') {
-    const one = paras[0], wid = measure(one, size0);
+    const wid = measure(paras[0].replace(/\s+$/, ''), size0);
     const k = curved ? 2 * Math.sin(theta / 2) / theta : 1; // chord / arc length
-    const avail = boxW === Infinity ? Infinity : boxW;
-    if (wid * k > avail && wid > 0) size = Math.max(1, size0 * avail / (wid * k));
+    if (boxW !== Infinity && wid * k > boxW && wid > 0) size = Math.max(1, size0 * boxW / (wid * k));
   }
-  const sp = spaceW(size);
-  // wrap
-  const lines = []; // { words:[{str, w}], w, spaces, last }
   const wrapW = el.fit === 'shrink' || curved ? Infinity : boxW;
+  const trimEnd = s => s.replace(/\s+$/, '');
+  // greedy wrap on whole-line widths
+  const lines = []; // { str, last }
   for (const para of paras) {
     const words = para.split(' ');
     let cur = null;
-    const push = last => { if (cur) { cur.last = last; lines.push(cur); cur = null; } };
-    for (let wi = 0; wi < words.length; wi++) {
-      let wd = words[wi];
-      if (wd === '' && wi > 0 && cur) { cur.w += sp; cur.spaces++; cur.words.push({ str: '', w: 0 }); continue; }
-      let ww = measure(wd, size);
-      if (!cur) cur = { words: [], w: 0, spaces: 0 };
-      const add = cur.words.length ? sp : 0;
-      if (cur.words.length && cur.w + add + ww > wrapW + 0.01) { push(false); cur = { words: [], w: 0, spaces: 0 }; }
-      if (ww > wrapW + 0.01 && wd.length > 1) { // a single word wider than the box: break it by characters
-        const chars = Array.from(wd); let piece = '';
-        for (const ch of chars) {
-          const t = piece + ch;
-          if (piece && measure(t, size) > wrapW) { const pw = measure(piece, size); if (!cur) cur = { words: [], w: 0, spaces: 0 }; cur.words.push({ str: piece, w: pw }); cur.w += pw + (cur.words.length > 1 ? sp : 0); push(false); piece = ch; } else piece = t;
-        }
-        wd = piece; ww = measure(wd, size);
-        if (!cur) cur = { words: [], w: 0, spaces: 0 };
-        cur.words.push({ str: wd, w: ww }); cur.w += ww + (cur.words.length > 1 ? sp : 0); cur.spaces = Math.max(0, cur.words.length - 1);
+    const flush = last => { lines.push({ str: cur === null ? '' : cur, last }); cur = null; };
+    for (const wd of words) {
+      if (cur === null) {
+        if (wrapW !== Infinity && wd.length > 1 && measure(trimEnd(wd), size) > wrapW + 0.01) { // one word wider than the box: break it by characters
+          let piece = '';
+          for (const ch of Array.from(wd)) {
+            if (piece && measure(piece + ch, size) > wrapW + 0.01) { cur = piece; flush(false); piece = ch; } else piece += ch;
+          }
+          cur = piece;
+        } else cur = wd;
         continue;
       }
-      if (cur.words.length) { cur.w += sp; cur.spaces++; }
-      cur.words.push({ str: wd, w: ww }); cur.w += ww;
+      const cand = cur + ' ' + wd;
+      if (wrapW !== Infinity && trimEnd(cand) !== trimEnd(cur) && measure(trimEnd(cand), size) > wrapW + 0.01) { flush(false); cur = wd; } else cur = cand;
     }
-    if (!cur) cur = { words: [{ str: '', w: 0 }], w: 0, spaces: 0 };
-    push(true);
+    flush(true);
   }
   const lineH = lhM * size;
   const content = (asc - desc) / upm * size, lead = (lineH - content) / 2, ascPx = asc / upm * size;
-  // curved geometry per line
   const out = [];
   let sagMax = 0, widest = 0;
-  for (let i = 0; i < lines.length; i++) {
-    const ln = lines[i];
-    let L = ln.w; const justify = el.align === 'justify' && !ln.last && ln.spaces > 0 && wrapW !== Infinity && !curved;
+  for (const ln of lines) {
+    const str = trimEnd(ln.str);
+    let L = measure(str, size);
+    const spaces = (str.replace(/^\s+/, '').match(/ /g) || []).length;
+    const justify = el.align === 'justify' && !ln.last && spaces > 0 && wrapW !== Infinity && !curved;
     let extra = 0;
-    if (justify) { extra = (wrapW - L) / ln.spaces; L = wrapW; }
+    if (justify) { extra = (wrapW - L) / spaces; L = wrapW; }
     const R = curved ? L / theta : 0, chord = curved ? 2 * R * Math.sin(theta / 2) : L, sag = curved ? R * (1 - Math.cos(theta / 2)) : 0;
     sagMax = Math.max(sagMax, sag); widest = Math.max(widest, chord);
-    out.push({ ln, L, justify, extra, R, chord, sag });
+    out.push({ str, L, justify, extra, R, chord, sag, last: ln.last });
   }
   const textW = boxW === Infinity ? widest : boxW;
   const res = [];
@@ -442,10 +467,10 @@ function layoutCore(el, font) {
     const free = textW - o.chord;
     let x0 = el.align === 'center' ? free / 2 : el.align === 'right' ? free : 0;
     if (!Number.isFinite(x0)) x0 = 0;
-    res.push({ text: o.ln.words.map(w => w.str).join(' '), x: x0, y: base, w: o.chord, len: o.L, words: o.ln.words, justify: o.justify, extra: o.extra, R: o.R, sag: o.sag, last: o.ln.last });
+    res.push({ text: o.str, x: x0, y: base, w: o.chord, len: o.L, justify: o.justify, extra: o.extra, R: o.R, sag: o.sag, last: o.last });
   }
   const h = Math.max(lineH * lines.length, 0) + (curved ? sagMax : 0);
-  return { lines: res, w: textW, h, size, curved, curve, theta, fallback, ascPx, lineH, lead, ot, asc, desc, upm, sp, widest, sagMax };
+  return { lines: res, w: textW, h, size, curved, curve, theta, fallback, ascPx, lineH, lead, ot, asc, desc, upm, widest, sagMax };
 }
 
 // Emit one laid-out line (and glyphs) as path segments in element coordinates (box origin at bx,by).
@@ -466,27 +491,18 @@ function lineSegs(L, ln, bx, by, font, italicSkew) {
       segs.push(o);
     }
   };
-  const lsPx = (L.lsPx || 0);
-  // positions of words on the line
-  let cursor = 0; const places = [];
-  const justSp = L.sp + (ln.justify ? ln.extra : 0);
-  for (let wi = 0; wi < ln.words.length; wi++) {
-    const w = ln.words[wi];
-    if (w.str !== '') places.push({ str: w.str, x: cursor });
-    cursor += w.w + (wi < ln.words.length - 1 ? justSp : 0);
-    if (w.str === '' && wi > 0) { /* extra blank word = an extra space already counted */ }
-  }
-  for (const p of places) {
-    const run = shapeRun(ot, p.str, size, lsPx);
-    for (const gl of run.glyphs) {
-      const along = p.x + gl.x;
-      if (!L.curved) { emit(gl.g, bx + ln.x + along, by + ln.y, 0, 0); continue; }
-      // curved: place the glyph centre on the arc, rotate to the tangent
-      const R = ln.R, phi = (along + gl.adv / 2 - ln.len / 2) / R;
-      const cxp = bx + ln.x + ln.w / 2;
-      if (L.curve > 0) { const cy = by + ln.y + R; emit(gl.g, cxp + R * Math.sin(phi), cy - R * Math.cos(phi), phi, -gl.adv / 2); }
-      else { const cy = by + ln.y - R; emit(gl.g, cxp + R * Math.sin(phi), cy + R * Math.cos(phi), -phi, -gl.adv / 2); }
-    }
+  const run = shapeRun(ot, ln.text, size, L.lsPx || 0);
+  let spaces = 0, started = false;
+  for (const gl of run.glyphs) {
+    if (gl.ch === ' ') { if (started) spaces++; continue; }
+    started = true;
+    const along = gl.x + (ln.justify ? ln.extra * spaces : 0);
+    if (!L.curved) { emit(gl.g, bx + ln.x + along, by + ln.y, 0, 0); continue; }
+    // curved: place the glyph centre on the arc, rotate to the tangent
+    const R = ln.R, phi = (along + gl.adv / 2 - ln.len / 2) / R;
+    const cxp = bx + ln.x + ln.w / 2;
+    if (L.curve > 0) { const cy = by + ln.y + R; emit(gl.g, cxp + R * Math.sin(phi), cy - R * Math.cos(phi), phi, -gl.adv / 2); }
+    else { const cy = by + ln.y - R; emit(gl.g, cxp + R * Math.sin(phi), cy + R * Math.cos(phi), -phi, -gl.adv / 2); }
   }
   return segs;
 }
@@ -564,10 +580,30 @@ async function buildNode(el, ctx, depth) {
   if (node.flipX || node.flipY) m = mmul(m, mS(node.flipX ? -1 : 1, node.flipY ? -1 : 1));
   m = mmul(m, mT(-c.x, -c.y));
   node.m = m;
-  // group children live in the group's inner frame; the node box for hit/shadow is the group's own box
-  const rb = bbox({ x: box.x, y: box.y, w: box.w, h: box.h, rot: node.rot });
-  node.rbox = rb;
+  // drawn extent (geometry + strokes + children) before this node's own matrix, then its bounds on the page
+  let d = { x0: box.x, y0: box.y, x1: box.x + box.w, y1: box.y + box.h };
+  for (const p of node.prims) d = unionD(d, primExtent(p));
+  for (const k of node.kids) {
+    const r = k.rbox, pts = [[r.x, r.y], [r.x + r.w, r.y], [r.x, r.y + r.h], [r.x + r.w, r.y + r.h]].map(q => mapply(node.inner, q[0], q[1]));
+    d = unionD(d, { x0: Math.min(...pts.map(q => q[0])), y0: Math.min(...pts.map(q => q[1])), x1: Math.max(...pts.map(q => q[0])), y1: Math.max(...pts.map(q => q[1])) });
+  }
+  node.dbox = { x: d.x0, y: d.y0, w: d.x1 - d.x0, h: d.y1 - d.y0 };
+  const cs = [[d.x0, d.y0], [d.x1, d.y0], [d.x0, d.y1], [d.x1, d.y1]].map(q => mapply(m, q[0], q[1]));
+  node.rbox = { x: Math.min(...cs.map(q => q[0])), y: Math.min(...cs.map(q => q[1])), w: 0, h: 0 };
+  node.rbox.w = Math.max(...cs.map(q => q[0])) - node.rbox.x; node.rbox.h = Math.max(...cs.map(q => q[1])) - node.rbox.y;
   return node;
+}
+const unionD = (a, b) => b ? { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) } : a;
+function primExtent(p) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  if (p.t === 'p') {
+    for (const s of p.segs) for (let k = 1; k < s.length; k += 2) { x0 = Math.min(x0, s[k]); x1 = Math.max(x1, s[k]); y0 = Math.min(y0, s[k + 1]); y1 = Math.max(y1, s[k + 1]); }
+    const w = p.stroke ? p.stroke.w * (p.stroke.join === 'miter' ? 2 : .5) : 0;
+    return x0 === Infinity ? null : { x0: x0 - w, y0: y0 - w, x1: x1 + w, y1: y1 + w };
+  }
+  if (p.t === 'i') { for (const s of p.clip) for (let k = 1; k < s.length; k += 2) { x0 = Math.min(x0, s[k]); x1 = Math.max(x1, s[k]); y0 = Math.min(y0, s[k + 1]); y1 = Math.max(y1, s[k + 1]); } const pad = p.filter && p.filter.blur ? p.filter.blur * 2 : 0; return x0 === Infinity ? null : { x0, y0, x1, y1 }; }
+  if (p.t === 't') { const b = p.box; return { x0: b.x, y0: b.y, x1: b.x + b.w, y1: b.y + b.h }; }
+  return null;
 }
 
 // -- text
@@ -792,12 +828,12 @@ function imageFilterDef(f, defs) {
     return id;
   });
 }
-function primSVG(p, defs, dec) {
+function primSVG(p, defs, dec, opts = {}) {
   if (p.t === 'p') return `<path d="${p.d}"${fillAttrs(p.fill, p.box, defs)}${p.rule === 'evenodd' ? ' fill-rule="evenodd"' : ''}${strokeAttrs(p.stroke, p.box, defs)}/>`;
   if (p.t === 'i') {
     const cid = defs.id('c'); defs.add(`<clipPath id="${cid}"><path d="${p.clipD}"/></clipPath>`);
     const fid = p.filter ? imageFilterDef(p.filter, defs) : null;
-    const iid = defs.once('img:' + p.href, () => { const id = defs.id('i'); defs.add(`<image id="${id}" width="${p.nw}" height="${p.nh}" preserveAspectRatio="none" xlink:href="${p.href}"/>`); return id; });
+    const iid = defs.once('img:' + p.href, () => { const id = defs.id('i'); defs.add(`<image id="${id}" width="${p.nw}" height="${p.nh}" preserveAspectRatio="none" xlink:href="${esc(opts.imageHref ? opts.imageHref(p.href) : p.href)}"/>`); return id; });
     const tf = `matrix(${fmt(p.w / p.nw, 6)} 0 0 ${fmt(p.h / p.nh, 6)} ${fmt(p.x, dec)} ${fmt(p.y, dec)})`;
     return `<g clip-path="url(#${cid})"><use xlink:href="#${iid}" transform="${tf}"${fid ? ` filter="url(#${fid})"` : ''}/></g>`;
   }
@@ -820,7 +856,7 @@ function nodeSVG(n, defs, opts, dec) {
   if (n.opacity < 1) outerAttrs.push(`opacity="${fmt(n.opacity, 3)}"`);
   if (n.blend && n.blend !== 'normal') outerAttrs.push(`style="mix-blend-mode:${n.blend}"`);
   let tf = n.m; if (n.inner) tf = mmul(n.m, n.inner);
-  const inner = n.prims.map(p => primSVG(p, defs, dec)).join('') + n.kids.map(k => nodeSVG(k, defs, opts, dec)).join('');
+  const inner = n.prims.map(p => primSVG(p, defs, dec, opts)).join('') + n.kids.map(k => nodeSVG(k, defs, opts, dec)).join('');
   if (!inner) return '';
   const g = `<g${isIdent(tf) ? '' : ` transform="${matrixAttr(tf)}"`}>${inner}</g>`;
   return outerAttrs.length ? `<g ${outerAttrs.join(' ')}>${g}</g>` : g;
@@ -829,7 +865,7 @@ export function sceneToSVG(scene, opts = {}) {
   const defs = new Defs(), dec = opts.forThumb ? 1 : 2, v = scene.view, sc = opts.scale > 0 ? opts.scale : 1;
   const width = Math.max(1, Math.round(v.w * sc)), height = Math.max(1, Math.round(v.h * sc));
   let body = '';
-  if (scene.bg) body += scene.bg.map(p => primSVG(p, defs, dec)).join('');
+  if (scene.bg) body += scene.bg.map(p => primSVG(p, defs, dec, opts)).join('');
   // elements are clipped to the bleed box (never into the crop-mark area)
   const items = scene.items.map(n => nodeSVG(n, defs, opts, dec)).join('');
   if (scene.slug > scene.bleed) { const cid = defs.id('c'); defs.add(`<clipPath id="${cid}"><rect x="${fmt(-scene.bleed)}" y="${fmt(-scene.bleed)}" width="${fmt(scene.page.w + 2 * scene.bleed)}" height="${fmt(scene.page.h + 2 * scene.bleed)}"/></clipPath>`); body += `<g clip-path="url(#${cid})">${items}</g>`; } else body += items;

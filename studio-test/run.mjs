@@ -32,11 +32,12 @@ for (const n of names) {
     const p = window.studio.model.normalise(s.project);
     const sc = Math.min(1.2, 1100 / Math.max(p.page.w, p.page.h));
     const png = await exp.toPNG(s.project, { scale: sc });
+    const injected = /onload|alert\(/.test(res.svg);
     const buf = new Uint8Array(await png.arrayBuffer()); let b = ''; for (let i = 0; i < buf.length; i += 0x8000) b += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
-    return { parseOK, warnings: res.warnings, tr, len: res.svg.length, png: btoa(b), pw: png.pxW, ph: png.pxH, magic: [...buf.slice(0, 4)] };
+    return { injected, parseOK, warnings: res.warnings, tr, len: res.svg.length, png: btoa(b), pw: png.pxW, ph: png.pxH, magic: [...buf.slice(0, 4)] };
   }, n);
   fs.writeFileSync(path.join(OUT, n + '.png'), Buffer.from(r.png, 'base64'));
-  ok('render ' + n, r.parseOK && r.magic[1] === 0x50, `svg ${r.len}B, ${Math.round(r.tr)} ms, png ${r.pw}x${r.ph}, warnings: ${JSON.stringify(r.warnings)}`);
+  ok('render ' + n, r.parseOK && !r.injected && r.magic[1] === 0x50, `svg ${r.len}B, ${Math.round(r.tr)} ms, png ${r.pw}x${r.ph}, warnings: ${JSON.stringify(r.warnings)}`);
 }
 if (!only) {
   // ---- B. exports on a flyer and a logo
@@ -136,6 +137,69 @@ if (!only) {
   await page.reload(); await page.waitForFunction(() => window.__ready);
   const sig2 = await page.evaluate(async () => { const { render, buildSamples } = window.studio; const r = await render.renderSVG(buildSamples()[0].project, {}); let h = 0; for (const c of r.svg) h = (h * 31 + c.charCodeAt(0)) | 0; return h; });
   ok('deterministic across reloads', sig1 === sig2, `${sig1} vs ${sig2}`);
+}
+if (!only) {
+  // ---- E. fonts, layout API, shadow DOM, AMD loader page, outlines:false
+  const m = await page.evaluate(async () => {
+    const { fonts, render, model, exp } = window.studio; const out = {};
+    const lt = await render.layoutText({ type: 'text', text: 'Hello brave new world of design', font: 'montserrat', weight: 700, size: 100, w: 400, lh: 1.2 });
+    out.layout = { lines: lt.lines.length, h: lt.h, expectH: lt.lines.length * 120, w: lt.w, widest: Math.max(...lt.lines.map(l => l.w)) };
+    const unk = await fonts.ensureFont('no-such-font', 400, false); out.unknownFont = { fallback: unk.fallback, hasOt: !!unk.ot, id: unk.id };
+    const snap = await fonts.ensureFont('montserrat', 650, false); out.snap = snap.weight;
+    const again = await fonts.ensureFont('montserrat', 700, false); out.cached = again.ot === (await fonts.ensureFont('montserrat', 700, false)).ot;
+    out.fontCount = fonts.FONTS.length; out.cats = [...new Set(fonts.FONTS.map(f => f.cat))];
+    await fonts.previewFont('playfair-display', 700, false);
+    const host = document.createElement('div'); document.body.append(host); const sr = host.attachShadow({ mode: 'open' });
+    sr.innerHTML = '<p id="p" style="font:700 40px ' + fonts.fontCss('playfair-display') + '">Shadow DOM</p>';
+    out.shadowFont = document.fonts.check('700 20px "ES Playfair Display"');
+    const p = model.newProject('logo'); p.els.push(model.newEl('text', { text: 'In shadow', font: 'playfair-display', weight: 700, size: 100, w: 800, x: 50, y: 400 }));
+    const png = await exp.toPNG(p, { scale: .5 }); out.shadowPng = png.size > 1000;
+    const o = await render.renderSVG(p, { outlines: false }); out.outlinesFalse = /<text\b/.test(o.svg) && /font-family/.test(o.svg);
+    const e = await render.renderSVG({ v: 1, tool: 'logo', page: { w: 100, h: 100 }, els: [{ type: 'group', x: 10, y: 10, w: 80, h: 80, rot: 33, flipX: true, els: [{ type: 'shape', kind: 'rect', x: 0, y: 0, w: 80, h: 80, fill: '#000', shadow: { x: 5, y: 5, blur: 9, color: '#000' } }] }] }, {});
+    out.groupOk = e.warnings.length === 0 && e.svg.includes('feGaussianBlur');
+    return out;
+  });
+  ok('layoutText wraps and reports height', m.layout.lines > 1 && Math.abs(m.layout.h - m.layout.expectH) < 0.01 && m.layout.widest <= 400.01, JSON.stringify(m.layout));
+  ok('unknown font falls back to Inter', m.unknownFont.fallback && m.unknownFont.hasOt && m.unknownFont.id === 'inter', JSON.stringify(m.unknownFont));
+  ok('weight snaps to a shipped weight', m.snap === 600 || m.snap === 700, String(m.snap));
+  ok('font cache returns one parsed font', m.cached, '');
+  ok('catalogue (68 families, 6 categories)', m.fontCount >= 60 && m.cats.length === 6, `${m.fontCount} ${m.cats}`);
+  ok('FontFace registered for CSS previews (shadow DOM)', m.shadowFont, '');
+  ok('export works with a shadow root on the page', m.shadowPng, '');
+  ok('outlines:false emits SVG text', m.outlinesFalse, '');
+  ok('group with rotation, flip and shadow', m.groupOk, '');
+  // ---- F. fuzz: garbage in every field must never throw, and the SVG must stay parseable
+  const fz = await page.evaluate(async () => {
+    const { render, buildSamples } = window.studio; const base = buildSamples().filter(s => !/10-poster|13-bad|07-images/.test(s.name)).map(s => s.project);
+    let seed = 12345; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+    const junk = [null, undefined, NaN, Infinity, -Infinity, '', 'abc', '#zzz', '#12345678', 1e12, -1e12, 0, -1, {}, [], [1, 2], { type: 'linear' }, { stops: 5 }, true, false, 'url(javascript:alert(1))', '<script>', '"><x y="'];
+    const mutate = o => { for (const k of Object.keys(o)) { if (rnd() < .08) o[k] = junk[Math.floor(rnd() * junk.length)]; else if (o[k] && typeof o[k] === 'object' && !Array.isArray(o[k])) mutate(o[k]); else if (Array.isArray(o[k])) o[k].forEach(x => { if (x && typeof x === 'object') mutate(x); }); } };
+    let thrown = 0, bad = 0, inject = 0, n = 0; const msgs = [];
+    for (let i = 0; i < 160; i++) {
+      const p = JSON.parse(JSON.stringify(base[i % base.length])); mutate(p);
+      n++;
+      try {
+        const res = await render.renderSVG(p, { scale: .2 });
+        const doc = new DOMParser().parseFromString(res.svg, 'image/svg+xml');
+        if (doc.querySelector('parsererror')) { bad++; msgs.push(doc.querySelector('parsererror').textContent.slice(0, 120)); }
+        if (/<script|javascript:|onload=/i.test(res.svg)) inject++;
+      } catch (e) { thrown++; msgs.push(String(e && e.message)); }
+    }
+    const { exp } = window.studio; let pdfFail = 0;
+    for (let i = 0; i < 24; i++) { const p = JSON.parse(JSON.stringify(base[i % base.length])); mutate(p); try { const b = await exp.toPDF(p, { bleed: i % 2 === 0, cropMarks: i % 3 === 0 }); if (b.size < 400) pdfFail++; } catch (e) { pdfFail++; msgs.push('pdf: ' + e.message); } }
+    return { n, thrown, bad, inject, pdfFail, msgs: msgs.slice(0, 3) };
+  });
+  ok('fuzz: 160 corrupted projects (24 also as PDF) never throw, SVG stays valid and clean', fz.thrown === 0 && fz.bad === 0 && fz.inject === 0 && fz.pdfFail === 0, JSON.stringify(fz));
+  // AMD page: a loader that would swallow UMD libraries must not break zip / pdf loading
+  const p2 = await browser.newPage(); const err2 = []; p2.on('pageerror', e => err2.push(e.message));
+  await p2.addInitScript(() => { window.define = function () {}; window.define.amd = {}; });
+  await p2.goto(URL_); await p2.waitForFunction(() => window.__ready);
+  const amd = await p2.evaluate(async () => {
+    const { exp, model } = window.studio; const z = await exp.zip({ 'a.txt': 'x' }); const pr = model.newProject('flyer'); const pdf = await exp.toPDF(pr, {});
+    return { zip: z.size > 20, pdf: pdf.size > 500, amd: typeof window.define === 'function' && !!window.define.amd };
+  });
+  ok('on-demand libraries load next to an AMD loader', amd.zip && amd.pdf && amd.amd, JSON.stringify(amd) + ' ' + err2.join('|'));
+  await p2.close();
 }
 const realErrors = errors.filter(e => !/favicon|404/.test(e));
 ok('no console errors', realErrors.length === 0, realErrors.slice(0, 5).join(' | '));
