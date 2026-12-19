@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sticker tool in the real custom element</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;background:#fff;font-family:system-ui,sans-serif}</style></head>
+<body>
+<div id="host" tool="meme-sticker-maker" kit></div>
+<script type="module">
+if (new URLSearchParams(location.search).has('fresh')) { Object.keys(localStorage).filter(k => k.startsWith('es-studio')).forEach(k => localStorage.removeItem(k)); indexedDB.deleteDatabase('es-studio-sticker'); }
+const m = await import('/js/element.design.sticker-test.bundle.js');
+await m.mount(document.getElementById('host'));
+window.__ready = true;
+</script></body></html>
