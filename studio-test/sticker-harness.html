@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Sticker harness</title>
+<body style="margin:0;background:#888"><div id="out"></div>
+<script type="module">
+import * as model from '../js/kits/studio/model.js';
+import * as render from '../js/kits/studio/render.js';
+import * as exp from '../js/kits/studio/export.js';
+import * as tpl from '../js/kits/studio/templates-sticker.js';
+import * as fx from '../js/kits/studio/sticker-fx.js';
+import { MEME_FORMATS } from '../js/kits/studio/data/stickers.js';
+window.H = { model, render, exp, tpl, fx, MEME_FORMATS };
+try { window.H.sx = await import('../js/kits/studio/sticker-export.js'); } catch (e) { console.error('sticker-export.js: ' + e.message); }
+window.__ready = true;
+</script>
