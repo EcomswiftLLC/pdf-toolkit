@@ -1,0 +1,22 @@
+import { createRequire } from 'node:module';
+const require = createRequire('C:/Users/Pc/Downloads/shopify-tools-work/pw/node_modules/');
+const { chromium } = require('playwright-core');
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
+page.on('console', m => console.log('[console]', m.type(), m.text()));
+page.on('pageerror', e => console.log('[pageerror]', e.message));
+await page.goto('http://localhost:8765/studio-test/harness.html');
+await page.waitForFunction(() => window.__ready, null, { timeout: 15000 }).catch(e => console.log('not ready'));
+const r = await page.evaluate(async () => {
+  const { model, render } = window.studio;
+  const p = model.newProject('logo');
+  p.els.push(model.newEl('text', { text: 'Lumen & Oak', font: 'montserrat', weight: 700, size: 120, x: 100, y: 300, w: 800, align: 'center', fill: '#1f2a44' }));
+  p.els.push(model.newEl('text', { text: 'SLOW FURNITURE STUDIO', font: 'jost', weight: 400, size: 36, ls: 300, x: 100, y: 480, w: 800, align: 'center', fill: '#8a6d3b' }));
+  const t0 = performance.now();
+  const res = await render.renderSVG(p, {});
+  return { svg: res.svg, ms: performance.now() - t0, warnings: res.warnings };
+});
+console.log(r.ms, r.warnings, r.svg.length);
+await page.setContent('<body style="margin:0">' + r.svg + '</body>');
+await page.screenshot({ path: 'out/smoke.png' });
+await browser.close();

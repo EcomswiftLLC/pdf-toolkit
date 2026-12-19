@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Studio engine harness</title>
+<body style="margin:0;background:#888"><div id="out"></div>
+<script type="module">
+import * as model from '../js/kits/studio/model.js';
+import * as fonts from '../js/kits/studio/fonts.js';
+import * as render from '../js/kits/studio/render.js';
+import { buildSamples } from './samples.js';
+window.studio = { model, fonts, render, buildSamples };
+try { window.studio.exp = await import('../js/kits/studio/export.js'); } catch (e) { console.error('export.js: ' + e.message); }
+window.__ready = true;
+</script>
