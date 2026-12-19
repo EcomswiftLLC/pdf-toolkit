@@ -39,7 +39,7 @@ function hubAllKits() {
   $('#head').replaceChildren(h('h1', {}, 'Free online tools'), h('p', { class: 'lede' }, 'Check any website or store, merge PDFs, compress images, make QR codes, clean up text and run quick calculations. Files stay in your browser and there is no sign-up.'));
   let cat = 'All', term = '';
   // The PDF tools lead the list; they are not part of KITS (the PDF-only bundle has no kits), so the hub adds them here.
-  const ALL = [...KITS.filter(k => k.id === 'shopify'), { id: 'pdf', label: 'PDF', title: 'PDF tools', tools: TOOLS }, ...KITS.filter(k => k.id !== 'shopify')]; // the newest, most searched kit leads
+  const ALL = [...KITS.filter(k => k.id === 'shopify'), ...KITS.filter(k => k.id === 'design'), { id: 'pdf', label: 'PDF', title: 'PDF tools', tools: TOOLS }, ...KITS.filter(k => k.id !== 'shopify' && k.id !== 'design')]; // the newest, most searched kit leads
   try { const k = new URLSearchParams(location.search).get('kit'); const f = ALL.find(x => x.id === k); if (f) cat = f.label; } catch (e) { /* optional */ }
   const sections = h('div', {});
   const input = h('input', { type: 'search', id: 'q', placeholder: 'Search tools', autocomplete: 'off', 'aria-label': 'Search tools' });
@@ -100,7 +100,7 @@ function toolPage(t) {
     h('h1', {}, t.name), h('p', { class: 'lede' }, t.blurb));
   if (live) mountLive($('#main'), t); else mountTool($('#main'), t, { embed });
   // Website, Shopify and WordPress tools carry no trust strip under the tool (owner order 12-17).
-  if (['website', 'shopify', 'wordpress'].includes(t.kit)) $('#trust').replaceChildren(); else $('#trust').replaceChildren(trust(!!t.kit, t.trust));
+  if (['website', 'shopify', 'wordpress', 'design'].includes(t.kit)) $('#trust').replaceChildren(); else $('#trust').replaceChildren(trust(!!t.kit, t.trust));
   if (!embed) {
     const rel = t.kit ? KIT_TOOLS.filter(x => x !== t && x.kit === t.kit).slice(0, 4) : TOOLS.filter(x => x !== t && (x.category === t.category || ['merge', 'compress', 'split'].includes(x.id))).slice(0, 4);
     $('#related').replaceChildren(h('section', { class: 'related' }, h('h2', {}, t.kit ? 'More free tools' : 'More PDF tools'), h('ul', { class: 'tgrid', style: 'margin-top:12px' }, rel.map(x => card(x)))));

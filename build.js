@@ -1,4 +1,4 @@
-// Builds two single-file modules for the Wix custom element. Run: node build.js
+// Builds single-file modules for the Wix custom element. Run: node build.js
 //  js/element.bundle.js      PDF tools only (small; used by /pdf-tools pages)
 //  js/element.all.bundle.js  PDF + image, QR, text and calculator kits (used by /online-tools pages)
 const esbuild = require('esbuild'), path = require('path');
@@ -13,7 +13,7 @@ const noKits = { name: 'no-kits', setup(b) {
 // Website and store tools only (js/element.shop.bundle.js): the lighter file the tool pages of that kit load, so they open fast.
 const shopOnly = { name: 'shop-only', setup(b) {
   b.onResolve({ filter: /\/registry\.js$/ }, () => ({ path: 'registry-shop', namespace: 'shopreg' }));
-  b.onResolve({ filter: /kit-(image|text|calc|qr|media)\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
+  b.onResolve({ filter: /kit-(image|text|calc|qr|media|studio)\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
   b.onLoad({ filter: /.*/, namespace: 'shopreg' }, () => ({ contents: `import { SHOPIFY_TOOLS, WEBSITE_TOOLS } from ${JSON.stringify(path.resolve('js/kits/shopify.js').replace(/\\/g, '/'))};
 import { WORDPRESS_TOOLS } from ${JSON.stringify(path.resolve('js/kits/wordpress.js').replace(/\\/g, '/'))};
 export const KITS = [{ id: 'website', label: 'Website', title: 'Website tools', tools: WEBSITE_TOOLS }, { id: 'shopify', label: 'Shopify', title: 'Shopify tools', tools: SHOPIFY_TOOLS }, { id: 'wordpress', label: 'WordPress', title: 'WordPress tools', tools: WORDPRESS_TOOLS }];
@@ -21,8 +21,24 @@ for (const k of KITS) for (const t of k.tools) { t.kit = k.id; t.category = k.la
 export const KIT_TOOLS = KITS.flatMap(k => k.tools);`, loader: 'js', resolveDir: path.resolve('js') }));
   b.onLoad({ filter: /.*/, namespace: 'stubcss' }, () => ({ contents: '', loader: 'text' }));
 } };
+// Hub / other kits: the studio stylesheet is not needed (the hub only lists the design tools).
+const noStudioCss = { name: 'no-studio-css', setup(b) {
+  b.onResolve({ filter: /kit-studio\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
+  b.onLoad({ filter: /.*/, namespace: 'stubcss' }, () => ({ contents: '', loader: 'text' }));
+} };
+// Design Studio tools only (js/element.design.bundle.js): the editor, renderer, fonts logic and templates. Loaded on the four design tool pages.
+const designOnly = { name: 'design-only', setup(b) {
+  b.onResolve({ filter: /\/registry\.js$/ }, () => ({ path: 'registry-design', namespace: 'designreg' }));
+  b.onResolve({ filter: /kit-(?!studio)[a-z-]+\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
+  b.onLoad({ filter: /.*/, namespace: 'designreg' }, () => ({ contents: `import { DESIGN_TOOLS } from ${JSON.stringify(path.resolve('js/kits/studio/index.js').replace(/\\/g, '/'))};
+export const KITS = [{ id: 'design', label: 'Design', title: 'Design tools', tools: DESIGN_TOOLS }];
+for (const k of KITS) for (const t of k.tools) { t.kit = k.id; t.category = k.label; }
+export const KIT_TOOLS = KITS.flatMap(k => k.tools);`, loader: 'js', resolveDir: path.resolve('js') }));
+  b.onLoad({ filter: /.*/, namespace: 'stubcss' }, () => ({ contents: '', loader: 'text' }));
+} };
 Promise.all([
   esbuild.build({ ...common, outfile: 'js/element.bundle.js', plugins: [noKits] }),
-  esbuild.build({ ...common, outfile: 'js/element.all.bundle.js' }),
+  esbuild.build({ ...common, outfile: 'js/element.all.bundle.js', plugins: [noStudioCss] }),
   esbuild.build({ ...common, outfile: 'js/element.shop.bundle.js', plugins: [shopOnly] }),
+  esbuild.build({ ...common, outfile: 'js/element.design.bundle.js', plugins: [designOnly] }),
 ]).catch(() => process.exit(1));
