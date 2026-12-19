@@ -402,12 +402,12 @@ export function createCanvas({ store, root, say, onTextEdit }) {
       const z = zoom, s = node.style;
       s.left = sx(e2.x) + 'px'; s.top = sy(e2.y) + 'px'; s.width = e2.w * z + 'px'; s.minHeight = e2.h * z + 'px';
       s.transform = `rotate(${e2.rot || 0}deg)`; s.fontFamily = fontCss(e2.font); s.fontSize = e2.size * z + 'px'; s.fontWeight = e2.weight; s.fontStyle = e2.italic ? 'italic' : 'normal';
-      s.lineHeight = e2.lh; s.letterSpacing = (e2.ls || 0) / 1000 + 'em'; s.textAlign = e2.align === 'justify' ? 'justify' : e2.align; s.textTransform = e2.upper ? 'uppercase' : 'none';
+      s.lineHeight = e2.lh; s.letterSpacing = (e2.ls || 0) / 1000 + 'em'; s.textAlign = e2.align === 'justify' ? 'justify' : e2.align; s.textTransform = e2.upper && plain ? 'uppercase' : 'none';
       s.color = paintBase(e2.fill);
     };
     editing.place = place; place(); stage.append(node);
     const lay = layers.get(id); if (lay) lay.div.style.visibility = 'hidden';
-    node.addEventListener('input', () => { const v = node.innerText.replace(/\n$/, ''); live(p => { const e2 = p.els.find(x => x.id === id); if (e2) e2.text = v; }, [id]); schedule(); const e3 = byId(id); if (e3) layoutText(e3).then(l => { if (editing && e3.autoH !== false) { node.style.minHeight = l.h * zoom + 'px'; } }).catch(() => {}); });
+    node.addEventListener('input', () => { const v = (plain ? node.textContent : node.innerText).replace(/\n$/, ''); live(p => { const e2 = p.els.find(x => x.id === id); if (e2) e2.text = v; }, [id]); schedule(); const e3 = byId(id); if (e3) layoutText(e3).then(l => { if (editing && e3.autoH !== false) { node.style.minHeight = l.h * zoom + 'px'; } }).catch(() => {}); });
     node.addEventListener('keydown', ev => { ev.stopPropagation(); if (ev.key === 'Escape') { ev.preventDefault(); endTextEdit(true); stage.focus({ preventScroll: true }); } });
     node.addEventListener('paste', ev => { if (plain) return; ev.preventDefault(); const t = (ev.clipboardData || window.clipboardData).getData('text/plain'); document.execCommand('insertText', false, t); });
     node.addEventListener('blur', () => { setTimeout(() => { if (editing && editing.node === node && root.getRootNode().activeElement !== node) endTextEdit(true); }, 0); });
