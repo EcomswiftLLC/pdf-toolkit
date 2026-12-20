@@ -1,0 +1,20 @@
+// The element must not redraw when the page sets the same attributes again.
+import path from 'node:path'; import fs from 'node:fs'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
+const require = createRequire(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../pw/package.json'));
+const { chromium } = require('playwright-core');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const T = { '.js': 'text/javascript', '.css': 'text/css', '.woff': 'font/woff', '.wasm': 'application/wasm' };
+const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const p = await b.newPage();
+await p.route('**/*', r => { const u = new URL(r.request().url()); if (u.hostname === 'ecomswiftllc.github.io') { const f = path.join(ROOT, u.pathname.replace(/^\/pdf-toolkit\//, '')); return fs.existsSync(f) ? r.fulfill({ status: 200, body: fs.readFileSync(f), contentType: T[path.extname(f)] || 'application/octet-stream', headers: { 'access-control-allow-origin': '*' } }) : r.fulfill({ status: 404, body: '' }); } if (u.hostname === 'www.ecomswiftllc.com') return r.fulfill({ contentType: 'text/html', body: '<!doctype html><pdf-toolkit-app tool="merge-pdf" base="https://www.ecomswiftllc.com/pdf-tools"></pdf-toolkit-app><script src="https://ecomswiftllc.github.io/pdf-toolkit/js/pdf-toolkit-element.js"></script>' }); return r.fulfill({ status: 200, body: '' }); });
+await p.goto('https://www.ecomswiftllc.com/pdf-tools/merge-pdf', { waitUntil: 'load' });
+await p.waitForFunction(() => document.querySelector('pdf-toolkit-app').shadowRoot && document.querySelector('pdf-toolkit-app').shadowRoot.querySelector('input[type=file]'));
+await p.evaluate(() => { const r = document.querySelector('pdf-toolkit-app').shadowRoot; r.querySelector('.root').dataset.mark = 'first'; });
+await p.evaluate(() => { const e = document.querySelector('pdf-toolkit-app'); e.setAttribute('base', 'https://www.ecomswiftllc.com/pdf-tools'); e.setAttribute('tool', 'merge-pdf'); });
+await p.waitForTimeout(800);
+const same = await p.evaluate(() => document.querySelector('pdf-toolkit-app').shadowRoot.querySelector('.root').dataset.mark === 'first');
+await p.evaluate(() => document.querySelector('pdf-toolkit-app').setAttribute('tool', 'split-pdf'));
+await p.waitForTimeout(1500);
+const changed = await p.evaluate(() => document.querySelector('pdf-toolkit-app').shadowRoot.querySelector('h1') && document.querySelector('pdf-toolkit-app').shadowRoot.querySelector('h1').textContent);
+console.log(same ? 'PASS' : 'FAIL', 'same attributes do not redraw'); console.log(/Split/.test(changed) ? 'PASS' : 'FAIL', 'a different tool still redraws:', changed);
+await b.close(); process.exit(same && /Split/.test(changed) ? 0 : 1);

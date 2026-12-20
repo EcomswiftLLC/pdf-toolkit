@@ -9,7 +9,8 @@
   class PdfToolkitApp extends HTMLElement {
     static get observedAttributes() { return ['tool', 'hub', 'base', 'kit']; }
     connectedCallback() { this.go(); }
-    attributeChangedCallback() { this.go(); }
+    // The Wix page sets the same attributes again a moment after the first draw; redrawing would wipe the visitor's files.
+    attributeChangedCallback(name, was, now) { if (was !== now) this.go(); }
     go() {
       var self = this; clearTimeout(this._t);
       this._t = setTimeout(function () {
