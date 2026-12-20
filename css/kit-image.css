@@ -73,3 +73,10 @@
 .image-b64-ta{display:block;width:100%;max-width:none;min-height:0;font-size:13px;line-height:1.45;word-break:break-all;resize:vertical}
 .image-b64-item .help{margin-top:6px}
 .image-b64 .lt-bar{margin-top:8px}
+
+/* pay-per-download: previews cannot be saved from the page; small spacing for the files card */
+.es-locked,.media-gif img,.image-rot-canvas{pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+.es-pay-hint{font-size:13.5px;margin-top:10px}
+.es-pay-note:not(:empty),.es-pay-cards:not(:empty){margin-bottom:16px}
+.es-pay-cards{display:grid;gap:14px}
+.es-pay-note .btn{margin-top:8px}

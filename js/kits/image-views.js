@@ -55,8 +55,14 @@ export function rotatePanel(api) {
 }
 
 // ---------------------------------------------------------------------------------------------- base64 result
+// The one file a buyer gets: all four forms of the code, each under its own heading.
+export function base64File({ name, mime, b64 }) {
+  const uri = `data:${mime};base64,${b64}`;
+  const text = ['DATA URI', uri, '', 'RAW BASE64', b64, '', 'CSS', `background-image: url("${uri}");`, '', 'HTML', `<img src="${uri}" alt="">`, ''].join('\n');
+  return { name: `${name.replace(/\.[^.]+$/, '')}-base64.txt`, blob: new Blob([text], { type: 'text/plain;charset=utf-8' }) };
+}
 const SHOW_MAX = 120000; // characters shown in a box; copying always copies everything
-export function base64Panel({ name, mime, b64, bytes }) {
+export function base64Panel({ name, mime, b64, bytes, locked }) {
   const uri = `data:${mime};base64,${b64}`;
   const items = [
     { key: 'uri', label: 'Data URI', text: uri, help: 'Paste into an img src, a CSS url(), or a browser address bar.' },
@@ -69,6 +75,13 @@ export function base64Panel({ name, mime, b64, bytes }) {
   const stat = h('p', { class: 'muted image-b64-sum' }, `${name} · ${fmtBytes(bytes)} as an image, ${fmtBytes(b64.length)} as Base64 text (about 33% more).`);
   wrap.append(stat);
   if (big) wrap.append(h('div', { class: 'alert warn', role: 'status' }, icon('alert'), h('div', { style: 'min-width:0' }, `This image is large for a data URI (${fmtBytes(b64.length)} of text). Pages that embed it load slower and cannot cache the picture. Compress or resize it first if you can, or link to a normal image file instead.`)));
+  if (locked) {
+    // Paid tool: only the start of the code is shown; the full strings come in the downloaded file.
+    const ta = h('textarea', { class: 'field area mono image-b64-ta es-locked', readonly: true, rows: 3, spellcheck: 'false', 'aria-label': 'Start of the Base64 code' });
+    ta.value = uri.slice(0, 64) + '…';
+    wrap.append(h('div', { class: 'image-b64-item' }, ta, h('p', { class: 'help' }, 'This is only the start of the code. The download holds the full data URI, raw Base64, CSS rule and HTML tag.')));
+    return wrap;
+  }
   for (const it of items) {
     const tooLong = it.text.length > SHOW_MAX;
     const id = 'b64_' + it.key;

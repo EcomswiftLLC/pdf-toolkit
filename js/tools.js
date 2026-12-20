@@ -213,7 +213,7 @@ export const TOOLS = [
       const before = f.size, after = bytes.length;
       if (after >= before) {
         const kept = new Blob([f.bytes], { type: 'application/pdf' });
-        return { title: 'This PDF is already well compressed', summary: `We could not make it smaller, so we kept your original (${fmtBytes(before)}). ${opts.mode === 'light' ? 'Try "Reduce image quality" for a smaller file.' : 'Try the "Smallest file" setting, or keep the original.'}`, outputs: [{ name: `${base}.pdf`, blob: kept, meta: `Original · ${fmtBytes(before)}` }] };
+        return { title: 'This PDF is already well compressed', summary: `We could not make it smaller, so we kept your original (${fmtBytes(before)}). ${opts.mode === 'light' ? 'Try "Reduce image quality" for a smaller file.' : 'Try the "Smallest file" setting, or keep the original.'}`, outputs: [{ name: `${base}.pdf`, blob: kept, meta: `Original · ${fmtBytes(before)}`, free: true }] };
       }
       const pct = Math.round((1 - after / before) * 100);
       return { title: 'Your PDF is smaller', summary: `${fmtBytes(before)} → ${fmtBytes(after)}`, badge: `${pct}% smaller`, outputs: [{ name: `${base}-compressed.pdf`, blob: new Blob([bytes], { type: 'application/pdf' }), meta: `${fmtBytes(after)} (was ${fmtBytes(before)})` }],

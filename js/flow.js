@@ -2,6 +2,7 @@
 import { h, icon, fmtBytes, plural, sniff, sniffPdfLoose, LIMITS, AppError, Cancelled, saveBlob, emit, announce, uiHost, tick, toRanges, parseIndexes } from './core.js';
 import { loadDoc, openRender, renderPage, ensureLibs } from './pdfx.js';
 import { imageInfo, TYPE_LABEL, dims } from './kits/image-lib.js';
+import { createFileGate, isPaidTool, safeThumb } from './filegate.js';
 
 const MAX_TOTAL = 200 * 1024 * 1024;
 const IMG_ACCEPT = 'image/jpeg,image/png,image/webp,image/gif,image/bmp,.jpg,.jpeg,.png,.webp,.gif,.bmp';
@@ -27,7 +28,10 @@ export function mountTool(root, tool, ctx = {}) {
 
   const alerts = h('div', { class: 'alerts' });
   const stage = h('div', { class: 'stage' });
-  root.replaceChildren(alerts, stage);
+  const payBox = h('div', { class: 'es-pay' });
+  root.replaceChildren(alerts, payBox, stage);
+  // media tools: saving a result goes through checkout (filegate.js)
+  const gate = isPaidTool(tool.slug || tool.id) ? createFileGate(payBox, tool) : null;
   const input = h('input', { type: 'file', style: 'display:none', accept: isPdf ? '.pdf,application/pdf' : (tool.pickAccept || IMG_ACCEPT), multiple: !!tool.multi, 'aria-label': `Choose ${tool.multi ? NOUNS : NOUN1}` });
   root.append(input);
   input.addEventListener('change', () => { const f = [...input.files]; input.value = ''; addFiles(f); });
@@ -454,12 +458,17 @@ export function mountTool(root, tool, ctx = {}) {
     const urls = [];
     const mkUrl = o => { if (!o._url) { o._url = URL.createObjectURL(o.blob); urls.push(o._url); } return o._url; };
     const multi = outs.length > 1;
-    const dl = (o, btnCls = 'btn btn-primary btn-sm') => h('button', { class: btnCls, type: 'button', 'aria-label': multi ? `Download ${o.name}` : false, onclick: () => { saveBlob(o.blob, o.name); emit('download', { tool: tool.id, count: 1 }); } }, icon('download'), 'Download');
+    // A result that is the untouched original file is never charged.
+    const inputs = new Set(S.files.map(f => f.file));
+    if (gate) { gate.hush(); outs.forEach(o => { if (o.free || inputs.has(o.blob)) gate.free(o.blob); }); }
+    const zipBase = res.zipName || 'files';
+    const saveOne = o => { if (gate) gate.pay(outs, [outs.indexOf(o)], zipBase); else saveBlob(o.blob, o.name); emit('download', { tool: tool.id, count: 1 }); };
+    const dl = (o, btnCls = 'btn btn-primary btn-sm') => h('button', { class: btnCls, type: 'button', 'aria-label': multi ? `Download ${o.name}` : false, onclick: () => saveOne(o) }, icon('download'), 'Download');
     const rich = outs.some(o => o.preview || o.chip || o.note);
     const rowFor = o => {
       if (!rich) return h('li', { class: 'out' }, h('div', { class: 'fi', style: 'width:36px;height:36px;border-radius:9px;background:var(--blue-t);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:10px' }, (o.name.split('.').pop() || '').toUpperCase().slice(0, 4)),
         h('span', { class: 'fn' }, o.name), h('span', { class: 'fm' }, o.meta || fmtBytes(o.blob.size)), multi ? dl(o, 'btn btn-quiet btn-sm') : null);
-      const lead = o.lead ? o.lead : o.preview ? h('img', { class: 'thumb', src: mkUrl(o), alt: '' }) : h('div', { class: 'fi' }, (o.name.split('.').pop() || '').toUpperCase().slice(0, 4));
+      const lead = o.lead ? o.lead : o.preview ? (gate && !inputs.has(o.blob) ? safeThumb(o.blob) : h('img', { class: 'thumb', src: mkUrl(o), alt: '' })) : h('div', { class: 'fi' }, (o.name.split('.').pop() || '').toUpperCase().slice(0, 4));
       return h('li', { class: 'out rich' }, lead,
         h('div', { class: 'ob' }, h('div', { class: 'fn' }, o.name), h('div', { class: 'fm' }, o.meta || fmtBytes(o.blob.size), o.chip ? h('span', { class: 'chip' + (o.chipKind ? ' ' + o.chipKind : '') }, o.chip) : null), o.note ? h('p', { class: 'onote' }, o.note) : null),
         multi ? dl(o, 'btn btn-quiet btn-sm') : null);
@@ -471,16 +480,21 @@ export function mountTool(root, tool, ctx = {}) {
       const zbtn = h('button', { class: 'btn btn-primary', type: 'button' }, icon('zip'), `Download all (${outs.length} files, ZIP)`);
       zbtn.addEventListener('click', async () => {
         zbtn.disabled = true; zbtn.replaceChildren(h('span', { class: 'spin' }), 'Creating ZIP…');
-        try { const z = await zipOutputs(outs); saveBlob(z, (res.zipName || 'pdf-files') + '.zip'); emit('download', { tool: tool.id, count: outs.length }); }
+        try {
+          if (gate) await gate.pay(outs, outs.map((_, i) => i), zipBase);
+          else { const z = await zipOutputs(outs); saveBlob(z, (res.zipName || 'pdf-files') + '.zip'); }
+          emit('download', { tool: tool.id, count: outs.length });
+        }
         catch (e) { showAlert('err', 'The ZIP file could not be created. Try downloading the files one by one.'); }
         zbtn.disabled = false; zbtn.replaceChildren(icon('zip'), `Download all (${outs.length} files, ZIP)`);
       });
       cta.append(zbtn);
     } else {
-      cta.append(h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { saveBlob(outs[0].blob, outs[0].name); emit('download', { tool: tool.id, count: 1 }); } }, icon('download'), tool.downloadLabel || 'Download'));
+      cta.append(h('button', { class: 'btn btn-primary', type: 'button', onclick: () => saveOne(outs[0]) }, icon('download'), tool.downloadLabel || 'Download'));
     }
+    if (gate && res.paidFile) cta.append(h('button', { class: 'btn btn-primary', type: 'button', onclick: () => gate.pay([res.paidFile], [0], zipBase) }, icon('download'), tool.downloadLabel || 'Download'));
     cta.append(h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { urls.forEach(u => URL.revokeObjectURL(u)); if (res.cleanup) res.cleanup(); reset(); } }, res.again || 'Start over'));
-    const fallback = !multi && outs.length && !res.noDownload && outs[0].blob.type ? h('p', { class: 'muted', style: 'font-size:13.5px;margin-top:14px' }, 'Download did not start? ', h('a', { href: mkUrl(outs[0]), target: '_blank', rel: 'noopener' }, 'Open the file in a new tab')) : null;
+    const fallback = !gate && !multi && outs.length && !res.noDownload && outs[0].blob.type ? h('p', { class: 'muted', style: 'font-size:13.5px;margin-top:14px' }, 'Download did not start? ', h('a', { href: mkUrl(outs[0]), target: '_blank', rel: 'noopener' }, 'Open the file in a new tab')) : null;
     const statsEl = res.stats && res.stats.length ? h('dl', { class: 'stats res-stats' }, res.stats.map(x => h('div', { class: 'stat' }, h('dt', {}, x.label), h('dd', {}, String(x.value), x.hint ? h('span', { class: 'sh' }, x.hint) : null)))) : null;
     const done = h('section', { class: 'card done', 'aria-labelledby': 'doneH', tabindex: '-1' },
       h('div', { class: 'ok' }, icon('check')),

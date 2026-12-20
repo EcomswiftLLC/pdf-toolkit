@@ -49,7 +49,7 @@ function buildForms() {
   return forms;
 }
 
-export function mountGenerator(container, { start = 'url' } = {}) {
+export function mountGenerator(container, { start = 'url', gate = null } = {}) {
   const forms = buildForms();
   const gid = uid('qrg');
   let type = ORDER.includes(start) ? start : 'url';
@@ -138,7 +138,7 @@ export function mountGenerator(container, { start = 'url' } = {}) {
   design.classList.add('qr-p-design');
 
   // ---- preview ----
-  const canvas = h('canvas', { class: 'qr-canvas', role: 'img', 'aria-label': 'Preview of your QR code. Scan it with your phone to test it.', hidden: true });
+  const canvas = h('canvas', { class: gate ? 'qr-canvas es-locked' : 'qr-canvas', role: 'img', 'aria-label': 'Preview of your QR code. Scan it with your phone to test it.', hidden: true });
   const holder = h('div', { class: 'qr-holder' }, icon('qr'), h('p', { class: 'qr-holder-t' }));
   const stage = h('div', { class: 'qr-stage' }, canvas, holder);
   const state = h('p', { class: 'qr-state', 'aria-live': 'polite' });
@@ -147,7 +147,8 @@ export function mountGenerator(container, { start = 'url' } = {}) {
   const mkBtn = (cls, ic, label) => h('button', { type: 'button', class: cls, 'aria-disabled': 'true' }, icon(ic, cls.includes('sm') ? 'sm' : ''), label);
   const bPng = mkBtn('btn btn-primary', 'download', 'Download PNG');
   const bSvg = mkBtn('btn btn-quiet', 'download', 'Download SVG');
-  const canCopy = !!(navigator.clipboard && window.ClipboardItem && navigator.clipboard.write);
+  // paid tool: the image is saved through checkout, so there is no copy-to-clipboard shortcut
+  const canCopy = !gate && !!(navigator.clipboard && window.ClipboardItem && navigator.clipboard.write);
   const bCopy = canCopy ? mkBtn('btn btn-quiet', 'copy', 'Copy image') : null;
   const actions = h('div', { class: 'qr-actions' }, bPng, bSvg, bCopy);
   const fine = h('p', { class: 'lt-note qr-fine' }, 'This is a static code. The content is stored in the code itself, so it never expires, is never tracked and does not pass through our servers.');
@@ -232,12 +233,24 @@ export function mountGenerator(container, { start = 'url' } = {}) {
     if (!gateOpen()) { announce('This code may not scan. Tick the box under the warning to download anyway.'); const cb = warns.querySelector('input[type=checkbox]'); if (cb) cb.focus(); return false; }
     return true;
   }
+  // One QR code is one paid item: paying once unlocks both its PNG and its SVG.
+  let pack = null, packKey = '';
+  async function buy(which) {
+    const svg = toSvg(model, sizeR.get()), key = name('') + svg;
+    if (key !== packKey) {
+      pack = [{ name: name('png'), blob: await toPngBlob(model, sizeR.get()) }, { name: name('svg'), blob: new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }) }];
+      packKey = key;
+    }
+    await gate.pay(pack, [which], 'qr-code', { bundle: true });
+  }
   bPng.addEventListener('click', async () => {
     if (!guard()) return;
+    if (gate) { try { await buy(0); } catch (e) { announce('Could not create the PNG. Try a smaller size.'); } return; }
     try { saveBlob(await toPngBlob(model, sizeR.get()), name('png')); emit('download', { count: 1 }); announce('PNG downloaded.'); } catch (e) { announce('Could not create the PNG. Try a smaller size.'); }
   });
   bSvg.addEventListener('click', () => {
     if (!guard()) return;
+    if (gate) { buy(1).catch(() => announce('Could not create the SVG.')); return; }
     saveBlob(new Blob([toSvg(model, sizeR.get())], { type: 'image/svg+xml;charset=utf-8' }), name('svg')); emit('download', { count: 1 }); announce('SVG downloaded.');
   });
   if (bCopy) bCopy.addEventListener('click', async () => {

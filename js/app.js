@@ -3,6 +3,7 @@
 import { h, icon, emit, $, setHost } from './core.js';
 import { TOOLS, SOON, CATEGORIES } from './tools.js';
 import { mountTool } from './flow.js';
+import { createFileGate, isPaidTool } from './filegate.js';
 import { KITS, KIT_TOOLS } from './registry.js';
 
 export function run(opts) {
@@ -112,8 +113,9 @@ function toolPage(t) {
 let cleanup = null;
 function mountLive(root, t) {
   if (cleanup) { try { cleanup(); } catch (e) { /* ignore */ } cleanup = null; }
-  const box = h('div', { class: 'live-tool', 'data-tool': t.id }); root.replaceChildren(box);
-  try { cleanup = t.mount(box, { embed, native, tool: t }) || null; }
+  const box = h('div', { class: 'live-tool', 'data-tool': t.id }), payBox = h('div', { class: 'es-pay' }); root.replaceChildren(payBox, box);
+  const gate = isPaidTool(t.slug || t.id) ? createFileGate(payBox, t) : null;
+  try { cleanup = t.mount(box, { embed, native, tool: t, gate }) || null; }
   catch (e) { console.error(e); box.replaceChildren(h('div', { class: 'alert err', role: 'alert' }, icon('alert'), 'This tool could not start. Refresh the page and try again.')); }
 }
 

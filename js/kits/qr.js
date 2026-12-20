@@ -16,7 +16,7 @@ const SHARED_COMMERCIAL = ['Can I use the codes commercially?', 'Yes. Codes you 
 const SHARED_PRINT = ['How big should I print it?', 'As a rule of thumb, make the code at least 2 cm (about 0.8 in) wide for scanning at arm\'s length, and add about 1 cm of width for every 10 cm of scanning distance. A code with more content has smaller squares, so print it larger. Always print a test copy and scan it with a few different phones before you print a whole batch.'];
 const SCAN_ADVICE = ['How do I make sure the code scans?', 'Use a dark code on a light background with strong contrast. Keep the empty border around the code at 4 squares or more, avoid light-on-dark inverted colors, and keep the content short. The tool warns you about weak contrast, an inverted color scheme or a narrow border, and holds back the download until you confirm. Whatever the preview says, test the finished code on a phone before you print it.'];
 
-const gen = (start) => ({ mount(container, ctx) { return mountGenerator(container, { start }); } });
+const gen = (start) => ({ mount(container, ctx) { return mountGenerator(container, { start, gate: ctx && ctx.gate }); } });
 
 export const QR_TOOLS = [
   {

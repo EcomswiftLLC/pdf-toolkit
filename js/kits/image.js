@@ -6,7 +6,7 @@ import {
   readMeta, stripJpeg, stripPng, stripWebp, outName, uniqueNamer, dims, yieldUI,
 } from './image-lib.js';
 import { cropPanel, ASPECTS } from './image-crop.js';
-import { rotatePanel, base64Panel } from './image-views.js';
+import { rotatePanel, base64Panel, base64File } from './image-views.js';
 import { SEO } from './image-seo.js';
 
 // ---------------------------------------------------------------------------------------------- icons
@@ -442,7 +442,9 @@ const BASE64 = {
     const f = files[0]; progress(0.3, 'Reading…');
     const u8 = new Uint8Array(await f.file.arrayBuffer()); progress(0.7, 'Encoding…');
     const b64 = toBase64(u8);
-    return { title: 'Your Base64 code is ready', outputs: [], noDownload: true, again: 'Choose another image', panel: base64Panel({ name: f.name, mime: MIME_OF[f.type] || 'application/octet-stream', b64, bytes: f.size }) };
+    return { title: 'Your Base64 code is ready', outputs: [], noDownload: true, again: 'Choose another image',
+      paidFile: base64File({ name: f.name, mime: MIME_OF[f.type] || 'application/octet-stream', b64 }),
+      panel: base64Panel({ name: f.name, mime: MIME_OF[f.type] || 'application/octet-stream', b64, bytes: f.size, locked: true }) };
   },
   seo: SEO['image-to-base64'],
 };
