@@ -1,0 +1,26 @@
+{
+  "slug": "profit-report-generator",
+  "name": "Profit Report Generator",
+  "blurb": "Turn Shopify, Etsy, Amazon and PayPal exports into a profit report",
+  "keywords": "profit report generator shopify etsy amazon paypal net profit margin cogs fees break even roas ecommerce p&l calculator csv",
+  "seoTitle": "Profit Report Generator for Shopify, Etsy and Amazon",
+  "metaDescription": "Profit report generator for online sellers: upload Shopify, Etsy, Amazon or PayPal CSV exports, add costs and see net profit, margin and ROAS.",
+  "h1": "Profit report generator for online sellers",
+  "intro": "Upload your sales exports, add product costs, ad spend and fixed expenses, and see what you actually kept. The export is a PDF report with charts plus CSV files by month, product, channel and country.",
+  "steps": [
+    "Add your CSV exports from Shopify, Shopify Payments, PayPal, Etsy or Amazon, or any sales CSV, and check the column matching.",
+    "Enter product costs or import a cost CSV, then add shipping, ad spend and fixed expenses.",
+    "Check the headline profit and top products, then export the full report."
+  ],
+  "faq": [
+    ["Which files can I upload?", "Shopify orders, Shopify Payments transactions and payout summaries, PayPal activity, Etsy payment account, Etsy orders and order items, Amazon date range transaction reports, and any other CSV where you choose the columns yourself."],
+    ["Will a sale be counted twice if it is in my orders and payments files?", "When an orders file and a payment file cover the same sale, sales come from the orders file and the payment file adds its fees and refunds. Payment rows that match no order are reported, and you choose whether to count them as extra sales."],
+    ["What happens if my files use different currencies?", "Different currencies are never added together. You pick a report currency and type your own exchange rate for the others; anything without a rate is listed separately."],
+    ["How is net profit worked out?", "Sales without tax, minus refunds, product cost, platform and payment fees, shipping, advertising, adjustments and fixed expenses."],
+    ["What is break-even ROAS?", "It is net sales divided by profit before ads and fixed expenses. Advertising that earns less than this for each unit of spend loses money on average."],
+    ["Are my sales files uploaded to a server?", "No. The files are read and the report is built in your browser. A copy is kept on this device so it is still there when you come back, and Clear everything removes it."],
+    ["How much does the report cost?", "Exporting is a one-time $9 payment at checkout for each report, with no subscription or account."],
+    ["Can I use the report for my tax return?", "It is a management summary built from the files and costs you enter, not an accounting statement or tax return. Ask your accountant and check the current official rules for your country."]
+  ],
+  "related": ["chargeback-evidence-builder", "invoice-generator", "shipping-label-converter"]
+}

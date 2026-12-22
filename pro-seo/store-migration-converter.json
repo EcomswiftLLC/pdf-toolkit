@@ -1,0 +1,54 @@
+{
+ "slug": "store-migration-converter",
+ "name": "Store Migration Converter",
+ "blurb": "Turn WooCommerce, Etsy, Wix and more exports into Shopify import files",
+ "keywords": "shopify migration woocommerce etsy bigcommerce squarespace magento wix csv import converter redirects customers products",
+ "seoTitle": "Shopify Migration CSV Converter: Woo, Etsy, Wix and More",
+ "metaDescription": "Shopify migration CSV converter for WooCommerce, Etsy, BigCommerce, Squarespace, Magento and Wix: products, customers, redirects and a report.",
+ "h1": "Shopify migration CSV converter",
+ "intro": "Upload the CSV exports from your current store and get Shopify product and customer import files, URL redirects, a collection list and a migration report. The files are converted in your browser.",
+ "steps": [
+  "Choose your current platform and add its product export, plus customer and order exports if you have them.",
+  "Review the counts, the problems found and the first rows, then adjust prices, weights, paths and other settings.",
+  "Export the store pack and import the files in your Shopify admin, following the checklist in the report."
+ ],
+ "faq": [
+  [
+   "Which platforms can I convert from?",
+   "WooCommerce, Etsy, BigCommerce, Squarespace, Magento 2 and Wix, plus any other product CSV by matching its columns yourself."
+  ],
+  [
+   "What is in the export?",
+   "One zip with Shopify product and customer CSV files, a URL redirect CSV, a collection list, an order history CSV, a list of problems and a PDF report with a go-live checklist. Files are included when your data contains something for them."
+  ],
+  [
+   "Are variations and options kept?",
+   "Yes. Variations become Shopify variants. Shopify allows three options per product, so extra options are joined into the third and listed for you to review."
+  ],
+  [
+   "Can it import my old orders into Shopify?",
+   "No. Shopify does not import orders from a CSV. You get an order history file and a monthly summary to keep, and order counts can be added to customer notes."
+  ],
+  [
+   "Do customer passwords move across?",
+   "No. Passwords cannot be moved between platforms, so customers need to activate a new account."
+  ],
+  [
+   "How large a store can it handle?",
+   "Each file can be up to 80 MB and you can add several. Large product and customer files are split into parts for Shopify's upload limit."
+  ],
+  [
+   "Is my data uploaded anywhere?",
+   "No. The conversion runs in your browser and a copy of your files is kept only on your device so they are still there when you return."
+  ],
+  [
+   "How much does it cost?",
+   "Exporting is a one-time $19 payment at checkout for each store pack, with no subscription or account."
+  ]
+ ],
+ "related": [
+  "product-catalog-maker",
+  "profit-report-generator",
+  "gpsr-label-generator"
+ ]
+}

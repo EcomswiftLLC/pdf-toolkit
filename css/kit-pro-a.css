@@ -1,0 +1,100 @@
+/* Pro tools A: shipping label converter and packaging box template maker. Prefix .pra- */
+.pra-start{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pra-labels .alerts:not(:empty){margin:0}
+.pra-labels>.bz-form>.bz-sum:empty,.pra-labels .alerts:empty{display:none}
+.pra-labels .bz-side{align-self:start}
+@media (min-width:901px){.pra-labels .bz-side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+
+/* crop bench: a cutting mat */
+.pra-bench{padding:22px;border-radius:16px;background-color:#1D2A33;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:20px 20px}
+.pra-sheet{position:relative;width:100%;margin:0 auto;background:#fff;user-select:none;box-shadow:0 18px 34px -18px rgba(0,0,0,.8)}
+.pra-sheet canvas{display:block;width:100%;height:100%;pointer-events:none}
+.pra-box{position:absolute;border:2px dashed #5A6585;background:rgba(90,101,133,.08);cursor:pointer;touch-action:none}
+.pra-box.on{border:2px solid #E8490F;background:rgba(232,73,15,.07);box-shadow:0 0 0 2000px rgba(19,26,54,.28);cursor:move;z-index:2}
+.pra-box.off{border-style:dotted}
+.pra-sheet{overflow:hidden}
+.pra-tag{position:absolute;left:-2px;top:-2px;min-width:20px;padding:0 6px;background:#5A6585;color:#fff;font:700 12px/20px var(--font);text-align:center;pointer-events:none}
+.pra-box.on .pra-tag{background:#B83A0C}
+.pra-h{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);touch-action:none}
+.pra-h::after{content:"";position:absolute;left:16px;top:16px;width:12px;height:12px;background:#fff;border:2px solid #E8490F;border-radius:3px}
+.pra-nw{left:0;top:0;cursor:nwse-resize}.pra-n{left:50%;top:0;cursor:ns-resize}.pra-ne{left:100%;top:0;cursor:nesw-resize}.pra-e{left:100%;top:50%;cursor:ew-resize}
+.pra-se{left:100%;top:100%;cursor:nwse-resize}.pra-s{left:50%;top:100%;cursor:ns-resize}.pra-sw{left:0;top:100%;cursor:nesw-resize}.pra-w{left:0;top:50%;cursor:ew-resize}
+.pra-nav{display:flex;align-items:center;gap:10px}
+.pra-pageof{flex:1;min-width:0;text-align:center;color:var(--slate);font-size:13.5px;overflow-wrap:anywhere}
+.pra-tools,.pra-bulk{display:flex;flex-wrap:wrap;gap:8px}
+.pra-tool{min-height:44px}
+.pra-ic{width:44px;height:44px;min-height:44px;padding:0;flex:none}
+.pra-ic[disabled]{opacity:.35;cursor:default;transform:none}
+.pra-exact summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:14.5px}
+.pra-exact .field{min-width:0}
+.pra-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pra-four .err-t:empty{display:none}
+
+/* print order */
+.pra-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:430px;overflow:auto}
+.pra-row{display:grid;grid-template-columns:44px 52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.pra-row.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.pra-row.off{background:#F4F5F9}
+.pra-row.off .pra-th{opacity:.45}
+.pra-ck{display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.pra-ck input{width:20px;height:20px;accent-color:var(--blue)}
+.pra-th{display:grid;place-items:center;width:52px;height:68px;padding:3px;border:1px solid var(--line-d);border-radius:6px;background:#fff;cursor:pointer}
+.pra-th canvas{max-width:100%;max-height:100%}
+.pra-meta{display:grid;min-width:0;font-size:12.5px;line-height:1.4;color:var(--slate)}
+.pra-meta strong{color:var(--navy);font-size:14px}
+.pra-meta>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pra-meta .pra-note{color:#8A5A00;white-space:normal}
+.pra-acts{display:flex;gap:4px}
+
+/* result: a label coming off the roll */
+.pra-roll{min-height:400px;align-content:center;background:#E9EBF2;background-image:radial-gradient(120% 90% at 50% 0,#F6F7FB,#DDE0EA)}
+.pra-roll .pra-label{max-height:360px;border-radius:8px;box-shadow:0 0 0 1px #C9CEDD,0 20px 30px -20px rgba(19,26,54,.55)}
+.pra-roll .bz-holder{color:var(--slate)}
+
+@media (max-width:560px){
+.pra-row{grid-template-columns:44px 52px minmax(0,1fr)}
+.pra-acts{grid-column:1/-1;justify-content:flex-end}
+.pra-four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pra-bench{padding:14px}
+.pra-tools .pra-tool{flex:1 1 130px}
+}
+.pra-labels .help{color:var(--slate);font-size:13.5px}
+
+/* ---------- box maker: a drafting board ---------- */
+.pra-boxes .help{color:var(--slate);font-size:13.5px}
+.pra-boxes>.bz-side{position:static}
+.pra-styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}
+.pra-style{display:grid;gap:6px;justify-items:center;padding:12px 8px 10px;border:1px solid var(--line-d);border-radius:14px;background:#fff;color:var(--navy);font:500 13.5px/1.3 var(--font);cursor:pointer;text-align:center}
+.pra-style canvas{width:112px;height:84px;max-width:100%;object-fit:contain}
+.pra-style[aria-pressed="true"]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:#F5F7FF}
+.pra-board{display:grid;place-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background-color:#F4F6FA;background-image:linear-gradient(#E3E7F0 1px,transparent 1px),linear-gradient(90deg,#E3E7F0 1px,transparent 1px);background-size:18px 18px}
+.pra-board .pra-flat{max-width:100%;max-height:520px;box-shadow:none;background:transparent}
+.pra-3d{display:block;width:100%;height:auto;border-radius:14px;background:radial-gradient(130% 100% at 50% 0,#3A4672,#141B38 72%);touch-action:none;cursor:grab}
+.pra-3d:active{cursor:grabbing}
+.pra-foldrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pra-foldrow label{font-weight:600;font-size:14.5px}
+.pra-foldrow .rg{flex:1 1 100px;min-width:0;min-height:44px}
+.pra-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:0;padding:0;list-style:none;font-size:13px;color:var(--slate)}
+.pra-legend li{display:flex;align-items:center;gap:6px}
+.pra-legend li::before{content:"";width:20px;height:0;border-top:2px solid #E6007E}
+.pra-legend .pra-k-crease::before{border-top:2px dashed #0077C8}
+.pra-legend .pra-k-safe::before{border-top:2px dotted #1E8E4A}
+.pra-legend .pra-k-bleed::before{height:12px;width:20px;border:0;background:#FBE3EF}
+.pra-need{display:grid;gap:8px;margin:0}
+.pra-need:empty{display:none}
+.pra-need span{display:grid;text-align:center;color:var(--slate);font-size:13.5px}
+.pra-need strong{color:var(--navy);font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pra-fits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none;text-align:center}
+.pra-fits:empty{display:none}
+.pra-fits li{display:grid;padding:8px 4px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.35}
+.pra-fits li span{color:var(--slate);font-size:12px}
+.pra-fits li.ok{background:var(--teal-t);border-color:#BFE3DA}
+.pra-fits li.ok span{color:var(--teal);font-weight:600}
+.pra-fits li.on{box-shadow:inset 0 0 0 2px var(--navy)}
+.pra-spec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;margin:0;font-size:13.5px}
+.pra-spec dt{color:var(--slate)}
+.pra-spec dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.pra-boxes .alerts:empty{display:none}
+.pra-boxes .alerts{margin:0}
+@media (max-width:560px){.pra-fits{grid-template-columns:repeat(2,minmax(0,1fr))}.pra-styles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pra-labels .seg span,.pra-boxes .seg span,.pra-labels .btn-text{min-height:44px}

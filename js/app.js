@@ -40,7 +40,7 @@ function hubAllKits() {
   $('#head').replaceChildren(h('h1', {}, 'Free online tools'), h('p', { class: 'lede' }, 'Check any website or store, merge PDFs, compress images, make QR codes, clean up text and run quick calculations. Files stay in your browser and there is no sign-up.'));
   let cat = 'All', term = '';
   // The PDF tools are not part of KITS (the PDF-only bundle has no kits), so the hub adds them here.
-  const first = ['business', 'shopify', 'design'];
+  const first = ['pro', 'business', 'shopify', 'design'];
   const ALL = [...first.map(id => KITS.find(k => k.id === id)).filter(Boolean), { id: 'pdf', label: 'PDF', title: 'PDF tools', tools: TOOLS }, ...KITS.filter(k => !first.includes(k.id))];
   try { const k = new URLSearchParams(location.search).get('kit'); const f = ALL.find(x => x.id === k); if (f) cat = f.label; } catch (e) { /* optional */ }
   const count = ALL.reduce((n, k) => n + k.tools.length, 0);
@@ -56,8 +56,8 @@ function hubAllKits() {
     for (const k of ALL) {
       if (cat !== 'All' && k.label !== cat) continue;
       const list = k.tools.filter(match); if (!list.length) continue; total += list.length;
-      sections.append(h('section', { class: 'h-sec' + (k.id === 'business' ? ' h-new' : '') },
-        h('div', { class: 'h-sec-h' }, h('h2', {}, k.title), h('span', {}, k.id === 'business' ? 'New' : `${list.length} ${list.length === 1 ? 'tool' : 'tools'}`)),
+      sections.append(h('section', { class: 'h-sec' + (k.id === 'pro' ? ' h-new' : '') },
+        h('div', { class: 'h-sec-h' }, h('h2', {}, k.title), h('span', {}, k.id === 'pro' ? 'New' : `${list.length} ${list.length === 1 ? 'tool' : 'tools'}`)),
         h('ul', { class: 'h-list' }, list.map(tile))));
     }
     if (!total) { sections.append(h('p', { class: 'empty' }, `No tools match "${term}". Try a different word, such as invoice, compress or QR.`)); $('#live').textContent = 'No tools match your search.'; return; }
@@ -107,7 +107,7 @@ function toolPage(t) {
     h('h1', {}, t.name), h('p', { class: 'lede' }, t.blurb));
   if (live) mountLive($('#main'), t); else mountTool($('#main'), t, { embed });
   // Website, Shopify and WordPress tools carry no trust strip under the tool (owner order 12-17).
-  if (['website', 'shopify', 'wordpress', 'design', 'business'].includes(t.kit)) $('#trust').replaceChildren(); else $('#trust').replaceChildren(trust(!!t.kit, t.trust));
+  if (['website', 'shopify', 'wordpress', 'design', 'business', 'pro'].includes(t.kit)) $('#trust').replaceChildren(); else $('#trust').replaceChildren(trust(!!t.kit, t.trust));
   if (!embed) {
     const rel = t.kit ? KIT_TOOLS.filter(x => x !== t && x.kit === t.kit).slice(0, 4) : TOOLS.filter(x => x !== t && (x.category === t.category || ['merge', 'compress', 'split'].includes(x.id))).slice(0, 4);
     $('#related').replaceChildren(h('section', { class: 'related' }, h('h2', {}, t.kit ? 'More free tools' : 'More PDF tools'), h('ul', { class: 'tgrid', style: 'margin-top:12px' }, rel.map(x => card(x)))));

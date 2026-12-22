@@ -1,0 +1,26 @@
+{
+  "slug": "chargeback-evidence-builder",
+  "name": "Chargeback Evidence Builder",
+  "blurb": "Guided dispute evidence pack with rebuttal letter, exhibits and contents",
+  "keywords": "chargeback evidence builder dispute response rebuttal letter shopify payments paypal stripe item not received fraud representment",
+  "seoTitle": "Chargeback Evidence Builder and Rebuttal Letter PDF",
+  "metaDescription": "Chargeback evidence builder for Shopify Payments, PayPal and Stripe sellers: guided checklist, rebuttal letter, numbered exhibits and a single PDF.",
+  "h1": "Chargeback evidence builder for online sellers",
+  "intro": "Choose your processor and dispute reason, then follow a checklist of the evidence that matters for it. Your details, messages, policies, screenshots and PDFs become one numbered PDF with a drafted rebuttal letter and a short summary to paste.",
+  "steps": [
+    "Choose the processor and dispute reason, and enter the amount and response deadline.",
+    "Work through the checklist, add order, payment and delivery details, and attach screenshots or PDFs.",
+    "Edit the drafted letter, then export the evidence pack and send it through your processor."
+  ],
+  "faq": [
+    ["Which dispute reasons are covered?", "Fraudulent or unauthorised, item not received, not as described or defective, duplicate charge, refund or credit not processed, and subscription cancelled."],
+    ["Will this win my dispute?", "No tool can tell you that. The card issuer and processor decide the outcome. The strength meter only shows how complete your evidence is."],
+    ["What is in the exported PDF?", "A cover with contents and page numbers, your response letter, a short summary with selectable text, and numbered exhibits including your screenshots and PDF pages."],
+    ["Does it submit the response for me?", "No. You upload the PDF or paste the summary on your processor's dispute page. Check its current file size, page and character limits first."],
+    ["Should I enter card numbers?", "No. Only the last 4 digits. Entries that look like a full card number are removed, and PDFs containing one are refused. Images are not scanned, so cover card numbers before adding them."],
+    ["Is my customer data uploaded anywhere?", "No. The pack is built in your browser. Your entries and files stay on this device until you choose Clear everything."],
+    ["How much does an evidence pack cost?", "Exporting is a one-time $4.99 payment at checkout for each pack, with no subscription or account."],
+    ["Can I edit the rebuttal letter?", "Yes. It is drafted only from what you entered, updates as you type, and once you edit it your wording is kept until you ask for a new draft."]
+  ],
+  "related": ["profit-report-generator", "invoice-generator", "packing-slip-generator"]
+}

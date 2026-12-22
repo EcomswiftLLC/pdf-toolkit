@@ -1,0 +1,54 @@
+{
+ "slug": "product-catalog-maker",
+ "name": "Product Catalog Maker",
+ "blurb": "Wholesale line sheets and retail catalogs as a designed PDF, from your CSV",
+ "keywords": "line sheet maker wholesale catalog product catalogue pdf shopify csv lookbook order form price list retail",
+ "seoTitle": "Line Sheet Maker and Product Catalog PDF from Shopify CSV",
+ "metaDescription": "Line sheet maker that turns a Shopify or any product CSV into a wholesale or retail catalog PDF with cover, contents and a fillable order form.",
+ "h1": "Line sheet and product catalog maker",
+ "intro": "Build a wholesale line sheet or retail catalog from a Shopify export, another CSV or products you type in. Choose a layout, add your brand and export one designed PDF.",
+ "steps": [
+  "Upload your product CSV or type your products, then add pictures named after the SKU or handle.",
+  "Choose a layout, brand color, cover, wholesale pricing and the pages you want.",
+  "Check the reduced preview of the cover and first product page, then export the PDF."
+ ],
+ "faq": [
+  [
+   "Does a Shopify product export work?",
+   "Yes. Both the current and classic Shopify column names are recognised. For other CSV files you can match the columns yourself."
+  ],
+  [
+   "Which layouts are there?",
+   "A 2 by 3 grid, a 3 by 3 grid, a line sheet with SKU, wholesale price, RRP and minimum order quantity, and one product per page."
+  ],
+  [
+   "How is the wholesale price set?",
+   "Either as a percentage off your retail price, with optional rounding, or from a wholesale price column in your file."
+  ],
+  [
+   "How are pictures matched to products?",
+   "By file name. Name each picture after the SKU or handle, and add -2 or -3 for extra views. Image links in the CSV can also be used when the image host allows it."
+  ],
+  [
+   "Can buyers fill in the order form?",
+   "Yes. The quantity, line total and buyer detail boxes are PDF form fields that can be typed into. Totals are not calculated automatically."
+  ],
+  [
+   "Which paper sizes and currencies are supported?",
+   "A4 and US Letter, with a list of common currencies."
+  ],
+  [
+   "Are my products uploaded anywhere?",
+   "No. The catalog is built in your browser. Only if you tick image links does your browser request those pictures from their host."
+  ],
+  [
+   "How much does it cost?",
+   "Exporting is a one-time $7.99 payment at checkout for each catalog PDF, with no subscription or account."
+  ]
+ ],
+ "related": [
+  "store-migration-converter",
+  "invoice-generator",
+  "barcode-generator"
+ ]
+}

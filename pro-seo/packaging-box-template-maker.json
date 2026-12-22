@@ -1,0 +1,54 @@
+{
+ "slug": "packaging-box-template-maker",
+ "name": "Packaging Box Template Maker",
+ "blurb": "Enter inner sizes and get a box dieline in PDF, SVG and DXF with 3D preview.",
+ "keywords": "box template maker dieline generator packaging tuck end mailer box sleeve tray lid svg dxf pdf cardboard carton custom size",
+ "seoTitle": "Box Template Maker: Custom Dieline in PDF, SVG and DXF",
+ "metaDescription": "Box template maker for custom dielines: enter inner size and thickness, preview the fold in 3D, then export PDF, SVG and DXF for printing or cutting.",
+ "h1": "Box Template Maker and Dieline Generator",
+ "intro": "Type the inside length, width and height of your box, pick a style and material thickness, and watch the dieline fold in 3D. Export vector files with cut lines, fold lines, bleed and safe zone on separate layers.",
+ "steps": [
+  "Choose a tuck end carton, mailer box, sleeve, or tray with lid.",
+  "Enter the inside size, material thickness and print paper.",
+  "Export the zip, print at 100%, and cut and fold a plain test copy."
+ ],
+ "faq": [
+  [
+   "Which box styles are included?",
+   "Straight tuck end, reverse tuck end, self-locking mailer box, sleeve with optional thumb cut, and a two-piece tray with lid."
+  ],
+  [
+   "Are the sizes inside or outside?",
+   "You enter the inside size. The tool adds allowance for the material thickness to each panel."
+  ],
+  [
+   "What files do I get?",
+   "A zip with a full-size vector PDF, a PDF laid out for your paper, an SVG and a DXF in millimetres."
+  ],
+  [
+   "What if the template is larger than my paper?",
+   "The printable PDF splits it into overlapping pages at 100% scale, with page positions and a 50 mm bar to check the scale."
+  ],
+  [
+   "How are cut and fold lines marked?",
+   "They are on separate layers in different colours, with solid cuts and dashed folds. The PDF names its spot colours CutContour and Crease."
+  ],
+  [
+   "Can I use millimetres or inches?",
+   "Yes, you can switch at any time. The DXF file is always in millimetres."
+  ],
+  [
+   "Is the dieline ready for production?",
+   "Material behaviour and cutting equipment vary, so make a test cut and confirm the file requirements with your printer before ordering a run."
+  ],
+  [
+   "How much does it cost?",
+   "Exporting is a one-time $4.99 payment at checkout for each template, with no subscription or account."
+  ]
+ ],
+ "related": [
+  "shipping-label-converter",
+  "barcode-generator",
+  "packing-slip-generator"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "amazon-main-image-checker",
+  "name": "Amazon Main Image Checker",
+  "blurb": "Score a product photo, see off-white areas and export a fixed main image.",
+  "keywords": "amazon main image checker pure white background 255 product photo fill 85 percent walmart ebay shopify image requirements fix resize 2000x2000",
+  "seoTitle": "Amazon Main Image Checker and White Background Fixer",
+  "metaDescription": "Amazon main image checker: test white background, product fill, size and sharpness in your browser, then export a fixed 2000 x 2000 JPG.",
+  "h1": "Amazon Main Image Checker",
+  "intro": "Drop in a product photo to get a score, see which background areas are not pure white and find out how to fix each problem. Then export a corrected square JPG, with your photo processed on your own device.",
+  "steps": [
+    "Add up to 20 product photos and pick Amazon, Walmart, eBay or Shopify.",
+    "Read the score and checks, and view the off-white map and before and after comparison.",
+    "Choose how to fix the background and product size, then export the fixed images."
+  ],
+  "faq": [
+    ["What does the checker look at?", "It checks pure white (255, 255, 255) background, how much of the frame the product fills, pixel size, square shape, file type and size, color mode, sharpness, cut-off edges and likely text, badges or borders."],
+    ["How is the white background measured?", "It reads the pixel values of the background, border and four corners, and paints off-white areas yellow, orange or pink so you can see where they are."],
+    ["Can it fix a gray or colored background?", "Yes. The Remove background option runs a model in your browser. It downloads about 46 MB once. Check the edges of the result, especially on fine or transparent details."],
+    ["Are my photos uploaded?", "No. The checks and fixes run in your browser on your own device."],
+    ["Does a high score mean Amazon will accept the image?", "No. The score reflects commonly published image rules. Text and badge detection and sharpness are estimates. Rules change and some categories differ, so check Amazon's current image requirements."],
+    ["Can it detect text on my image?", "It flags lines of separate shapes that look like lettering, separate badges or extra objects, and frame lines. Text printed across the product itself is not detected."],
+    ["What does the export contain?", "One sRGB JPG per photo, square, at 2000 px for Amazon, 2200 px for Walmart, 1600 px for eBay or 2048 px for Shopify. Several photos come as a zip."],
+    ["What does exporting cost?", "The check report is on screen. Exporting a fixed image is a one-time $1.99 payment per image at checkout, with no subscription or account."]
+  ],
+  "related": ["product-background-remover", "marketplace-photo-resizer", "product-catalog-maker"]
+}

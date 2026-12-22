@@ -1,0 +1,26 @@
+{
+  "slug": "gpsr-label-generator",
+  "name": "GPSR Label Generator",
+  "blurb": "Make GPSR product labels, print sheets and listing text in seven languages.",
+  "keywords": "gpsr label generator eu general product safety regulation 2023/988 manufacturer responsible person warning label template bulk csv avery thermal",
+  "seoTitle": "GPSR Label Generator for EU Product Safety Information",
+  "metaDescription": "GPSR label generator: add manufacturer, EU responsible person and warnings in 7 languages, then export print sheets, PNG labels and listing text.",
+  "h1": "GPSR Label Generator",
+  "intro": "Build product safety information labels for the EU General Product Safety Regulation (2023/988), one product at a time or in bulk from a CSV. It is a label maker, so check which rules apply to your product before you sell.",
+  "steps": [
+    "Enter the product identifiers, manufacturer and EU importer or responsible person, or load a CSV.",
+    "Pick label languages, warnings, pictograms, an optional QR link and a label size.",
+    "Review the preview and checklist, then export the label set and print at actual size."
+  ],
+  "faq": [
+    ["What goes on a GPSR label?", "Commonly: product name and type, batch or serial number, manufacturer name with postal and electronic address, an EU importer or responsible person when the manufacturer is outside the EU, and any warnings and safety information. The checklist tracks these."],
+    ["Does this label make my product compliant?", "No. It only lays out the information you enter. Safety assessment, technical documentation and product-specific laws are your responsibility, so check the current rules for your product."],
+    ["Which languages are included?", "Standard warning phrases are available in English, German, French, Italian, Spanish, Dutch and Polish. You can also type your own warnings, which are printed exactly as entered."],
+    ["Can I make labels for many products at once?", "Yes. Upload a CSV with one product per line, up to 100 products, with optional copies and extra warnings for each."],
+    ["Which label sizes and sheets work?", "Common thermal sizes, A6, 4 x 6 inch, custom sizes from 25 to 200 mm, several Avery templates, and automatic layouts on A4 or US Letter."],
+    ["Can I add the CE mark?", "Only if you confirm you are entitled to use it. CE is for products covered by EU rules that require it after the conformity steps are done."],
+    ["What is in the export?", "A zip with a print sheet PDF (when the size fits the paper), a one-label-per-page PDF, a PNG of each label and a text block for your online listing."],
+    ["What does exporting cost?", "Exporting is a one-time $4.99 payment per label set at checkout, with no subscription or account."]
+  ],
+  "related": ["shipping-label-converter", "barcode-generator", "packaging-box-template-maker"]
+}

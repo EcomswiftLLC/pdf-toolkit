@@ -1,0 +1,63 @@
+/* Pro seller tools: store migration converter and product catalog maker. Prefix .prd- */
+.prd-chips{display:flex;flex-wrap:wrap;gap:8px}
+.prd .bz-chip,.prd .btn-sm{min-height:44px}
+.prd .help{margin:0;color:var(--slate);font-size:13.5px}
+.prd .bz-drop{padding:20px 16px}
+.prd .bz-drop-t{font-size:17px}
+.prd-sample{justify-self:start}
+.prd-files{display:grid;gap:6px}
+.prd-files:empty{display:none}
+.prd-file{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 4px 0 10px;border:1px solid var(--line);border-radius:12px;background:#F8FAFF}
+.prd-tag{flex:none;padding:3px 9px;border-radius:999px;background:var(--blue-t);color:var(--blue-d);font-size:12px;font-weight:600}
+.prd-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.prd-file .iconbtn{flex:none;width:44px;height:44px}
+.prd-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.prd-checks .opt{margin:0}
+.prd-checks .lt-check label{font-weight:500;font-size:14px}
+.prd-checks .lt-check input{flex:none}
+.prd .bz-side{position:static}
+.prd-out{display:grid;gap:12px;min-width:0}
+.prd-out[aria-busy="true"]{opacity:.55}
+.prd-out h3{margin:6px 0 0;font-size:15px}
+.prd-out .bz-stage{min-height:220px}
+.prd-out .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.prd-out .stat{padding:10px}
+.prd-out .stat dt{font-size:12.5px}
+.prd-out .stat dd{font-size:21px}
+.prd-probs{display:grid;gap:6px}
+.prd-prob{border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 12px}
+.prd-prob summary{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;font-size:14px}
+.prd-code{flex:1;min-width:0;font-weight:600}
+.prd-sev{flex:none;width:104px;padding:3px 0;border-radius:999px;text-align:center;font-size:11.5px;font-weight:600;background:var(--blue-t);color:var(--blue-d)}
+.prd-prob.error .prd-sev{background:var(--err-t);color:var(--err)}
+.prd-prob.warn .prd-sev{background:var(--warn-t);color:var(--warn)}
+.prd-prob ul{margin:0 0 10px;padding-left:18px;font-size:13.5px;color:var(--slate);overflow-wrap:anywhere}
+.prd-prob li+li{margin-top:4px}
+.prd-prob>.help{padding-bottom:10px}
+.prd-out .dt td,.prd-out .dt th{text-align:left;font-size:13px}
+
+/* catalog */
+.prd-layouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.prd-color{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.prd-color input[type=color]{width:44px;height:44px;padding:2px;border:1px solid var(--line-d);border-radius:12px;background:#fff;cursor:pointer}
+.prd-color .bz-sw{width:44px;height:44px}
+.prd-man{display:grid;gap:10px}
+.prd-card{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#FAFBFF}
+.prd-card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;font-size:14px}
+.prd-card .iconbtn{width:44px;height:44px}
+.prd-card .err-t:empty,.prd .lt-field>.err-t:empty{display:none}
+.prd-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.prd-pages figure{margin:0;display:grid;gap:8px;justify-items:center;align-content:start;min-width:0}
+.prd-pages .bz-canvas{width:100%}
+.prd-pages figcaption{color:#C6CDEB;font-size:12.5px}
+.prd-cat .bz-stage{padding:16px}
+.prd-filebtn{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (max-width:560px){.prd-checks,.prd-layouts{grid-template-columns:minmax(0,1fr)}.prd-out .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.prd-sev{width:auto;padding:3px 8px}.prd-pages{grid-template-columns:minmax(0,1fr)}}
+.prd-out,.prd .bz-preview{grid-template-columns:minmax(0,1fr)}
+.prd-opt .bz-drop{align-content:start;gap:6px;padding:16px 12px}
+.prd-opt .bz-drop-ic{display:none}
+.prd-opt .bz-drop .btn{background:#fff;color:var(--navy);border-color:var(--line-d);box-shadow:none;padding:0 14px;font-size:14px}
+@media (min-width:901px){.prd.prd-cat .bz-side{position:sticky}}
+.prd .btn-text{min-height:44px}
+.prd .bz-preview .bz-sum{text-align:left}
+.prd button:focus-visible,.prd summary:focus-visible,.prd input[type=color]:focus-visible,.prd .tbl-wrap:focus-visible{outline:3px solid var(--blue);outline-offset:2px}

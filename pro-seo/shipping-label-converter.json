@@ -1,0 +1,54 @@
+{
+ "slug": "shipping-label-converter",
+ "name": "Shipping Label Converter",
+ "blurb": "Turn A4 and Letter shipping labels into 4x6 thermal labels, many files at once.",
+ "keywords": "shipping label converter 4x6 thermal label A4 Letter crop PDF amazon ebay etsy shopify printer resize bulk 2-up 4-up",
+ "seoTitle": "Shipping Label Converter: A4 and Letter PDF to 4x6 Thermal",
+ "metaDescription": "Shipping label converter for A4 and Letter PDFs: crop many labels to 4x6 thermal size in one batch, keep barcodes sharp, and reorder before you print.",
+ "h1": "Shipping Label Converter for 4x6 Thermal Printers",
+ "intro": "Add your A4 or Letter label PDFs and images, and the tool finds each label and lays it out one per thermal page. PDF labels are cropped as vectors, so barcodes are not turned into pictures, and your files stay on your device.",
+ "steps": [
+  "Add one or many label files, or load the sample to see it work.",
+  "Check the crop boxes, adjust any that need it, and set the label size, order and optional text.",
+  "Export one PDF and print it at actual size on your thermal printer."
+ ],
+ "faq": [
+  [
+   "Which files can I convert?",
+   "PDF, JPG, PNG and WebP. Up to 40 files and 400 pages in one batch. Password protected PDFs need to be printed to a new PDF first."
+  ],
+  [
+   "Which label sizes can I print?",
+   "4 x 6 inches, 4 x 4 inches, 100 x 150 mm and A6, with an adjustable margin of 0 to 6 mm."
+  ],
+  [
+   "Can it handle more than one label on a page?",
+   "Yes. It looks for labels automatically, and you can also choose fixed layouts for 2 or 4 labels per page, or draw and adjust the boxes yourself."
+  ],
+  [
+   "Will the barcodes stay sharp?",
+   "Labels from PDF files are cropped as vectors and are not converted to images. Labels you add as photos or screenshots are only as sharp as the original picture. Print a test label and scan it."
+  ],
+  [
+   "Does it skip packing slips and instructions?",
+   "Pages or areas with no barcode that look like packing slips, invoices or instructions are left out. Each one stays in the list so you can tick it back on."
+  ],
+  [
+   "Are my labels uploaded anywhere?",
+   "The labels are read and converted in your browser and are not sent to a server for conversion."
+  ],
+  [
+   "Will my carrier accept a resized label?",
+   "Carrier and marketplace rules differ and can change, so check the current rule of your carrier and test one label before a large run."
+  ],
+  [
+   "How much does it cost?",
+   "Exporting is a one-time $1.99 payment at checkout for each batch, one PDF, with no subscription or account."
+  ]
+ ],
+ "related": [
+  "packing-slip-generator",
+  "packaging-box-template-maker",
+  "barcode-generator"
+ ]
+}
