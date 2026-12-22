@@ -47,12 +47,12 @@ export function mountSignature(container, { slug, gate }) {
   const stage = h('div', { class: 'bz-mail' });
   const draw = debounce(() => {
     store.save(slug, s);
-    // drawn inside its own shadow root, not selectable, with a stamp across it
+    // drawn inside its own shadow root, not selectable
     const holder = h('div', { class: 'bz-sigholder', role: 'img', 'aria-label': `Preview of the signature for ${s.name || 'your name'}` });
     const root = holder.attachShadow({ mode: 'closed' });
     root.innerHTML = '<style>:host{display:block;user-select:none;-webkit-user-select:none;pointer-events:none;overflow:hidden}</style>' + signatureHtml(s);
     stage.replaceChildren(h('div', { class: 'bz-mail-h', 'aria-hidden': 'true' }, h('span', {}, 'To: customer@example.com'), h('span', {}, 'Subject: Your order')),
-      h('p', { class: 'bz-mail-b', 'aria-hidden': 'true' }, 'Hi Sam, thanks for your order. Speak soon.'), holder, h('div', { class: 'bz-stamp', 'aria-hidden': 'true' }, 'PREVIEW'));
+      h('p', { class: 'bz-mail-b', 'aria-hidden': 'true' }, 'Hi Sam, thanks for your order. Speak soon.'), holder);
   }, 120);
   const F = (key, label, o = {}) => { const f = field({ label, value: s[key], ...o }); f.input.addEventListener('input', () => { s[key] = f.get(); draw(); }); return f.el; };
   const swatches = h('div', { class: 'bz-swatches', role: 'group', 'aria-label': 'Accent color' }, ACCENTS.map(([c, name]) => {

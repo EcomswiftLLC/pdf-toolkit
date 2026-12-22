@@ -1,4 +1,4 @@
-// Shared parts of the Business tools: saved form state, watermarked preview, export through the paywall, small helpers.
+// Shared parts of the Business tools: saved form state, small preview, export through the paywall, small helpers.
 import { h, icon, saveBlob, announce } from '../core.js';
 
 export const store = {
@@ -34,18 +34,11 @@ export async function canvasesToPdf(pages, wPt, hPt) {
   return new Blob([await doc.save()], { type: 'application/pdf' });
 }
 
-// A small, stamped copy of the real output. The full-size file is never placed on the page.
+// A small copy of the real output. The full-size file is never placed on the page.
 export function previewOf(source, maxSide = 900) {
   const k = Math.min(1, maxSide / Math.max(source.width, source.height));
   const c = canvasOf(source.width * k, source.height * k), g = c.getContext('2d');
   g.imageSmoothingQuality = 'high'; g.drawImage(source, 0, 0, c.width, c.height);
-  g.save(); g.translate(c.width / 2, c.height / 2); g.rotate(-Math.PI / 7);
-  const size = Math.max(14, Math.round(Math.min(c.width, c.height) / 13));
-  g.font = `700 ${size}px "Schibsted Grotesk", system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillStyle = 'rgba(69,88,232,.17)';
-  const span = Math.hypot(c.width, c.height) / 2, stepX = size * 8, stepY = size * 4;
-  for (let y = -span; y <= span; y += stepY) for (let x = -span; x <= span; x += stepX) g.fillText('PREVIEW', x + ((y / stepY) % 2) * size * 3, y);
-  g.restore();
   c.className = 'bz-canvas'; c.setAttribute('role', 'img');
   return c;
 }

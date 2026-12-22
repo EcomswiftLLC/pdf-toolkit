@@ -51,6 +51,5 @@
 .bz-mail-h{display:grid;margin:0 -20px 16px;padding:12px 20px;border-bottom:1px solid var(--line);background:#F7F8FD;color:var(--slate);font-size:13px}
 .bz-mail-b{margin:0 0 18px;font:400 14px Arial,sans-serif;color:#3A415C}
 .bz-sigholder{overflow-x:auto}
-.bz-stamp{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:54px;letter-spacing:.12em;color:rgba(69,88,232,.14);transform:rotate(-24deg);pointer-events:none}
 @media (max-width:900px){.bz-grid{grid-template-columns:minmax(0,1fr)}.bz-side{position:static}}
 @media (max-width:560px){.bz-2,.bz-3{grid-template-columns:minmax(0,1fr)}.bz-item .bz-i-p{min-width:0}.bz-item{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.bz-i-d{grid-column:1/-1}.bz-presets{grid-template-columns:minmax(0,1fr)}}

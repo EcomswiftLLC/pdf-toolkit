@@ -141,7 +141,7 @@ export function mountInvoice(container, { slug, start, gate }) {
     pv.setAttribute('aria-label', `Preview of your ${type === 'slip' ? 'packing slip' : 'invoice'}, page ${pageNo + 1} of ${doc.pages.length}`);
     stage.replaceChildren(pv);
     pager.replaceChildren(...(doc.pages.length > 1 ? doc.pages.map((_, i) => h('button', { class: 'bz-chip', type: 'button', 'aria-pressed': String(i === pageNo), onclick: () => { pageNo = i; draw(); } }, `Page ${i + 1}`)) : []));
-    sum.textContent = type === 'slip' ? 'Packing slips show quantities, not prices.' : 'Total due: ' + moneyFn(s.currency)(totals(s).total);
+    sum.hidden = type !== 'slip'; sum.textContent = type === 'slip' ? 'Packing slips show quantities, not prices.' : '';
   }, 140);
 
   const bind = (ctl, key) => { const i = ctl.input || ctl.el.querySelector('input,select,textarea'); i.addEventListener('input', () => { s[key] = ctl.get(); draw(); }); i.addEventListener('change', () => { s[key] = ctl.get(); draw(); }); return ctl.el; };
