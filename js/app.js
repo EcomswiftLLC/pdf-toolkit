@@ -39,29 +39,35 @@ function hubAllKits() {
   if (!native) document.title = 'Free online tools';
   $('#head').replaceChildren(h('h1', {}, 'Free online tools'), h('p', { class: 'lede' }, 'Check any website or store, merge PDFs, compress images, make QR codes, clean up text and run quick calculations. Files stay in your browser and there is no sign-up.'));
   let cat = 'All', term = '';
-  // The PDF tools lead the list; they are not part of KITS (the PDF-only bundle has no kits), so the hub adds them here.
-  const ALL = [...KITS.filter(k => k.id === 'shopify'), ...KITS.filter(k => k.id === 'design'), { id: 'pdf', label: 'PDF', title: 'PDF tools', tools: TOOLS }, ...KITS.filter(k => k.id !== 'shopify' && k.id !== 'design')]; // the newest, most searched kit leads
+  // The PDF tools are not part of KITS (the PDF-only bundle has no kits), so the hub adds them here.
+  const first = ['business', 'shopify', 'design'];
+  const ALL = [...first.map(id => KITS.find(k => k.id === id)).filter(Boolean), { id: 'pdf', label: 'PDF', title: 'PDF tools', tools: TOOLS }, ...KITS.filter(k => !first.includes(k.id))];
   try { const k = new URLSearchParams(location.search).get('kit'); const f = ALL.find(x => x.id === k); if (f) cat = f.label; } catch (e) { /* optional */ }
-  const sections = h('div', {});
-  const input = h('input', { type: 'search', id: 'q', placeholder: 'Search tools', autocomplete: 'off', 'aria-label': 'Search tools' });
-  const cats = h('div', { class: 'cats', role: 'group', 'aria-label': 'Filter by category' });
+  const count = ALL.reduce((n, k) => n + k.tools.length, 0);
+  const tile = t => h('li', {}, h('a', { class: 'ht', href: t.external || href(t), ...(t.external ? { target: '_blank', rel: 'noopener' } : linkAttrs) },
+    h('span', { class: 'ht-i' }, icon(t.icon)), h('span', { class: 'ht-t' }, h('strong', {}, t.name), h('span', {}, t.blurb)), h('span', { class: 'ht-go', 'aria-hidden': 'true' }, icon('right', 'sm'))));
+  const sections = h('div', { class: 'h-main' });
+  const input = h('input', { type: 'search', id: 'q', placeholder: `Search ${count} tools, for example invoice or compress`, autocomplete: 'off', 'aria-label': 'Search tools' });
+  const cats = h('div', { class: 'h-cats', role: 'group', 'aria-label': 'Filter by category' });
+  const pick = c => { cat = c; cats.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.c === c))); draw(); };
   const draw = () => {
     const match = t => !term || (t.name + ' ' + t.blurb + ' ' + (t.keywords || '')).toLowerCase().includes(term);
     sections.replaceChildren(); let total = 0;
     for (const k of ALL) {
       if (cat !== 'All' && k.label !== cat) continue;
       const list = k.tools.filter(match); if (!list.length) continue; total += list.length;
-      sections.append(h('div', { class: 'kit-h' }, h('h2', {}, k.title), h('span', {}, `${list.length} ${list.length === 1 ? 'tool' : 'tools'}`)), h('ul', { class: 'tgrid' }, list.map(t => card(t))));
+      sections.append(h('section', { class: 'h-sec' + (k.id === 'business' ? ' h-new' : '') },
+        h('div', { class: 'h-sec-h' }, h('h2', {}, k.title), h('span', {}, k.id === 'business' ? 'New' : `${list.length} ${list.length === 1 ? 'tool' : 'tools'}`)),
+        h('ul', { class: 'h-list' }, list.map(tile))));
     }
-    if (!total) { sections.append(h('p', { class: 'empty' }, `No tools match "${term}". Try a different word, such as compress, QR or percentage.`)); $('#live').textContent = 'No tools match your search.'; return; }
+    if (!total) { sections.append(h('p', { class: 'empty' }, `No tools match "${term}". Try a different word, such as invoice, compress or QR.`)); $('#live').textContent = 'No tools match your search.'; return; }
     $('#live').textContent = `${total} ${total === 1 ? 'tool' : 'tools'} shown`;
   };
-  ['All', ...ALL.map(k => k.label)].forEach(c => {
-    const b = h('button', { class: 'btn btn-quiet btn-sm', type: 'button', 'aria-pressed': String(c === cat), onclick: () => { cat = c; cats.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); } }, c);
-    cats.append(b);
+  [{ label: 'All', n: count }, ...ALL.map(k => ({ label: k.label, n: k.tools.length }))].forEach(c => {
+    cats.append(h('button', { type: 'button', 'data-c': c.label, 'aria-pressed': String(c.label === cat), onclick: () => pick(c.label) }, h('span', {}, c.label === 'All' ? 'All tools' : c.label), h('em', {}, String(c.n))));
   });
-  input.addEventListener('input', () => { term = input.value.trim().toLowerCase(); draw(); });
-  $('#main').replaceChildren(h('div', { class: 'hub-top' }, h('div', { class: 'search' }, icon('search'), input), cats), sections);
+  input.addEventListener('input', () => { term = input.value.trim().toLowerCase(); if (term && cat !== 'All') pick('All'); else draw(); });
+  $('#main').replaceChildren(h('div', { class: 'h-search' }, icon('search'), input), h('div', { class: 'h-body' }, h('nav', { class: 'h-side', 'aria-label': 'Tool categories' }, cats), sections));
   $('#trust').replaceChildren(trust(true, 'Most tools run in your browser. The website checkers send only the web address you type.'));
   draw();
 }
@@ -101,7 +107,7 @@ function toolPage(t) {
     h('h1', {}, t.name), h('p', { class: 'lede' }, t.blurb));
   if (live) mountLive($('#main'), t); else mountTool($('#main'), t, { embed });
   // Website, Shopify and WordPress tools carry no trust strip under the tool (owner order 12-17).
-  if (['website', 'shopify', 'wordpress', 'design'].includes(t.kit)) $('#trust').replaceChildren(); else $('#trust').replaceChildren(trust(!!t.kit, t.trust));
+  if (['website', 'shopify', 'wordpress', 'design', 'business'].includes(t.kit)) $('#trust').replaceChildren(); else $('#trust').replaceChildren(trust(!!t.kit, t.trust));
   if (!embed) {
     const rel = t.kit ? KIT_TOOLS.filter(x => x !== t && x.kit === t.kit).slice(0, 4) : TOOLS.filter(x => x !== t && (x.category === t.category || ['merge', 'compress', 'split'].includes(x.id))).slice(0, 4);
     $('#related').replaceChildren(h('section', { class: 'related' }, h('h2', {}, t.kit ? 'More free tools' : 'More PDF tools'), h('ul', { class: 'tgrid', style: 'margin-top:12px' }, rel.map(x => card(x)))));

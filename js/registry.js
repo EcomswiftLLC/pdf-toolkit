@@ -7,9 +7,11 @@ import { MEDIA_TOOLS } from './kits/media.js';
 import { SHOPIFY_TOOLS, WEBSITE_TOOLS } from './kits/shopify.js';
 import { WORDPRESS_TOOLS } from './kits/wordpress.js';
 import { DESIGN_META } from './kits/studio/meta.js';
+import { OFFICE_TOOLS } from './kits/office.js';
 
 // label = the category chip and the data-cat value on cards
 export const KITS = [
+  { id: 'business', label: 'Business', title: 'Business tools', tools: OFFICE_TOOLS },
   { id: 'website', label: 'Website', title: 'Website tools', tools: WEBSITE_TOOLS },
   { id: 'shopify', label: 'Shopify', title: 'Shopify tools', tools: SHOPIFY_TOOLS },
   { id: 'wordpress', label: 'WordPress', title: 'WordPress tools', tools: WORDPRESS_TOOLS },

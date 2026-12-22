@@ -14,9 +14,10 @@ import K_MEDIA from '../css/kit-media.css';
 import K_SHOPIFY from '../css/kit-shopify.css';
 import K_SHOPIFY_CALC from '../css/kit-shopify-calc.css';
 import K_SHOPIFY_UI from '../css/kit-shopify-ui.css';
+import K_OFFICE from '../css/kit-office.css';
 import K_STUDIO from '../css/kit-studio.css';
 import K_STUDIO_TOOLS from '../css/kit-studio-tools.css';
-const KIT_CSS = [LIVE_CSS, K_IMAGE, K_TEXT, K_CALC, K_QR, K_MEDIA, K_SHOPIFY, K_SHOPIFY_CALC, K_SHOPIFY_UI, K_STUDIO, K_STUDIO_TOOLS].join(String.fromCharCode(10));
+const KIT_CSS = [LIVE_CSS, K_IMAGE, K_TEXT, K_CALC, K_QR, K_MEDIA, K_SHOPIFY, K_SHOPIFY_CALC, K_SHOPIFY_UI, K_STUDIO, K_STUDIO_TOOLS, K_OFFICE].join(String.fromCharCode(10));
 
 const BASE = new URL('../', import.meta.url).href;
 let cssPromise, libsPromise;

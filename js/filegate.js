@@ -11,6 +11,7 @@ export const PAID_TOOLS = new Set([
   'audio-trimmer', 'audio-converter', 'audio-speed-changer', 'audio-volume-booster', 'subtitle-extractor',
   'merge-pdf', 'split-pdf', 'extract-pdf-pages', 'delete-pdf-pages', 'reorder-pdf-pages', 'rotate-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'compress-pdf', 'add-page-numbers-to-pdf', 'watermark-pdf',
   'qr-code-generator', 'wifi-qr-code-generator', 'vcard-qr-code-generator', 'email-qr-code-generator',
+  'invoice-generator', 'packing-slip-generator', 'barcode-generator', 'product-background-remover', 'marketplace-photo-resizer', 'email-signature-generator',
 ]);
 export const isPaidTool = slug => PAID_TOOLS.has(slug);
 
