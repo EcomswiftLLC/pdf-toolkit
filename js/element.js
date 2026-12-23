@@ -78,8 +78,23 @@ function fit(el, root) {
   el._fit = new ResizeObserver(apply); el._fit.observe(root); apply();
 }
 
+// Wix swaps this element for a fresh copy a few seconds after load. The drawn tool is moved across, so anything already added stays.
+let drawn = null; // { el, key }
+const keyOf = el => ['tool', 'hub', 'base', 'kit'].map(a => el.getAttribute(a)).join('|');
+function adopt(el) {
+  if (!drawn || drawn.el === el || drawn.el.isConnected || drawn.key !== keyOf(el) || el.shadowRoot) return false;
+  const old = drawn.el, root = el.attachShadow({ mode: 'open' });
+  root.append(...old.shadowRoot.childNodes);
+  if (old._fit) old._fit.disconnect();
+  for (const type of ['dragover', 'drop']) el.addEventListener(type, e => e.preventDefault()); // a file dropped beside the box must not open in the tab
+  setRoot(root, el); drawn.el = el;
+  fit(el, root.querySelector('.root'));
+  return true;
+}
+
 let seq = 0;
 export async function mount(el) {
+  if (adopt(el)) return;
   const mine = ++seq;
   KIT_MODE = el.hasAttribute('kit') || el.getAttribute('hub') === 'all';
   setLibLoader(loadLibs);
@@ -92,6 +107,7 @@ export async function mount(el) {
     '<div id="live" class="sr" role="status" aria-live="polite"></div></div>';
   setRoot(root, el);
   run({ key: el.getAttribute('tool') || '', hub: el.getAttribute('hub') || '', base: el.getAttribute('base') || '', embed: true, native: true });
+  drawn = { el, key: keyOf(el) };
   fit(el, root.querySelector('.root'));
   if (el.getAttribute('tool')) loadLibs().catch(() => { /* retried when a file is added */ });
 }

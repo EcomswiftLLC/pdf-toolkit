@@ -59,9 +59,17 @@ async function getJson(path) {
   } finally { clearTimeout(timer); }
 }
 async function newCheckout(tool, pid, units) {
+  // One more try after a moment: a slow first answer or a dropped connection should not cost the sale.
+  try { return await askCheckout(tool, pid, units); } catch (e) {
+    if (e.status >= 400 && e.status < 500) throw e;
+    await new Promise(r => setTimeout(r, 1500));
+    return askCheckout(tool, pid, units);
+  }
+}
+async function askCheckout(tool, pid, units) {
   const r = await getJson(`/_functions/toolCheckout?sku=file&tool=${encodeURIComponent(tool)}&pid=${pid}&qty=${units}`);
   let url = null; try { url = new URL(String(r.body.url)); } catch (e) { url = null; }
-  if (r.status !== 200 || !url || url.protocol !== 'https:' || !LIVE_HOSTS.includes(url.hostname) || !/^\/checkout\/?$/.test(url.pathname) || !TOKEN_RE.test(String(r.body.token))) throw new Error('checkout');
+  if (r.status !== 200 || !url || url.protocol !== 'https:' || !LIVE_HOSTS.includes(url.hostname) || !/^\/checkout\/?$/.test(url.pathname) || !TOKEN_RE.test(String(r.body.token))) throw Object.assign(new Error('checkout'), { status: r.status });
   return { url: url.href, token: r.body.token };
 }
 const checkPaid = async token => (await getJson(`/_functions/toolStatus?tp=${encodeURIComponent(token)}`)).body;
