@@ -16,6 +16,8 @@ export const FIELDS = [
   { k: 'campaignId', label: 'Campaign ID (bulk file)', re: [/^campaign id$/] },
   { k: 'adgroupId', label: 'Ad group ID (bulk file)', re: [/^ad group id$/] },
 ];
+// Clicks and impressions are whole numbers, so 1.034 and 1 034 both mean one thousand and thirty-four.
+const count = v => { const t = String(v ?? '').trim(); return /^\d{1,3}([.\s]\d{3})+$/.test(t) ? Number(t.replace(/\D/g, '')) : num(t); };
 const clean = h => String(h).replace(/\s+/g, ' ').trim().toLowerCase();
 export function guessMap(headers) {
   const low = headers.map(clean), map = {}, used = new Set();
@@ -65,7 +67,7 @@ export function records({ rows }, map) {
     out.push({
       term, campaign: get(r, 'campaign'), adgroup: get(r, 'adgroup'), matchtype: get(r, 'matchtype'), targeting: get(r, 'targeting'), status: get(r, 'status'),
       campaignId: get(r, 'campaignId'), adgroupId: get(r, 'adgroupId'),
-      impressions: num(get(r, 'impressions')), clicks: num(get(r, 'clicks')), spend: num(get(r, 'spend')), orders: num(get(r, 'orders')), sales: num(get(r, 'sales')),
+      impressions: count(get(r, 'impressions')), clicks: count(get(r, 'clicks')), spend: num(get(r, 'spend')), orders: num(get(r, 'orders')), sales: num(get(r, 'sales')),
     });
   }
   return out;
