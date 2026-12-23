@@ -1,0 +1,54 @@
+{
+ "slug": "signature-generator",
+ "name": "Signature Generator",
+ "blurb": "Type, draw or photograph your signature and export transparent PNG, SVG and PDF.",
+ "keywords": "signature generator signature maker signature creator cursive signature draw signature transparent signature png handwritten signature online initials signature svg",
+ "seoTitle": "Signature Generator: Type, Draw or Clean Up Your Signature",
+ "metaDescription": "Signature generator with 15 cursive styles. Type your name, draw it, or clean a photo of your signature, then export a transparent PNG, JPG, SVG and PDF.",
+ "h1": "Signature Generator",
+ "intro": "Type your name in 15 handwriting styles, draw with a mouse, finger or pen, or turn a photo of your paper signature into clean ink. Everything happens on your device, and you export one ZIP with transparent PNG, JPG, SVG and PDF files.",
+ "steps": [
+  "Type your name, draw your signature, or add a photo of one you signed on paper.",
+  "Set the ink color, thickness, slant, upward angle and underline, and add initials if you need them.",
+  "Check the preview on a signing line, then export the signature files."
+ ],
+ "faq": [
+  [
+   "How do I get a transparent signature PNG?",
+   "Every export includes two PNG files with a transparent background, one large and one small, so the ink sits on a letter, form or slide without a white box around it."
+  ],
+  [
+   "Can I turn a photo of my signature into a clean file?",
+   "Yes. Sign on white paper with a dark pen, photograph it from above and add the photo. The tool evens out shadows, picks up the ink and lets you crop, straighten, remove specks and change the ink color."
+  ],
+  [
+   "What is the difference between this and an email signature generator?",
+   "This tool makes an image of your handwritten name. The Email Signature Generator on this site builds the block with your name, job title and contact details that sits under your emails."
+  ],
+  [
+   "Is this a legally binding or certified electronic signature?",
+   "No. It is a picture of a signature, not a certified or verified electronic signature service. Ask the person receiving the document what kind of signature they accept, and only create your own signature."
+  ],
+  [
+   "Can I draw a signature with my finger or a pen?",
+   "Yes. Draw with a mouse, finger or stylus. Slow strokes come out thicker and quick ones thinner, a pressure pen controls the thickness, and you can undo and redo each stroke."
+  ],
+  [
+   "Which letters do the cursive signature styles support?",
+   "Latin letters, including accents such as é, ł, š, ğ and ễ. For Arabic, Chinese, Cyrillic, Greek and other scripts, draw your signature or use a photo of it."
+  ],
+  [
+   "Are my name, drawing or photo uploaded?",
+   "No. The work is done in your browser. Your last signature is kept in this browser so you can come back to it, and Start again clears it."
+  ],
+  [
+   "What does the export cost?",
+   "Exporting is a one-time $0.99 payment at checkout, with no subscription or account. You get one ZIP with the PNG, JPG, SVG and PDF files, plus your initials if you added them."
+  ]
+ ],
+ "related": [
+  "email-signature-generator",
+  "png-to-svg",
+  "passport-photo-maker"
+ ]
+}

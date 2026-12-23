@@ -1,0 +1,54 @@
+{
+ "slug": "png-to-svg",
+ "name": "PNG to SVG Converter",
+ "blurb": "Trace a logo, drawing or photo into clean, layered SVG shapes in your browser.",
+ "keywords": "png to svg svg converter vectorize image jpg to svg png to svg for cricut image to svg webp to svg vector converter trace image logo to vector raster to vector svg maker dxf pdf",
+ "seoTitle": "PNG to SVG Converter: Vectorize Logos, Drawings and JPGs",
+ "metaDescription": "PNG to SVG converter that traces PNG, JPG and WebP pictures into smooth, layered vector shapes. Edit colors, remove the background and export SVG.",
+ "h1": "PNG to SVG Converter",
+ "intro": "Turn a PNG, JPG or WebP picture into real vector shapes with smooth curves, sharp corners and one named layer for each color. The tracing runs on your device, so your picture is never uploaded.",
+ "steps": [
+  "Add a PNG, JPG or WebP picture, or load the sample, and pick logo, line art or photo.",
+  "Adjust the number of colors, detail and smoothness, then recolor, merge or delete any color.",
+  "Compare the result with the original, set the size, and export the SVG with an optional PDF and DXF."
+ ],
+ "faq": [
+  [
+   "How do I convert a PNG to SVG?",
+   "Add your PNG and the tool traces it right away. It finds the main colors, follows their edges with curves and shows the result next to the original. Adjust the settings if you want to, then export the SVG."
+  ],
+  [
+   "Is the result a real vector, or a picture inside an SVG file?",
+   "It is a real vector. Every shape is a path made of lines and curves, so it stays sharp at any size and you can edit the points and colors in a vector editor."
+  ],
+  [
+   "Which pictures trace best?",
+   "Simple logos, icons, lettering and drawings with flat colors and crisp edges trace best. Photos become stylized, poster-like shapes instead of an exact copy, and very small or blurry pictures give rougher edges."
+  ],
+  [
+   "Can I use the SVG with Cricut or another cutting machine?",
+   "Cricut Design Space accepts SVG uploads, and so do many other cutting programs. Choose Cut-out for colors that sit side by side or Stacked for layered vinyl, and keep the color count low. This tool is not affiliated with Cricut."
+  ],
+  [
+   "Can I convert JPG to SVG too?",
+   "Yes. JPG and WebP pictures work the same way. For a JPG, the tool switches on a clean-up step that smooths the blotches compression leaves around edges."
+  ],
+  [
+   "Can I remove the background or change colors?",
+   "Yes. You can clear the background color around the artwork or everywhere, keep the transparent parts of a PNG, and recolor, merge or delete any color. You can also turn the artwork into a one-color silhouette."
+  ],
+  [
+   "What do I pay to export the SVG?",
+   "Exporting is a one-time $2.99 payment at checkout, with no subscription or account. Tracing, editing and comparing come before that, so you see the result first."
+  ],
+  [
+   "Which files do I get, and how large can my picture be?",
+   "You get an SVG with a named layer for each color, and you can add a layered vector PDF and a DXF in millimeters to the same export. Pictures can be up to 40 MB and 80 million pixels. Large ones are scaled down for tracing, and the SVG keeps the original dimensions."
+  ]
+ ],
+ "related": [
+  "product-background-remover",
+  "signature-generator",
+  "marketplace-photo-resizer"
+ ]
+}

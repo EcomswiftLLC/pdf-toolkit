@@ -1,0 +1,54 @@
+{
+ "slug": "address-label-maker",
+ "name": "Address Label Maker",
+ "blurb": "Turn a spreadsheet into address, product or price labels as a print-ready PDF.",
+ "keywords": "address label template label template avery label template avery 5160 template return address labels product labels price labels mail merge labels barcode labels print labels from excel a4 label template",
+ "seoTitle": "Address Label Template Maker: Print Labels From a List",
+ "metaDescription": "Address label template maker: paste a spreadsheet, pick a US Letter, A4, roll or custom sheet, add a logo, QR code or barcode, and export an exact PDF.",
+ "h1": "Address Label Maker With Ready Label Templates",
+ "intro": "Paste rows from a spreadsheet and get address, return address, product or price labels laid out on common US Letter and A4 sheets, label rolls or your own layout. Long text shrinks to fit, and the PDF is sized to print at 100%.",
+ "steps": [
+  "Choose the kind of label, then paste your list, add a CSV or Excel file, or repeat one label.",
+  "Pick your label sheet and design, and add a logo, QR code or barcode if you want one.",
+  "Print the test page on plain paper, correct any shift, then export the print-ready PDF."
+ ],
+ "faq": [
+  [
+   "Does it have a template for sheets like the Avery 5160?",
+   "Yes. It works with sheets that use the Avery 5160 layout: 30 labels per US Letter sheet, 2 5/8 x 1 inch each. Other US Letter and A4 layouts are included too. This tool is not affiliated with Avery."
+  ],
+  [
+   "How do I make address labels from Excel or Google Sheets?",
+   "Copy the rows and paste them in, or add a .csv or .xlsx file. Name, address, city and postal code columns are matched for you, and you can change any match."
+  ],
+  [
+   "Can I use a label sheet that is already partly used?",
+   "Yes. Set Start at label, or click a position on the sheet preview, and printing begins there."
+  ],
+  [
+   "My labels print slightly off. What can I do?",
+   "Print at 100% or Actual size with Fit to page off. Then print the test page on plain paper, hold it against your label sheet and enter the shift in millimeters before you export."
+  ],
+  [
+   "What happens to long names and addresses?",
+   "Text that is too long is wrapped or made smaller until it fits inside the label. You see a warning if it becomes smaller than 5 points."
+  ],
+  [
+   "Can I add a barcode or QR code?",
+   "Yes. Add a QR code, Code 128, EAN-13 or UPC-A barcode. Each label can have its own code from your list. Print one label and test the scan before a big run."
+  ],
+  [
+   "Which languages can I print?",
+   "Latin, Greek and Cyrillic text prints as sharp vector shapes. Other scripts, such as Arabic, Chinese or Hindi, use a font from your device and print as high-resolution pictures. If your device has no font for a character, the tool tells you."
+  ],
+  [
+   "What does the export cost?",
+   "Exporting is a one-time $1.99 payment per PDF at checkout, with no subscription or account. One file holds up to 6,000 labels."
+  ]
+ ],
+ "related": [
+  "barcode-generator",
+  "packing-slip-generator",
+  "invoice-generator"
+ ]
+}

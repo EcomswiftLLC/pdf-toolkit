@@ -1,0 +1,26 @@
+{
+  "slug": "passport-photo-maker",
+  "name": "Passport Photo Maker",
+  "blurb": "Crop a photo to passport or visa size and make a true-size print sheet.",
+  "keywords": "passport photo maker passport size photo 2x2 photo visa photo id photo 35x45 mm 2x2 inch print sheet 4x6 a4 head size us uk india schengen canada australia ds-160",
+  "seoTitle": "Passport Photo Maker: 2x2, 35x45 mm, Visa and ID Photos",
+  "metaDescription": "Passport photo maker for 2x2 inch and 35x45 mm photos. Check head size in mm, crop without retouching and make a true-size print sheet on your device.",
+  "h1": "Passport Photo Maker",
+  "intro": "Add a photo or use your camera, place four markers on the head, and the crop is worked out for the passport, visa or ID photo you pick. You see the head height in millimetres next to the published rule, then export a print sheet at true size.",
+  "steps": [
+    "Pick your passport or visa and add a photo from your device or camera.",
+    "Drag the markers to the top of the head, the eyes and the chin, then read the head size and photo check.",
+    "Choose the paper and number of copies, then export the print sheet and, where the rules allow a cropped upload, the online file."
+  ],
+  "faq": [
+    ["Which passport and visa photo sizes are included?", "US passport, US visa, UK passport (printed photo), Canada visitor visa, India passport, India visa and e-Visa, Schengen visa, Australia passport, New Zealand visa, Singapore passport, China visa and Japan visa. You can also type a custom size in millimetres."],
+    ["Does it change my face or the background?", "No. It only crops, scales and straightens. US, UK, Canadian, Indian and other official rules refuse edited photos, so there is no retouching, filter or background tool. Take the photo in front of a plain, light wall."],
+    ["Will my passport photo be accepted?", "Only the office that handles your application can decide that. The tool shows the published head size and gives advice on sharpness, light and background. Rules change, so read the linked official page before you apply."],
+    ["How do I make a 2x2 photo?", "Choose US passport or US visa, place the markers and export. Each photo on the sheet measures 2 x 2 inches when it is printed at 100%. A 4 x 6 inch sheet holds two with cutting room, or six with borderless printing."],
+    ["How do I print passport photos at the right size?", "Print the PDF at 100% or Actual size and turn off Fit to page. A4 and Letter sheets include a 50 mm line you can measure. On photo paper, measure one of the photos."],
+    ["Do I get a file for online applications?", "Yes, for the US visa, India passport, India visa, New Zealand visa and Singapore passport, within the pixel and file size limits we found. US passport renewals and UK applications want your original photo, so the tool checks that file instead of cropping it."],
+    ["Is my photo uploaded?", "No. The photo and camera picture are processed in your browser. Finished files are kept in this browser for a short time so you can download them after checkout."],
+    ["What does exporting cost?", "Exporting a print sheet is a one-time $2.99 payment at checkout, with no subscription or account. The pack holds the PDF, the JPG, printing notes and the online file where one applies."]
+  ],
+  "related": ["signature-generator", "address-label-maker", "marketplace-photo-resizer"]
+}
