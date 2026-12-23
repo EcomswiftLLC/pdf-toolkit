@@ -3,7 +3,7 @@
   if (customElements.get('pdf-toolkit-app')) return;
   var BASE = 'https://ecomswiftllc.github.io/pdf-toolkit/';
   // The website and store tools load a lighter file that holds only their own code.
-  var SHOP = /^(shopify-|website-|ecommerce-profit-margin|store-policy|wordpress-|wp-config)/;
+  var SHOP = /^(shopify-(?!fee-calculator)|website-|ecommerce-profit-margin|store-policy|wordpress-|wp-config)/;
   // The Design Studio tools (logo, flyer, poster, meme and sticker makers) load their own bundle.
   var DESIGN = /^(free-logo-maker|free-flyer-maker|free-poster-maker|meme-sticker-maker)/;
   class PdfToolkitApp extends HTMLElement {
