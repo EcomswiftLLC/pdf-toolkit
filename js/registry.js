@@ -9,10 +9,13 @@ import { WORDPRESS_TOOLS } from './kits/wordpress.js';
 import { DESIGN_META } from './kits/studio/meta.js';
 import { OFFICE_TOOLS } from './kits/office.js';
 import { PRO_TOOLS } from './kits/pro.js';
+import { FEE_TOOLS, SEO_TOOLS } from './kits/growth.js';
 
 // label = the category chip and the data-cat value on cards
 export const KITS = [
   { id: 'pro', label: 'Pro', title: 'Pro seller tools', tools: PRO_TOOLS },
+  { id: 'fees', label: 'Fees', title: 'Seller calculators', tools: FEE_TOOLS },
+  { id: 'seo', label: 'SEO', title: 'SEO and marketing tools', tools: SEO_TOOLS },
   { id: 'business', label: 'Business', title: 'Business tools', tools: OFFICE_TOOLS },
   { id: 'website', label: 'Website', title: 'Website tools', tools: WEBSITE_TOOLS },
   { id: 'shopify', label: 'Shopify', title: 'Shopify tools', tools: SHOPIFY_TOOLS },

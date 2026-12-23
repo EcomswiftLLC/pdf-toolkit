@@ -1,0 +1,54 @@
+{
+  "slug": "etsy-fee-calculator",
+  "name": "Etsy Fee Calculator",
+  "blurb": "Work out Etsy listing, transaction, processing and Offsite Ads fees and profit.",
+  "keywords": "etsy fee calculator transaction fee payment processing listing fee offsite ads regulatory operating fee uk canada australia profit",
+  "seoTitle": "Etsy Fee Calculator: Fees, Profit and Price Finder",
+  "metaDescription": "Etsy fee calculator with listing, transaction, processing, regulatory and Offsite Ads fees by seller country, plus profit and target price.",
+  "h1": "Etsy Fee Calculator",
+  "intro": "See each Etsy fee on a sale and the profit left after your costs. Choose your seller country and the dated, editable rates are filled in.",
+  "steps": [
+    "Choose your seller country and enter the price, quantity, shipping and tax.",
+    "Add your material, shipping and Etsy Ads costs, and mark an Offsite Ads sale if it was one.",
+    "Read the profit and margin, find the price for a target, or download the CSV."
+  ],
+  "faq": [
+    [
+      "Which countries have preset rates?",
+      "United States, United Kingdom, Canada, Australia, Germany, France, Italy, Spain and the Netherlands. You can edit any rate for another country."
+    ],
+    [
+      "What fees are included?",
+      "The US$0.20 listing fee, 6.5% transaction fee, payment processing, the Regulatory Operating Fee where listed, Offsite Ads and optional currency conversion."
+    ],
+    [
+      "When were the rates checked?",
+      "The preset rates are as at 23 December 2026, taken from Etsy’s published fee information. The policy and help pages are linked beside the rates, so confirm them there before pricing."
+    ],
+    [
+      "How do Offsite Ads fees work here?",
+      "Choose 15% or 12% for a sale that came from an Offsite Ad. The fee is capped at US$100 per order."
+    ],
+    [
+      "Why do I need an exchange rate?",
+      "The listing fee and the ads cap are set in US dollars. Sellers in other currencies enter today’s rate so they can be converted."
+    ],
+    [
+      "Is VAT on Etsy fees included?",
+      "Only if you enter it. Add your VAT rate in the rates section when Etsy charges VAT on your fees."
+    ],
+    [
+      "Can I save or compare the results?",
+      "Yes. Copy a summary, download the breakdown as a CSV file, and keep up to three scenarios to compare side by side."
+    ],
+    [
+      "Is this calculator free?",
+      "Yes. It is free to use with no account. The maths runs in your browser and your figures are saved only on your own device."
+    ]
+  ],
+  "related": [
+    "ebay-fee-calculator",
+    "shopify-fee-calculator",
+    "break-even-roas-calculator"
+  ]
+}

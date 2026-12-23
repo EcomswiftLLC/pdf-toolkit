@@ -19,9 +19,11 @@ import K_PRO_A from '../css/kit-pro-a.css';
 import K_PRO_B from '../css/kit-pro-b.css';
 import K_PRO_C from '../css/kit-pro-c.css';
 import K_PRO_D from '../css/kit-pro-d.css';
+import K_GROW_A from '../css/kit-grow-a.css';
+import K_GROW_B from '../css/kit-grow-b.css';
 import K_STUDIO from '../css/kit-studio.css';
 import K_STUDIO_TOOLS from '../css/kit-studio-tools.css';
-const KIT_CSS = [LIVE_CSS, K_IMAGE, K_TEXT, K_CALC, K_QR, K_MEDIA, K_SHOPIFY, K_SHOPIFY_CALC, K_SHOPIFY_UI, K_STUDIO, K_STUDIO_TOOLS, K_OFFICE, K_PRO_A, K_PRO_B, K_PRO_C, K_PRO_D].join(String.fromCharCode(10));
+const KIT_CSS = [LIVE_CSS, K_IMAGE, K_TEXT, K_CALC, K_QR, K_MEDIA, K_SHOPIFY, K_SHOPIFY_CALC, K_SHOPIFY_UI, K_STUDIO, K_STUDIO_TOOLS, K_OFFICE, K_PRO_A, K_PRO_B, K_PRO_C, K_PRO_D, K_GROW_A, K_GROW_B].join(String.fromCharCode(10));
 
 const BASE = new URL('../', import.meta.url).href;
 let cssPromise, libsPromise;

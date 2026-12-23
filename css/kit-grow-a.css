@@ -1,0 +1,120 @@
+/* kit-grow-a: fee and profit calculators. Prefix .gra- */
+.gra-tool{display:grid;gap:16px;font-variant-numeric:tabular-nums}
+.gra-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gra-toolbar .btn,.gra-actions .btn,.gra-panel .btn,.gra-compare .btn{min-height:44px}
+.gra-stamp{margin:0 0 0 auto;color:var(--slate);font-size:13.5px}
+.gra-grid{align-items:stretch}
+.gra-grid>.bz-form{align-content:start}
+.gra-side{min-width:0}
+.gra-panel{min-width:0}
+.gra-fields{align-items:start}
+.gra-fields .err-t:empty,.gra-rows .err-t:empty,.gra-panel .err-t:empty{display:none}
+.gra-fields .help{margin:6px 0 0;color:var(--slate);font-size:13px;line-height:1.4}
+.gra-tool .field{min-height:46px;width:100%;max-width:none}
+.gra-tool .affix{max-width:none}
+.gra-tool .affix .pre,.gra-tool .affix .suf{padding:0 11px}
+.gra-tool .iconbtn{width:44px;height:44px}
+.gra-tool .iconbtn[disabled]{opacity:.35}
+.gra-note{margin:0;color:var(--slate);font-size:14px;line-height:1.45}
+
+/* result card: the statement of one sale */
+.gra-result{position:sticky;top:12px;overflow:hidden;display:grid;gap:14px;padding:0 20px 20px}
+.gra-head{margin:0 -20px;padding:20px 22px 18px;color:#fff;background:#131A36}
+.gra-head p{margin:0}
+.gra-hl{font-size:14.5px;font-weight:600}
+.gra-hv{font-size:clamp(36px,6vw,48px);font-weight:700;letter-spacing:-.035em;line-height:1.12;overflow-wrap:anywhere}
+.gra-hs{font-size:14px;line-height:1.45}
+.gra-head .gra-hl,.gra-head .gra-hs{color:#C6CDEB}
+.gra-head.gain .gra-hv{color:#7EE0C3}
+.gra-head.loss .gra-hv{color:#FFB4AB}
+.gra-body{display:grid;gap:14px;min-width:0}
+.gra-body:empty,.gra-notes:empty{display:none}
+.gra-notes{display:grid;gap:8px}
+.gra-hint,.gra-warn{display:flex;gap:8px;align-items:flex-start;margin:0;font-size:13.5px;line-height:1.45;color:var(--slate)}
+.gra-warn{padding:10px 12px;border-radius:12px;background:var(--warn-t);color:#6E4700}
+.gra-hint svg,.gra-warn svg{margin-top:1px}
+.gra-verdict{font-size:14px}
+.gra-actions{margin:0}
+.gra-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line)}
+.gra-extra div{padding:10px 12px;background:#F8FAFF}
+.gra-extra dt{color:var(--slate);font-size:12.5px;line-height:1.35}
+.gra-extra dd{margin:2px 0 0;font-size:20px;font-weight:700;letter-spacing:-.02em}
+
+/* where the money goes */
+.gra-strip{display:grid;gap:10px}
+.gra-bar{position:relative;display:flex;height:26px;gap:2px;border-radius:8px;overflow:hidden;background:#EEF1FA}
+.gra-bar span{flex-basis:0;min-width:2px}
+.gra-mark{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#B42318}
+.gra-ledger{list-style:none;margin:0;padding:0;font-size:14px}
+.gra-ledger li{display:grid;grid-template-columns:10px minmax(0,1fr) auto 48px;gap:9px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line-d)}
+.gra-sw{width:10px;height:10px;border-radius:3px}
+.gra-a{text-align:right;font-weight:600;white-space:nowrap}
+.gra-p{text-align:right;color:var(--slate);font-size:12.5px}
+.gra-ledger .gra-top,.gra-ledger .gra-grp{font-weight:700}
+.gra-ledger .gra-grp{padding-top:12px;border-bottom:1px solid var(--line-d)}
+.gra-ledger .gra-end{border-bottom:0;border-top:2px solid var(--navy);margin-top:6px;padding-top:10px;font-weight:700;font-size:16px}
+.gra-end .gra-a{color:#0F766E}
+.gra-end.loss .gra-a{color:#B42318}
+
+/* target price */
+.gra-tout:empty{display:none}
+.gra-tres{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid #D3DEFF;border-radius:14px;background:var(--blue-t)}
+.gra-tres p{margin:0}
+.gra-tv{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.gra-tres .gra-hs{color:var(--slate)}
+
+/* sources */
+.gra-src{display:grid;gap:6px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45}
+.gra-src p{margin:0}
+.gra-date{display:flex;gap:6px;align-items:center;font-weight:700;color:var(--teal)}
+.gra-cover{color:var(--slate)}
+.gra-src ul{margin:0;padding:0;list-style:none}
+.gra-src a{display:inline-flex;align-items:center;min-height:44px;color:var(--blue-d);text-underline-offset:3px;overflow-wrap:anywhere}
+
+/* comparison */
+.gra-compare:empty{display:none}
+.gra-compare .card{padding:20px;display:grid;gap:12px}
+.gra-compare h2{margin:0;font-size:16px}
+.gra-pair{display:inline-flex;gap:4px;margin-right:8px}
+.gra-compare .dt tbody th{font-weight:500;color:var(--slate)}
+.gra-after{display:grid;gap:12px;min-width:0}
+.gra-after:empty{display:none}
+.gra-after .dt th,.gra-after .dt td{padding:8px 10px}
+.gra-neg td{color:#B42318}
+
+/* bundle rows */
+.gra-rows{display:grid;gap:12px}
+.gra-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.gra-nums{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
+.gra-item>.iconbtn{margin-bottom:1px}
+.gra-tier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:start}
+.gra-tier>.iconbtn{margin-top:30px}
+.gra-rows .lt-field .t{font-size:13px;margin-bottom:5px}
+.gra-pick{display:flex;flex-wrap:wrap;gap:6px}
+.gra-pick .bz-chip{min-height:44px}
+.gra-tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.gra-tcard{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:14px}
+.gra-tcard h3{margin:0;font-size:15px}
+.gra-hbar{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px}
+.gra-track{display:block;height:12px;border-radius:6px;background:#EEF1FA;overflow:hidden}
+.gra-track i{display:block;height:100%;background:#8A91AB}
+.gra-track i.b{background:#0F766E}
+.gra-track i.neg{background:#B42318}
+.gra-hv2{font-weight:700;text-align:right;min-width:64px}
+
+.gra-extra div:last-child:nth-child(odd){grid-column:1/-1}
+.gra-peek{display:none}
+@media (max-width:900px){
+  .gra-result{position:static}
+  .gra-peek.idle{display:none!important}
+  .gra-peek{position:sticky;bottom:8px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px;border-radius:14px;background:#131A36;color:#C6CDEB;font-size:13.5px;box-shadow:0 14px 28px -14px rgba(19,26,54,.7)}
+  .gra-peek strong{color:#fff;font-size:20px;white-space:nowrap}
+  .gra-peek.gain strong{color:#7EE0C3}
+  .gra-peek.loss strong{color:#FFB4AB}
+}
+@media (max-width:560px){
+  .gra-stamp{margin-left:0;width:100%}
+  .gra-result{padding:0 16px 16px}
+  .gra-head{margin:0 -16px;padding:18px}
+  .gra-ledger li{grid-template-columns:10px minmax(0,1fr) auto 42px;gap:7px}
+}

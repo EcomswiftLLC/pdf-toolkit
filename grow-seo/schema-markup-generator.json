@@ -1,0 +1,54 @@
+{
+ "slug": "schema-markup-generator",
+ "name": "Schema Markup Generator",
+ "blurb": "Build JSON-LD for products, businesses, articles and more, with field checks",
+ "keywords": "schema markup generator json-ld structured data product faq local business organization article breadcrumb rich results",
+ "seoTitle": "Schema Markup Generator: JSON-LD for Product, FAQ and More",
+ "metaDescription": "Schema markup generator for JSON-LD: Product, FAQ, LocalBusiness, Organization, Article and Breadcrumb, with required field checks and download.",
+ "h1": "Schema markup generator (JSON-LD)",
+ "intro": "Fill in a form and get JSON-LD structured data for a product, FAQ, local business, organization, article or breadcrumb trail. Required and recommended fields are checked as you type.",
+ "steps": [
+  "Pick a markup type and fill in the fields that match what your page shows.",
+  "Fix anything marked missing or wrong in the field check.",
+  "Copy the script tag into your page, then test it with Google's Rich Results Test."
+ ],
+ "faq": [
+  [
+   "Is it free to use?",
+   "Yes. The schema markup generator is free to use with no account."
+  ],
+  [
+   "Does FAQ schema still show rich results in Google?",
+   "No. Google stopped showing FAQ rich results in Search on May 7, 2026. The markup is still valid schema.org."
+  ],
+  [
+   "Does valid markup mean Google will show a rich result?",
+   "No. Markup makes a page eligible where a feature exists, and Google decides whether to show it."
+  ],
+  [
+   "Which Product fields are required?",
+   "A merchant listing needs a name, image, price above zero and currency. A product snippet needs a name plus an offer, average rating or review."
+  ],
+  [
+   "Can I add ratings and reviews?",
+   "Only real ones that visitors can see on the same page. Invented or copied reviews break Google's rules."
+  ],
+  [
+   "Where do breadcrumb results appear?",
+   "Google shows breadcrumbs in desktop search results. Mobile results show the domain."
+  ],
+  [
+   "Where do I put the JSON-LD?",
+   "Paste the script tag into the HTML of the page it describes, in the head or the body."
+  ],
+  [
+   "Is my data sent anywhere?",
+   "No. The markup is built in your browser and your entries are saved only on your device."
+  ]
+ ],
+ "related": [
+  "google-serp-preview",
+  "website-seo-checker",
+  "utm-link-builder"
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "slug": "utm-link-builder",
+ "name": "UTM Link Builder",
+ "blurb": "Tag campaign links with channel presets, bulk build, QR code and CSV export",
+ "keywords": "utm builder utm link generator campaign url builder utm parameters google analytics ga4 tracking link qr code bulk csv",
+ "seoTitle": "UTM Link Builder: Campaign URLs, Bulk Links and QR Codes",
+ "metaDescription": "UTM link builder with channel presets, automatic lowercase and space cleanup, bulk links for several channels, QR code, saved history and CSV.",
+ "h1": "UTM link builder",
+ "intro": "Build campaign URLs with clean, consistent UTM parameters for ads, email, social and print. Make links for several channels at once, get a QR code and export a CSV.",
+ "steps": [
+  "Enter the page address and pick a channel preset.",
+  "Name your campaign, and add content or term if you need to tell links apart.",
+  "Copy the link, download the QR code, or build links for several channels and export them."
+ ],
+ "faq": [
+  [
+   "Is it free to use?",
+   "Yes. The UTM link builder is free to use with no account."
+  ],
+  [
+   "What are UTM parameters?",
+   "They are tags added to a link so your analytics can report where a visit came from."
+  ],
+  [
+   "Which UTM parameters do I need?",
+   "Use source, medium and campaign. Campaign ID, term and content are optional."
+  ],
+  [
+   "Why use lowercase values?",
+   "Google Analytics 4 treats values as case sensitive, so Email and email are counted separately."
+  ],
+  [
+   "Should I tag links inside my own site?",
+   "No. UTM tags on internal links can overwrite the original source of a visit."
+  ],
+  [
+   "Is the GA4 channel shown here exact?",
+   "No. It is a likely channel based on a short version of the default channel rules. Check your GA4 reports."
+  ],
+  [
+   "Where is my link history kept?",
+   "In this browser on your device. Clearing the browser data removes it."
+  ],
+  [
+   "Does the QR code expire?",
+   "No. It holds your full link directly, with no redirect service in between."
+  ]
+ ],
+ "related": [
+  "google-serp-preview",
+  "barcode-generator",
+  "website-seo-checker"
+ ]
+}

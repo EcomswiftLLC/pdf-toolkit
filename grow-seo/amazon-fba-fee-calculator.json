@@ -1,0 +1,54 @@
+{
+  "slug": "amazon-fba-fee-calculator",
+  "name": "Amazon FBA Fee Calculator",
+  "blurb": "Referral, FBA, surcharge and plan fees per unit, with profit and margin.",
+  "keywords": "amazon fba fee calculator referral fee fulfillment fee fuel surcharge storage professional individual plan profit roi",
+  "seoTitle": "Amazon FBA Fee Calculator: Profit per Unit and Margin",
+  "metaDescription": "Amazon FBA fee calculator: referral fees by category, fuel surcharge and plan costs, plus your own FBA fee, to show profit, margin and price.",
+  "h1": "Amazon FBA Fee Calculator",
+  "intro": "Work out what one FBA unit earns on Amazon.com. Referral and plan fees are filled in, and you enter the fulfillment fee Amazon quotes for your item.",
+  "steps": [
+    "Choose the referral category and selling plan and enter your sale price.",
+    "Enter your fulfillment, storage and inbound fees from Amazon’s Revenue Calculator, then your costs.",
+    "See profit, margin and return, find the price for a target, or download the CSV."
+  ],
+  "faq": [
+    [
+      "Why do I enter the FBA fulfillment fee myself?",
+      "It depends on your item’s size tier, weight, price and the season. Using Amazon’s figure for your exact item avoids a wrong guess."
+    ],
+    [
+      "Which referral fees are filled in?",
+      "The Amazon.com category rates and minimums from Amazon’s selling pricing page, checked on 23 December 2026."
+    ],
+    [
+      "Is the fuel and logistics surcharge included?",
+      "Choose whether to add the 3.5% surcharge to your fulfillment figure or whether your figure already includes it."
+    ],
+    [
+      "Do holiday or 2027 fees matter?",
+      "Yes. Peak fulfillment fees run from 15 October 2026 to 14 January 2027, and new fees start on 15 January 2027, so check your figure for the sale date."
+    ],
+    [
+      "How is the Professional plan counted?",
+      "The US$39.99 monthly fee is divided by the units you sell each month. On the Individual plan, US$0.99 is added per item."
+    ],
+    [
+      "Are refunds handled?",
+      "Enter the share of units refunded and that income is removed. Fee credits are not added back."
+    ],
+    [
+      "Can I save or compare the results?",
+      "Yes. Copy a summary, download the breakdown as a CSV file, and keep up to three scenarios to compare side by side."
+    ],
+    [
+      "Is this calculator free?",
+      "Yes. It is free to use with no account. The maths runs in your browser and your figures are saved only on your own device."
+    ]
+  ],
+  "related": [
+    "ebay-fee-calculator",
+    "break-even-roas-calculator",
+    "ecommerce-profit-margin-calculator"
+  ]
+}

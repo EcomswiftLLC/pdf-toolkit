@@ -1,0 +1,54 @@
+{
+  "slug": "break-even-roas-calculator",
+  "name": "Break-Even ROAS Calculator",
+  "blurb": "Find break-even ROAS, target ROAS and the most you can pay per order or click.",
+  "keywords": "break even roas calculator target roas cpa cpc ads profit margin ecommerce shopify facebook google ads",
+  "seoTitle": "Break-Even ROAS Calculator with Target CPA and CPC",
+  "metaDescription": "Break-even ROAS calculator for online stores: turn order value, costs and fees into target ROAS, cost per order and cost per click limits.",
+  "h1": "Break-Even ROAS Calculator",
+  "intro": "Find the return your ads need before an order stops losing money. Add your current ad numbers to see whether the campaign makes a profit.",
+  "steps": [
+    "Enter your average order value and the costs of one order.",
+    "Set the margin you want to keep after ads.",
+    "Read your break-even and target ROAS, then check your current spend and sales."
+  ],
+  "faq": [
+    [
+      "What is break-even ROAS?",
+      "It is order value divided by what is left after product, shipping, fees and refunds. Below it, ads cost more than the order earns."
+    ],
+    [
+      "What is target ROAS?",
+      "The return needed to keep your chosen profit margin after paying for the ads."
+    ],
+    [
+      "What is the most I can pay per order?",
+      "The money left on an average order before advertising. It is your break-even cost per acquisition."
+    ],
+    [
+      "How is cost per click worked out?",
+      "The cost per order limit is multiplied by your store conversion rate."
+    ],
+    [
+      "Which payment fees are used?",
+      "Shopify Payments online standard card rates for US stores by plan, checked on 23 December 2026. You can type any other rate."
+    ],
+    [
+      "How are refunds treated?",
+      "A refunded order loses its income while product, shipping and fees are still paid."
+    ],
+    [
+      "Can I save or compare the results?",
+      "Yes. Copy a summary, download the breakdown as a CSV file, and keep up to three scenarios to compare side by side."
+    ],
+    [
+      "Is this calculator free?",
+      "Yes. It is free to use with no account. The maths runs in your browser and your figures are saved only on your own device."
+    ]
+  ],
+  "related": [
+    "shopify-fee-calculator",
+    "bundle-profit-calculator",
+    "profit-report-generator"
+  ]
+}

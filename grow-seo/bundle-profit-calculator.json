@@ -1,0 +1,54 @@
+{
+  "slug": "bundle-profit-calculator",
+  "name": "Bundle Profit Calculator",
+  "blurb": "Price product bundles and discount tiers, and compare profit with selling singly.",
+  "keywords": "bundle profit calculator product bundle discount tiers quantity breaks buy more save more margin shopify bundles",
+  "seoTitle": "Bundle Profit Calculator for Discount Tiers",
+  "metaDescription": "Bundle profit calculator: add products and discount tiers to see bundle price, profit, margin and how each tier compares with selling singly.",
+  "h1": "Bundle Profit Calculator",
+  "intro": "Check that a bundle still makes money before you launch it. Add the products, set quantity discounts and compare every tier with full-price sales.",
+  "steps": [
+    "Add the products in your bundle with their price and cost.",
+    "Set the discount for each tier and your shipping, packaging and ad costs.",
+    "Compare profit per tier, see the largest safe discount and download the CSV."
+  ],
+  "faq": [
+    [
+      "What counts as selling singly?",
+      "By default, the same items sold one per order at full price, each with its own card fee, shipping, packaging and ad cost. You can compare with one full-price order instead."
+    ],
+    [
+      "How many products and tiers can I add?",
+      "Up to 12 products and 6 tiers."
+    ],
+    [
+      "How much can I discount before losing money?",
+      "Each tier shows the largest discount before a loss and the largest that still matches full-price profit."
+    ],
+    [
+      "How is shipping worked out?",
+      "You enter the cost for the first item and the extra cost for each added item. Shipping charged to the customer is not included."
+    ],
+    [
+      "Which payment fees are used?",
+      "Shopify Payments online standard card rates for US stores, checked on 23 December 2026. Every rate is editable."
+    ],
+    [
+      "Does it change anything in my store?",
+      "No. It only calculates. Nothing is connected to your store or sent anywhere."
+    ],
+    [
+      "Can I save the results?",
+      "Yes. Copy a summary or download all tiers as a CSV file. Your inputs stay saved on your device."
+    ],
+    [
+      "Is this calculator free?",
+      "Yes. It is free to use with no account. The maths runs in your browser and your figures are saved only on your own device."
+    ]
+  ],
+  "related": [
+    "shopify-fee-calculator",
+    "break-even-roas-calculator",
+    "product-catalog-maker"
+  ]
+}

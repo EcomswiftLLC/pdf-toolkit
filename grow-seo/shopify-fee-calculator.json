@@ -1,0 +1,54 @@
+{
+  "slug": "shopify-fee-calculator",
+  "name": "Shopify Fee Calculator",
+  "blurb": "See Shopify card and transaction fees, profit, margin and the price you need.",
+  "keywords": "shopify fee calculator shopify payments card rate transaction fee third party gateway basic grow advanced plus profit margin price",
+  "seoTitle": "Shopify Fee Calculator: Card Fees, Profit and Margin",
+  "metaDescription": "Shopify fee calculator for US stores: card rates by plan, third-party transaction fees, profit per order and the price for your target margin.",
+  "h1": "Shopify Fee Calculator",
+  "intro": "Enter one order to see what Shopify takes, what your costs take and what is left. US rates for each plan are filled in, dated and editable.",
+  "steps": [
+    "Choose your plan and how the customer pays, then enter the order total and shipping.",
+    "Add your product, shipping and ad costs to see profit and margin.",
+    "Set a target margin to get the price you need, then keep scenarios or download the CSV."
+  ],
+  "faq": [
+    [
+      "Which rates does the calculator use?",
+      "Shopify Payments rates and third-party transaction fees for US stores on Basic, Grow, Advanced and Plus, checked on 23 December 2026 against Shopify’s pricing page."
+    ],
+    [
+      "I am not in the US. Can I still use it?",
+      "Yes. Card rates differ by country, so type the rates shown in your Shopify admin or on your country’s pricing page into the rate fields."
+    ],
+    [
+      "What is the third-party transaction fee?",
+      "It is Shopify’s own fee when you take payment through another provider: 2% on Basic, 1% on Grow, 0.6% on Advanced and 0.2% on Plus, on top of the provider’s charges."
+    ],
+    [
+      "Are fees charged on sales tax and shipping?",
+      "The calculator charges them on the full amount the customer pays. The tax is not counted as your income."
+    ],
+    [
+      "Does it include my monthly plan price?",
+      "Optionally. Enter your monthly plan and app costs with your order count and the cost is shared across each order."
+    ],
+    [
+      "How is the target price worked out?",
+      "It searches for the lowest price at which profit or margin reaches your target, using the same fees and costs as the main result."
+    ],
+    [
+      "Can I save or compare the results?",
+      "Yes. Copy a summary, download the breakdown as a CSV file, and keep up to three scenarios to compare side by side."
+    ],
+    [
+      "Is this calculator free?",
+      "Yes. It is free to use with no account. The maths runs in your browser and your figures are saved only on your own device."
+    ]
+  ],
+  "related": [
+    "break-even-roas-calculator",
+    "bundle-profit-calculator",
+    "ecommerce-profit-margin-calculator"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "ebay-fee-calculator",
+  "name": "eBay Fee Calculator",
+  "blurb": "Final value, per order, ad and international fees by category, with profit.",
+  "keywords": "ebay fee calculator final value fee per order fee promoted listings store categories international fee profit",
+  "seoTitle": "eBay Fee Calculator: Final Value Fees and Profit",
+  "metaDescription": "eBay fee calculator for eBay.com sellers: final value fees by category and Store level, per order and ad fees, profit and the price you need.",
+  "h1": "eBay Fee Calculator",
+  "intro": "Pick your category and Store level to see the fees on an eBay.com sale and what you keep. Every tier and rate is visible, dated and editable.",
+  "steps": [
+    "Choose the category and whether you have a Store, then enter price, shipping and tax.",
+    "Add your ad rate, item cost and postage.",
+    "Check the profit, set a target margin or compare scenarios and download the CSV."
+  ],
+  "faq": [
+    [
+      "Which eBay site do the rates cover?",
+      "eBay.com for US-registered sellers, without a Store or with a Basic, Premium, Anchor or Enterprise Store. Rates were checked on 23 December 2026."
+    ],
+    [
+      "What is the final value fee charged on?",
+      "On the total the buyer pays, including item price, handling, shipping and sales tax. The calculator follows that."
+    ],
+    [
+      "How is the per order fee applied?",
+      "US$0.30 for orders of US$10 or less and US$0.40 above that. Athletic shoes sold at US$150 or more have no per order fee."
+    ],
+    [
+      "Are promoted listing fees included?",
+      "Yes. Enter your ad rate and it is applied to the total sale amount."
+    ],
+    [
+      "What about international sales?",
+      "Tick the box to add the 1.65% international fee that applies when you do not use eBay International Shipping."
+    ],
+    [
+      "Does it include the Store subscription?",
+      "No. Add a share of your subscription under packaging and other if you want it counted."
+    ],
+    [
+      "Can I save or compare the results?",
+      "Yes. Copy a summary, download the breakdown as a CSV file, and keep up to three scenarios to compare side by side."
+    ],
+    [
+      "Is this calculator free?",
+      "Yes. It is free to use with no account. The maths runs in your browser and your figures are saved only on your own device."
+    ]
+  ],
+  "related": [
+    "etsy-fee-calculator",
+    "amazon-fba-fee-calculator",
+    "break-even-roas-calculator"
+  ]
+}

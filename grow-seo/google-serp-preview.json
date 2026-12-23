@@ -1,0 +1,54 @@
+{
+ "slug": "google-serp-preview",
+ "name": "Google SERP Preview",
+ "blurb": "Preview your Google result, measure pixel width and copy meta and social tags",
+ "keywords": "google serp preview meta tag generator title tag length meta description checker pixel width open graph twitter card snippet preview",
+ "seoTitle": "Google SERP Preview and Meta Tag Generator, Desktop, Mobile",
+ "metaDescription": "Google SERP preview for desktop and mobile: measure title and description pixel width, check keywords, and copy meta, Open Graph and X tags.",
+ "h1": "Google SERP preview and meta tag generator",
+ "intro": "See an estimate of how your page title and meta description may look in Google on desktop and mobile. Measure their pixel width, check your keyword and copy the meta tags.",
+ "steps": [
+  "Type your page title, meta description and URL, or load the sample data.",
+  "Read the pixel rulers and the checks, then edit until the text fits and says what the page offers.",
+  "Copy the meta tags and paste them inside the head of your page."
+ ],
+ "faq": [
+  [
+   "Is it free to use?",
+   "Yes. The SERP preview is free to use with no account."
+  ],
+  [
+   "How long can a title tag be?",
+   "Google publishes no limit. It cuts title links to fit the screen, so this tool uses an estimate of about 600 pixels on desktop."
+  ],
+  [
+   "How long can a meta description be?",
+   "Google publishes no limit. The tool uses estimates of about 920 pixels on desktop and 680 pixels on mobile."
+  ],
+  [
+   "Why does Google show different text from my meta description?",
+   "Google can write its own snippet from the page text when it thinks that answers the search better. It can also rewrite title links."
+  ],
+  [
+   "Why measure pixels instead of characters?",
+   "Letters have different widths, so two titles with the same number of characters can take very different space."
+  ],
+  [
+   "Can I check many pages at once?",
+   "Yes. Paste up to 500 rows of title, description and URL, or upload a CSV, and download the report."
+  ],
+  [
+   "Is my text uploaded anywhere?",
+   "No. The checks run in your browser and your entries are saved only on your device."
+  ],
+  [
+   "Are the social card previews exact?",
+   "No. They are approximations. Each network can crop images and cut text in its own way."
+  ]
+ ],
+ "related": [
+  "schema-markup-generator",
+  "website-seo-checker",
+  "utm-link-builder"
+ ]
+}
