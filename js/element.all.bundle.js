@@ -1643,6 +1643,8 @@ table.text-diff{border-collapse:collapse;width:100%;font-size:14px}\r
 /* touch targets of at least 44px inside these two tools */
 .prB-tool .btn-sm,.prB-gpsr .btn-sm,.prB-gpsr .bz-chip,.prB-tool .seg span,.prB-gpsr .seg span{min-height:44px}
 .prB-tool input[type=range]{min-height:44px}
+/* Keep Export in view while the label column scrolls */
+@media (min-width:901px){.prB-gpsr .bz-exportbox{position:sticky;bottom:0;z-index:2;padding:10px 0 2px;background:#fff;box-shadow:0 -12px 14px -12px rgba(27,35,66,.18)}}
 `;var K1=`/* Pro tools: profit report and chargeback evidence. Prefix .prc- */
 .prc-stack{display:grid;gap:12px;min-width:0}
 .prc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
