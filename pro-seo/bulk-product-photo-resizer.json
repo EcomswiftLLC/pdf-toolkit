@@ -1,0 +1,26 @@
+{
+ "slug": "bulk-product-photo-resizer",
+ "name": "Bulk Product Photo Resizer",
+ "blurb": "Resize and rename hundreds of product photos for marketplaces, in one ZIP.",
+ "keywords": "bulk image resizer product photo batch resize shopify amazon etsy ebay walmart instagram rename sku csv trim white border compress webp jpg png",
+ "seoTitle": "Bulk Product Photo Resizer for Shopify, Amazon and Etsy",
+ "metaDescription": "Bulk product photo resizer: resize, trim, rename and compress hundreds of photos for Shopify, Amazon, Etsy, eBay and more, then export one ZIP.",
+ "h1": "Bulk Product Photo Resizer",
+ "intro": "Drop in a whole batch of product photos and resize them for one or several marketplaces at once. Trim white borders, rename by SKU and limit file size, all in your browser.",
+ "steps": [
+  "Add your photos, a whole folder, or load the sample data.",
+  "Pick marketplace sizes, framing, file names and output type, and check the preview.",
+  "Export one ZIP with every resized photo and a CSV report."
+ ],
+ "faq": [
+  ["How many photos can I resize at once?", "Up to 1,000 per batch. Photos are processed one at a time, and how long it takes depends on your device, the photo sizes and how many marketplace sizes you pick."],
+  ["Which marketplace sizes are included?", "Shopify, Amazon, Etsy, eBay, Walmart, Instagram, TikTok Shop and a custom size. These are common sizes, so check the current image rule of the marketplace for your category."],
+  ["Can it remove the extra white space around products?", "Yes. It can trim plain white or transparent borders and add the same margin around each product. It does not remove busy or colored backgrounds."],
+  ["Can I rename photos with my SKUs?", "Yes. Upload or paste a CSV of old file name and SKU, then use a pattern with {name}, {sku} and {n}. You can check every new name before you export."],
+  ["Can I set a maximum file size?", "Yes. For JPG and WebP the quality is lowered as far as needed, and you can also allow fewer pixels. Any file still above the limit is marked in the report."],
+  ["Does it open HEIC photos from a phone?", "Only if your browser can read HEIC. If it cannot, those files are listed as skipped, so save them as JPG and add them again."],
+  ["Are my photos uploaded?", "No. The photos are resized in your browser and are not sent to a server."],
+  ["How much does it cost?", "Exporting is a one-time $2.99 payment at checkout for each batch, one ZIP, with no subscription or account."]
+ ],
+ "related": ["marketplace-photo-resizer", "product-background-remover", "dimensional-weight-calculator"]
+}

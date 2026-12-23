@@ -1,0 +1,54 @@
+{
+ "slug": "negative-keyword-finder",
+ "name": "Negative Keyword Finder",
+ "blurb": "Turn a search term report into negative keyword and keyword-to-add lists.",
+ "keywords": "negative keyword finder search term report amazon ppc sponsored products google ads wasted spend ngram analysis acos negative exact phrase",
+ "seoTitle": "Negative Keyword Finder for Amazon PPC and Google Ads",
+ "metaDescription": "Negative keyword finder for Amazon and Google Ads search term reports: see wasted spend, set your rules and export negative and new keyword CSV files.",
+ "h1": "Negative Keyword Finder for Amazon and Google Ads",
+ "intro": "Upload a search term report as CSV and see how much went to terms that never sold. Set your own click, spend and ACoS rules, then export the terms to block and the terms to add as keywords.",
+ "steps": [
+  "Upload your Amazon or Google Ads search term report as CSV, or load the sample data.",
+  "Set your block and add rules, and enter protected words and brand terms.",
+  "Review the totals and preview, then export the zip of CSV files and the PDF summary."
+ ],
+ "faq": [
+  [
+   "Which reports can I upload?",
+   "Amazon Sponsored Products and Google Ads search term reports saved as CSV. Columns are matched automatically and you can change them."
+  ],
+  [
+   "Can I upload an Excel file?",
+   "No. Open the report, save it as CSV, and upload that file."
+  ],
+  [
+   "Is my report uploaded to a server?",
+   "No. It is read and analysed in your browser, and a copy is kept on your device so it is still there after checkout."
+  ],
+  [
+   "How are terms chosen for blocking?",
+   "A term with no sale is listed when it reaches your click or spend limit. Brand terms and protected words are kept, and a phrase or broad negative is not allowed to catch a term that sold."
+  ],
+  [
+   "What is in the export?",
+   "A zip with negative keyword and new keyword CSV files, every term with its decision, a word analysis and a PDF summary. Google files use Google Ads Editor column names; Amazon gets clean lists, plus bulk sheet rows when the report has campaign and ad group IDs."
+  ],
+  [
+   "What happens to ASINs in an Amazon report?",
+   "They are listed separately as product targets to block or add, because they are not negative keywords."
+  ],
+  [
+   "Should I upload the lists without checking them?",
+   "No. Review each list, check the import preview in your ad platform, and check its current keyword limits."
+  ],
+  [
+   "How much does it cost?",
+   "Exporting is a one-time $9 payment at checkout, with no subscription or account. You can see the totals and the first rows of each list before you export."
+  ]
+ ],
+ "related": [
+  "profit-report-generator",
+  "amazon-main-image-checker",
+  "marketplace-photo-resizer"
+ ]
+}

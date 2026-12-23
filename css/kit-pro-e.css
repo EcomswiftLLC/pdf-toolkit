@@ -1,0 +1,115 @@
+/* Pro tools E: dimensional weight calculator and negative keyword finder. Prefix .pre- */
+.pre{display:grid;gap:16px;min-width:0}
+.pre .btn,.pre .btn-text,.pre .btn-sm{min-height:44px}
+.pre .iconbtn{width:44px;height:44px}
+.pre .iconbtn[disabled]{opacity:.35}
+.pre .bz-chip{min-height:44px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pre .seg span{min-height:44px}
+.pre .field,.pre select.field{max-width:none;width:100%;min-width:0}
+.pre .err-t:empty{display:none}
+.pre .bz-drop{padding:22px 16px}
+.pre .bz-drop-t{font-size:17px}
+.pre h3{margin:0;font-size:15px}
+.pre-start,.pre-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pre-note{margin:0;color:var(--slate);font-size:13.5px}
+.pre-wide{padding:20px;display:grid;gap:14px;min-width:0}
+.pre-wide h2,.pre .bz-preview h2{margin:0;font-size:16px}
+.pre-wide>*{min-width:0}
+.pre .tbl-wrap{background:#fff}
+
+/* parcels */
+.pre-rows{display:grid;gap:14px}
+.pre-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.pre-row .lt-field .t{font-size:12.5px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pre-row .field{padding:0 10px}
+.pre-row .pre-n{grid-column:span 5}
+.pre-row .pre-x{align-self:end;justify-self:end}
+.pre-row .pre-d{grid-column:span 2}
+.pre-rowres{grid-column:span 2;align-self:end;margin:0;color:var(--slate);font-size:13px;line-height:1.35;padding-bottom:4px}
+.pre-picker{display:flex;gap:6px;flex-wrap:wrap}
+.pre-picker:empty{display:none}
+
+/* billable readout: a scale ticket */
+.pre-ticket{display:grid;gap:8px}
+.pre-ticket p{margin:0}
+.pre-l{color:var(--slate);font-size:14px;overflow-wrap:anywhere}
+.pre-v{font-size:56px;line-height:1;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pre-v small{font-size:22px;letter-spacing:0;color:var(--slate);font-weight:600}
+.pre-bar{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13.5px;color:var(--slate);font-variant-numeric:tabular-nums}
+.pre-track{height:12px;border-radius:3px;background:repeating-linear-gradient(90deg,#DDE2F3 0 1px,#F1F3FB 1px 10%)}
+.pre-track i{display:block;height:100%;border-radius:3px;background:#A9B3D6}
+.pre-bar.on{color:var(--navy);font-weight:600}
+.pre-bar.on .pre-track i{background:var(--navy)}
+.pre-why{font-size:14.5px}
+.pre-empty{color:var(--slate);padding:30px 0;text-align:center}
+.pre-stage:empty,.pre-cuts:empty{display:none}
+.pre-box{display:block;width:100%;height:auto;max-height:260px}
+.pre-box polygon{stroke:#6B4E2E;stroke-width:1.2;stroke-linejoin:round}
+.pre-box .pre-top{fill:#EAD2AF}
+.pre-box .pre-left{fill:#D9B98C}
+.pre-box .pre-right{fill:#C9A371}
+.pre-box .pre-cut{fill:none;stroke:#131A36;stroke-width:1.6;stroke-dasharray:5 4}
+.pre-dim{fill:var(--navy);font:600 12px var(--font)}
+.pre-cuts{display:grid;gap:10px}
+.pre-cuts ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pre-cuts li{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14px}
+.pre-cuts li span{color:var(--slate);font-size:13px}
+.pre-cuts li.best{border:2px dashed var(--navy)}
+.pre-cuts .alert{margin:0}
+.pre .dt tr.pre-cur td{background:var(--blue-t);font-weight:600}
+@media (max-width:560px){
+  .pre-row .pre-d{grid-column:span 2}
+  .pre-rowres{grid-column:span 2}
+  .pre-v{font-size:46px}
+  .pre .dt th,.pre .dt td{padding:8px;white-space:normal}
+}
+.pre .bz-side>.panel{margin-top:0}
+
+/* ---- negative keyword finder ---- */
+.pre-kw .pre-cols{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.pre-kw .bz-form .bz-2{align-items:end}
+.pre-out{display:grid;gap:14px;min-width:0}
+.pre-out>.panel{margin-top:0}
+.pre-file{margin:0;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.pre-file:empty,.pre-kw>.err-t:empty{display:none}
+.pre-kw>.err-t{margin:0;font-size:14.5px}
+.pre-map{border:1px solid var(--line);border-radius:14px;background:#fff;padding:4px 16px}
+.pre-map summary{min-height:44px;display:list-item;line-height:44px;font-weight:600;cursor:pointer}
+.pre-map[open]{padding-bottom:16px}
+.pre-map .pre-note{margin-bottom:12px}
+.pre-blank{justify-items:center;text-align:center;padding:48px 20px;border-style:dashed}
+.pre-th{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.pre-th span{color:var(--slate);font-size:13.5px}
+.pre-kw p.pre-v{margin:-10px 0 0}
+.pre-kw p.pre-l{margin:0}
+.pre-splitbar{display:flex;gap:2px;height:22px;border-radius:5px;overflow:hidden;background:#EEF0F8}
+.pre-splitbar i{flex-basis:0;min-width:0}
+.pre-split ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:14px}
+.pre-split li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center}
+.pre-split li::before{content:"";width:12px;height:12px;border-radius:3px}
+.pre-split strong{font-variant-numeric:tabular-nums;text-align:right}
+.pre-split .waste,.pre-split li.waste::before{background-color:transparent}
+.pre-split i.waste,.pre-split li.waste::before{background:#B42318}
+.pre-split i.watch,.pre-split li.watch::before{background:#A96F08}
+.pre-split i.sell,.pre-split li.sell::before{background:#0F766E}
+.pre-out .dt td:first-child,.pre-out .dt th:first-child{white-space:normal;min-width:150px;overflow-wrap:anywhere}
+.pre-term{display:grid}
+.pre-term b{font-weight:600}
+.pre-term span{color:var(--slate);font-size:12.5px}
+.pre-out .alert{margin:0}
+.pre-out .lt-check label{font-size:14.5px}
+.pre-kw .lt-check input{flex:none}
+@media (max-width:900px){.pre-kw .pre-cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){
+  .pre-out .dt th,.pre-out .dt td{padding:8px 6px;font-size:13px}
+  .pre-out .dt td:first-child,.pre-out .dt th:first-child{min-width:110px}
+}
+.pre-kw .field.area{min-height:76px}
+.pre-out .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pre-out .alert p{margin:0}
+.pre-out .alert p+p{margin-top:6px}
+.pre-kw .bz-drop.pre-loaded{grid-template-columns:minmax(0,1fr) auto;justify-items:start;align-items:center;text-align:left;padding:14px 16px;column-gap:14px}
+.pre-kw .pre-loaded .bz-drop-ic,.pre-kw .pre-loaded .bz-drop-h{display:none}
+.pre-kw .pre-loaded .bz-drop-t{font-size:15px}
+@media (min-width:901px){.pre .pre-jump{display:none}}
+.pre-out .stat:last-child:nth-child(odd){grid-column:1/-1}

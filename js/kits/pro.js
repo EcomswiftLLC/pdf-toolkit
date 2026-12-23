@@ -8,8 +8,12 @@ import { mountProfit } from './pro/profit-report-generator.js';
 import { mountChargeback } from './pro/chargeback-evidence-builder.js';
 import { mountMigrate } from './pro/store-migration-converter.js';
 import { mountCatalog } from './pro/product-catalog-maker.js';
+import { mountKeywords } from './pro/negative-keyword-finder.js';
+import { mountBulkPhotos } from './pro/bulk-product-photo-resizer.js';
 
 registerIcons({
+  negkw: '<path d="M4 5h16l-6 7v6l-4 2v-8z"/><path d="M16 18h5"/>',
+  bulkimg: '<rect x="3" y="8" width="13" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3"/><path d="m5 18 3.5-4 2.5 2.5 2-2 3 3"/>',
   label4x6: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10h5"/><path d="M8 14v4M10.5 14v4M13 14v4M16 14v4"/>',
   box: '<path d="M9 3h6v5h6v8h-6v5H9v-5H3V8h6z"/><path d="M9 8h6v8H9z"/>',
   imgcheck: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="m7 12 3 3 6-6"/><path d="M8 21h8"/>',
@@ -23,6 +27,8 @@ registerIcons({
 const tool = (slug, name, blurb, keywords, icon, mount) => ({ id: slug, slug, name, blurb, keywords, icon, kind: 'live', mount(container, ctx) { return mount(container, { slug, gate: ctx && ctx.gate }); } });
 
 export const PRO_TOOLS = [
+  tool('bulk-product-photo-resizer', 'Bulk Product Photo Resizer', 'Resize, rename and compress hundreds of photos at once.', 'bulk image resizer product photos batch resize rename compress shopify amazon etsy', 'bulkimg', mountBulkPhotos),
+  tool('negative-keyword-finder', 'Negative Keyword Finder', 'Find wasted ad spend in Amazon and Google search terms.', 'negative keyword finder search term report amazon ppc google ads wasted spend', 'negkw', mountKeywords),
   tool('shipping-label-converter', 'Shipping Label Converter', 'Turn A4 and Letter labels into 4x6 thermal labels in bulk.', 'shipping label converter 4x6 thermal a4 letter crop amazon ebay etsy', 'label4x6', mountLabels),
   tool('profit-report-generator', 'True Profit Report', 'Real profit by product from your store and payout exports.', 'profit calculator report shopify paypal etsy amazon payout fees margin', 'profit', mountProfit),
   tool('store-migration-converter', 'Store Migration Converter', 'WooCommerce, Etsy and more into Shopify import files.', 'migrate to shopify csv converter woocommerce etsy bigcommerce wix redirects', 'migrate', mountMigrate),

@@ -1,0 +1,54 @@
+{
+ "slug": "dimensional-weight-calculator",
+ "name": "Dimensional Weight Calculator",
+ "blurb": "Compare actual and billable weight, and see which box cut would lower it.",
+ "keywords": "dimensional weight calculator volumetric weight billable weight dim divisor parcel shipping girth oversize fedex ups usps dhl air freight",
+ "seoTitle": "Dimensional Weight Calculator: Billable Parcel Weight",
+ "metaDescription": "Dimensional weight calculator for parcels: compare actual and billable weight in inches or cm, lb or kg, and see which box cut would lower it.",
+ "h1": "Dimensional Weight Calculator",
+ "intro": "Enter the sides and weight of one or many parcels and see whether size or weight sets the billable figure. The calculator also shows the smallest cut to each side that would lower it.",
+ "steps": [
+  "Pick your units and a carrier divisor, and check the divisor against your carrier.",
+  "Enter each parcel, import a CSV, or load the sample data.",
+  "Read the billable weight and box savings, then copy the results or download a CSV."
+ ],
+ "faq": [
+  [
+   "How is dimensional weight calculated?",
+   "Length times width times height is divided by the carrier's divisor. You are usually billed for the larger of that figure and the actual weight."
+  ],
+  [
+   "Which divisors are included?",
+   "Typical published divisors as listed on 23 December 2026, such as 139 in³ per lb or 5000 cm³ per kg. You can edit them, and you should confirm yours with your carrier."
+  ],
+  [
+   "Can I use centimetres and kilograms?",
+   "Yes. Size and weight units are chosen separately, and values already typed are converted when you switch."
+  ],
+  [
+   "How does rounding work?",
+   "You choose whether sides are rounded and how billable weight is rounded up. Match these to your carrier's current rules."
+  ],
+  [
+   "Can I calculate several parcels at once?",
+   "Yes, up to 200 rows with quantities. Rows can also be imported from a CSV file."
+  ],
+  [
+   "What can a smaller box save?",
+   "For each side the tool finds the smallest cut that lowers billable weight. If you enter your own rate per lb or kg it also estimates the money, and our Packaging Box Template Maker can draw the new box."
+  ],
+  [
+   "Does it detect oversize charges?",
+   "It shows girth and flags sizes and weights that are worth checking. Surcharge limits differ by carrier and service, so confirm them with your carrier."
+  ],
+  [
+   "Is it free?",
+   "Yes, it is free to use, with no account. Your entries are calculated in your browser."
+  ]
+ ],
+ "related": [
+  "packaging-box-template-maker",
+  "shipping-label-converter",
+  "packing-slip-generator"
+ ]
+}
