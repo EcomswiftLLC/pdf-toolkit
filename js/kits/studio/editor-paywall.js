@@ -6,7 +6,6 @@ import { h, ic, sizeLabel } from './editor-util.js';
 const SUPPORT = 'support@ecomswiftllc.com';
 const money = n => '$' + Number(n).toFixed(2);
 const DEFAULT_PRODUCTS = [{ sku: 'export', price: PRICES.export, title: 'Download this design', formats: ['PNG', 'JPG', 'SVG', 'PDF'] }];
-const VALID = { export: '24 hours', logokit: '7 days' };
 
 export function createPaywall({ store, cfg, overlays, getApi, runExport }) {
   const products = () => (cfg.products && cfg.products.length ? cfg.products : DEFAULT_PRODUCTS).map(p => ({ ...p, price: p.price ?? PRICES[p.sku] }));
@@ -58,7 +57,7 @@ export function createPaywall({ store, cfg, overlays, getApi, runExport }) {
       cards.replaceChildren(...all.map(p => {
         const on = p.sku === sku;
         const c = h('button', { type: 'button', class: 'st-pw-card' + (on ? ' on' : ''), role: 'radio', 'aria-checked': String(on), tabindex: on ? '0' : '-1' },
-          h('span', { class: 'st-pw-dot', 'aria-hidden': 'true' }), h('span', { class: 'st-pw-ct' }, h('strong', {}, p.title || (p.sku === 'logokit' ? 'Logo Kit' : 'Download this design')), h('small', {}, p.blurb || (p.sku === 'logokit' ? 'Full brand package, valid 7 days' : `${(p.formats || []).join(', ')} files`))), h('span', { class: 'st-pw-price' }, money(p.price)));
+          h('span', { class: 'st-pw-dot', 'aria-hidden': 'true' }), h('span', { class: 'st-pw-ct' }, h('strong', {}, p.title || (p.sku === 'logokit' ? 'Logo Kit' : 'Download this design')), h('small', {}, p.blurb || (p.sku === 'logokit' ? 'Full brand package' : `${(p.formats || []).join(', ')} files`))), h('span', { class: 'st-pw-price' }, money(p.price)));
         c.addEventListener('click', () => { sku = p.sku; paint(); });
         c.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); const i = all.findIndex(x => x.sku === sku), n = (i + (/Down|Right/.test(e.key) ? 1 : -1) + all.length) % all.length; sku = all[n].sku; paint(); cards.querySelector('[aria-checked="true"]').focus(); } });
         return c;
@@ -68,11 +67,11 @@ export function createPaywall({ store, cfg, overlays, getApi, runExport }) {
       const inc = (p.includes && p.includes.length ? p.includes : defaultIncludes(p));
       includes.replaceChildren(h('div', { class: 'st-lab' }, 'What you get'), h('ul', { class: 'st-pw-list' }, inc.map(t => h('li', {}, ic('check'), t))));
       cta.replaceChildren(ic('shield'), h('span', {}, `Pay ${money(p.price)} securely with Wix checkout`));
-      sub.textContent = `Card, Apple Pay and Google Pay. You come straight back here and the download starts by itself. Editing stays free, and your pass for this design lasts ${VALID[p.sku] || '24 hours'}.`;
+      sub.textContent = `Card, Apple Pay and Google Pay. You come straight back here and the download starts by itself. Editing stays free.`;
     }
     const defaultIncludes = p => p.sku === 'logokit'
       ? ['Your logo as transparent PNG, PNG on white, SVG and PDF', 'Full color, black, white and reversed versions', 'Icon-only mark, favicon set and social profile picture', 'Four cover banners and a business card and letterhead PDF', 'A one-page brand guide with colors, fonts and clear space', 'Everything stays yours to use, with a plain-English licence note']
-      : [`${(p.formats || ['PNG', 'JPG', 'SVG', 'PDF']).join(', ')} files of this one design`, 'Full-resolution, no watermark', 'Unlimited re-downloads and edits for 24 hours'];
+      : [`${(p.formats || ['PNG', 'JPG', 'SVG', 'PDF']).join(', ')} files of this one design`, 'Full-resolution, no watermark'];
     cta.addEventListener('click', async () => {
       err.hidden = true; cta.disabled = true; cta.firstChild && (cta.querySelector('span').textContent = 'Opening secure checkout...');
       try {

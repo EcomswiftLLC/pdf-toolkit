@@ -467,12 +467,12 @@ const KIT_INCLUDES = [
   'Social profile picture (square and circle-safe) and 4 cover banners (Facebook, LinkedIn, YouTube, X)',
   'Business card front and back and a letterhead, as print PDFs',
   'A one-page brand guide with colours (HEX, RGB, CMYK), fonts, clear space and minimum size',
-  'README and a plain-English licence note. Valid 7 days for this logo',
+  'README and a plain-English licence note',
 ];
 const PRODUCTS = [
-  { sku: 'export', price: 0.99, title: 'Download this logo', blurb: 'PNG, SVG and PDF files, 24 hours', formats: ['PNG', 'SVG', 'PDF'],
-    includes: ['Transparent PNG, high resolution', 'PNG on white (or with your own background colour)', 'SVG vector with text turned into outlines', 'PDF, sharp at any size', 'Unlimited downloads and edits of this logo for 24 hours'] },
-  { sku: 'logokit', price: 3.99, title: 'Logo Kit', blurb: 'The full brand package, valid 7 days', includes: KIT_INCLUDES },
+  { sku: 'export', price: 0.99, title: 'Download this logo', blurb: 'PNG, SVG and PDF files', formats: ['PNG', 'SVG', 'PDF'],
+    includes: ['Transparent PNG, high resolution', 'PNG on white (or with your own background colour)', 'SVG vector with text turned into outlines', 'PDF, sharp at any size'] },
+  { sku: 'logokit', price: 3.99, title: 'Logo Kit', blurb: 'The full brand package', includes: KIT_INCLUDES },
 ];
 
 async function onExport(sku, api) {

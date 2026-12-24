@@ -486,6 +486,5 @@ async function buildGuide(ctx) {
     else { pg.drawLine({ start: { x: x + 7.6, y: y + h - 7.6 }, end: { x: x + 12.4, y: y + h - 12.4 }, thickness: 1.3, color: rgbc('#ffffff') }); pg.drawLine({ start: { x: x + 7.6, y: y + h - 12.4 }, end: { x: x + 12.4, y: y + h - 7.6 }, thickness: 1.3, color: rgbc('#ffffff') }); }
     text(t.cap, x, y - 11, 7.2, { color: '#374151' });
   });
-  text('Made with Ecom Swift Design Studio by Ecom Swift LLC  |  support@ecomswiftllc.com', 36, 36, 7, { color: '#9aa1ad' });
   return doc.save();
 }

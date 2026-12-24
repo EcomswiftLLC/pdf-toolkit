@@ -79,7 +79,7 @@ function guideTab(kind) {
 // ---------------------------------------------------------------------------------------------------- shared config
 export function printConfig(o) {
   const kind = o.kind, what = kind === 'poster' ? 'poster' : 'flyer';
-  const includes = [`Print-ready PDF at the exact size, with bleed and crop marks if you want them`, 'PNG and JPG pictures at the size you choose, with honest pixel sizes', 'SVG vector file', 'Unlimited downloads and edits of this ' + what + ' for 24 hours'];
+  const includes = [`Print-ready PDF at the exact size, with bleed and crop marks if you want them`, 'PNG and JPG pictures at the size you choose, with honest pixel sizes', 'SVG vector file'];
   return {
     tool: kind, title: o.title, pages: o.pages.filter(p => !p.custom), defaultPage: o.defaultPage,
     templates: { cats: o.cats, items: o.items },
@@ -87,7 +87,7 @@ export function printConfig(o) {
     tabs: ['templates', 'text', 'elements', 'uploads', 'background', 'layers'],
     extraTabs: [{ id: 'guide', label: 'Print guide', icon: GUIDE_ICON, mount: guideTab(kind) }],
     mockups: printMockups(kind),
-    products: [{ sku: 'export', price: 0.99, title: `Download this ${what}`, blurb: 'PDF, PNG, JPG and SVG, 24 hours', formats: ['PDF', 'PNG', 'JPG', 'SVG'], includes }],
+    products: [{ sku: 'export', price: 0.99, title: `Download this ${what}`, blurb: 'PDF, PNG, JPG and SVG', formats: ['PDF', 'PNG', 'JPG', 'SVG'], includes }],
     async onExport(sku, api) {
       const base = slugify(api.project().name, what);
       const std = standardFormats(api, ['pdf', 'png', 'jpg', 'svg'], { defaultSize: o.defaultSize, defaultOn: ['pdf', 'png', 'svg'], bleed: true, cropMarks: false });

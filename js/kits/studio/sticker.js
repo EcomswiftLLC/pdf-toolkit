@@ -156,8 +156,8 @@ async function buildSticker(api, ctx, photo, startEl, showErr, close, onFail, o 
 // ------------------------------------------------------------------ export
 const FORMAT_LABELS = ['WhatsApp sticker (WebP, 512 px)', 'Transparent PNG', 'Meme JPG and PNG', 'SVG for vector-only designs', 'Sticker pack ZIP (up to 12 stickers)'];
 const PRODUCTS = [{
-  sku: 'export', price: PRICES.export, title: 'Download this design', blurb: 'WebP, PNG and JPG files, 24 hours', formats: ['WebP', 'PNG', 'JPG', 'SVG'],
-  includes: ['WhatsApp sticker: 512 x 512 WebP under 100 KB', 'Transparent PNG, or PNG and JPG for memes', 'SVG when the design is all vector', 'Your sticker pack as one ZIP, if you have saved stickers to the tray', 'Unlimited downloads and edits of this design for 24 hours'],
+  sku: 'export', price: PRICES.export, title: 'Download this design', blurb: 'WebP, PNG and JPG files', formats: ['WebP', 'PNG', 'JPG', 'SVG'],
+  includes: ['WhatsApp sticker: 512 x 512 WebP under 100 KB', 'Transparent PNG, or PNG and JPG for memes', 'SVG when the design is all vector', 'Your sticker pack as one ZIP, if you have saved stickers to the tray'],
 }];
 
 function readIntent() { try { const v = JSON.parse(localStorage.getItem(INTENT_KEY) || 'null'); localStorage.removeItem(INTENT_KEY); return !!(v && v.pack && Date.now() - v.t < 6 * 3600 * 1000); } catch (e) { return false; } }

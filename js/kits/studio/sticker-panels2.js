@@ -190,7 +190,7 @@ export function packPanel(api, ctx) {
     for (const i of [nameIn, authIn]) { i.addEventListener('input', savMeta); i.addEventListener('keydown', e => e.stopPropagation()); }
     const saveBtn = cta('Save this sticker to the pack', 'plus', 'st-cta-primary', async () => { saveBtn.disabled = true; try { await pack.addCurrent(); } catch (e) { console.error(e); api.toast('That sticker could not be saved. Try again.', { kind: 'err' }); } saveBtn.disabled = false; paint(); });
     const dlBtn = cta('Export the pack', 'download', 'st-cta-gold', () => ctx.downloadPack());
-    const price = h('div', { class: 'sk-price' }, ic('shield'), h('div', {}, h('strong', {}, 'One export covers the whole pack'), h('br'), 'It is one export for all the stickers in your tray, not one per sticker. It comes with the same export pass as the design you have open, and that pass lasts 24 hours. You see the price before you pay.'));
+    const price = h('div', { class: 'sk-price' }, ic('shield'), h('div', {}, h('strong', {}, 'One export covers the whole pack'), h('br'), 'It is one export for all the stickers in your tray, not one per sticker. It comes with the same export pass as the design you have open. You see the price before you pay.'));
     const ideaSel = h('select', { class: 'st-select', 'aria-label': 'Pack idea' }, STICKER_PACK_IDEAS.map(i => h('option', { value: i.id }, i.name)));
     const ideaBlurb = h('p', { class: 'sk-note' }), ideaChips = h('div', { class: 'sk-idea' });
     function paintIdea() {
