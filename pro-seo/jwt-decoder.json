@@ -1,0 +1,54 @@
+{
+ "slug": "jwt-decoder",
+ "name": "JWT Decoder",
+ "blurb": "Read a token, understand each claim and check the signature with your key.",
+ "keywords": "jwt decoder decode jwt json web token jwt verify signature jwt expiry hs256 rs256 es256 jwks jwt encoder jwt claims bearer token",
+ "seoTitle": "JWT Decoder: Read Claims and Check the Signature",
+ "metaDescription": "JWT decoder that explains the header and claims, shows if a token has expired, and checks HS, RS, PS and ES signatures with your key inside your own browser.",
+ "h1": "JWT Decoder",
+ "intro": "Paste a JSON Web Token to see its header, payload and signature, with each claim explained and each time shown in your zone and in UTC. Decoding is not verifying, so you can also check the signature with a secret or public key.",
+ "steps": [
+  "Paste the token. The word Bearer in front is fine.",
+  "Read the claims and see if the token is not active yet, valid now or expired.",
+  "Add the secret or public key to check the signature, or switch to Create to make a test token."
+ ],
+ "faq": [
+  [
+   "Does decoding a JWT prove that it is real?",
+   "No. Anyone can write a token with any contents. Only a signature check with the right key shows that the token came from the holder of that key and was not changed."
+  ],
+  [
+   "Can I read a JWT without the secret?",
+   "Yes. The header and payload of a normal signed token are only encoded, not encrypted. That is why private data and passwords should never be in the payload."
+  ],
+  [
+   "Which algorithms can it check?",
+   "HS256, HS384 and HS512 with a secret as text, Base64 or hexadecimal. RS, PS and ES with a public key in PEM form, a certificate, a JWK or a JWKS."
+  ],
+  [
+   "Why does the signature not match?",
+   "The usual reasons are a wrong key, a secret that is stored as Base64 but entered as text, a token that was cut when copied, or a token that was changed."
+  ],
+  [
+   "What do iat, nbf and exp mean?",
+   "They are times in seconds since 1970. iat is when the token was issued, nbf is when it starts to count, and exp is when it must be refused. The tool shows each one as a date."
+  ],
+  [
+   "What is wrong with alg none?",
+   "It means the token has no signature, so anybody can change it. The tool warns you, and a server should refuse such tokens."
+  ],
+  [
+   "Are my token and key sent anywhere?",
+   "No. Decoding, checking and signing happen in your browser. Tokens and keys are never saved. Treat a live token like a password all the same."
+  ],
+  [
+   "Is the JWT decoder free?",
+   "Yes. Decoding, checking and creating test tokens are free, without an account."
+  ]
+ ],
+ "related": [
+  "base64-encoder-decoder",
+  "unix-timestamp-converter",
+  "hash-generator"
+ ]
+}

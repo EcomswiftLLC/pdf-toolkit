@@ -1,0 +1,54 @@
+{
+ "slug": "invitation-maker",
+ "name": "Invitation Maker",
+ "blurb": "Design invitations for weddings, birthdays and parties, then export print PDFs, pictures and a calendar file.",
+ "keywords": "invitation maker wedding invitation maker birthday invitation maker save the date maker party invitation baby shower invitation graduation invitation printable invitations 5x7 invitation qr code invitation guest names invitation",
+ "seoTitle": "Invitation Maker: Weddings, Birthdays and Parties",
+ "metaDescription": "Invitation maker with 23 designs for weddings, birthdays, showers and parties. Add a photo, QR code and guest names, then export print PDFs and images.",
+ "h1": "Invitation Maker",
+ "intro": "Choose the occasion, edit the wording and pick from 23 drawn designs. Add a photo, a QR code, a back side or a list of guest names. You export one ZIP with print files, pictures to send and a calendar file.",
+ "steps": [
+  "Pick the occasion, then change the names, date, place and reply line.",
+  "Choose a design, colors and fonts, and add a photo, a QR code or guest names if you want them.",
+  "Check the front, back and phone previews, then export the invitation files."
+ ],
+ "faq": [
+  [
+   "What is in the export?",
+   "One ZIP with a print shop PDF, home printing PDFs for Letter and A4, a PNG and a JPG to send, a 1080 x 1920 phone story picture and a calendar file. If you add guest names, it also has a personal version for each guest."
+  ],
+  [
+   "Which invitation sizes can I make?",
+   "5 x 7 in upright or landscape, A5, A6, 5.25 in square and a phone story. The print shop PDF has 0.125 in of bleed on every side, and you can turn crop marks on or off."
+  ],
+  [
+   "How do I print the invitations at home?",
+   "Open the Letter or A4 PDF and print it at 100% or Actual size, not Fit to page. Most sizes print two to a sheet, with small lines in the margin to cut along. For a two-sided card, print one test sheet first to check the flip setting."
+  ],
+  [
+   "Can I put each guest's name on their invitation?",
+   "Yes. Paste the names, one per line, up to 150 for each export. Every guest gets their own print page and a JPG to send, and you can step through the previews first."
+  ],
+  [
+   "Can I add a QR code for replies or directions?",
+   "Yes. Point the code at any web page, such as your reply form, or at a map search for the address. Scan the finished file with your own phone before you print the whole batch."
+  ],
+  [
+   "What time zone does the calendar file use?",
+   "None, on purpose. The event is saved as local time, so 6 PM shows as 6 PM on every device. That suits an event people attend in person. For an online event, write the time zone in the details."
+  ],
+  [
+   "Are my photo and guest names uploaded?",
+   "No. The work is done in your browser. Your design is kept in this browser so you can come back to it, and Start again clears it."
+  ],
+  [
+   "What does the export cost?",
+   "Exporting is a one-time $1.99 payment at checkout, with no subscription or account. You get one ZIP with the print files, pictures, calendar file and any guest versions."
+  ]
+ ],
+ "related": [
+  "certificate-maker",
+  "business-card-maker",
+  "collage-maker"
+ ]
+}

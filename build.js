@@ -13,7 +13,7 @@ const noKits = { name: 'no-kits', setup(b) {
 // Website and store tools only (js/element.shop.bundle.js): the lighter file the tool pages of that kit load, so they open fast.
 const shopOnly = { name: 'shop-only', setup(b) {
   b.onResolve({ filter: /\/registry\.js$/ }, () => ({ path: 'registry-shop', namespace: 'shopreg' }));
-  b.onResolve({ filter: /kit-(image|text|calc|qr|media|studio|studio-tools|office|pro-[a-z]|grow-[a-z])\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
+  b.onResolve({ filter: /kit-(image|text|calc|qr|media|studio|studio-tools|office|dev|pro-[a-z]|grow-[a-z])\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
   b.onLoad({ filter: /.*/, namespace: 'shopreg' }, () => ({ contents: `import { SHOPIFY_TOOLS, WEBSITE_TOOLS } from ${JSON.stringify(path.resolve('js/kits/shopify.js').replace(/\\/g, '/'))};
 import { WORDPRESS_TOOLS } from ${JSON.stringify(path.resolve('js/kits/wordpress.js').replace(/\\/g, '/'))};
 export const KITS = [{ id: 'website', label: 'Website', title: 'Website tools', tools: WEBSITE_TOOLS }, { id: 'shopify', label: 'Shopify', title: 'Shopify tools', tools: SHOPIFY_TOOLS }, { id: 'wordpress', label: 'WordPress', title: 'WordPress tools', tools: WORDPRESS_TOOLS }];
@@ -32,11 +32,35 @@ for (const k of KITS) for (const t of k.tools) { t.kit = k.id; t.category = k.la
 export const KIT_TOOLS = KITS.flatMap(k => k.tools);`, loader: 'js', resolveDir: path.resolve('js') }));
   b.onLoad({ filter: /.*/, namespace: 'stubcss' }, () => ({ contents: '', loader: 'text' }));
 } };
-// Hub / other kits: the studio stylesheet is not needed, and the six tools above are only listed there (name, text and icon).
+// Calendar, invitation, certificate, sketch and thumbnail makers: js/element.make.bundle.js.
+const MAKE = /\/pro\/(calendar-maker|photo-to-sketch|invitation-maker|certificate-maker|youtube-thumbnail-maker)\.js$/;
+const makeOnly = { name: 'make-only', setup(b) {
+  b.onResolve({ filter: /\/registry\.js$/ }, () => ({ path: 'registry-make', namespace: 'makereg' }));
+  b.onResolve({ filter: /kit-[a-z-]+\.css$/ }, a => (/kit-(office|pro-[lnop])\.css$/.test(a.path) ? undefined : { path: a.path, namespace: 'stubcss' }));
+  b.onLoad({ filter: /.*/, namespace: 'makereg' }, () => ({ contents: `import { DESIGN_MAKE } from ${JSON.stringify(path.resolve('js/kits/design-make.js').replace(/\\/g, '/'))};
+export const KITS = [{ id: 'design', label: 'Design', title: 'Design tools', tools: DESIGN_MAKE }];
+for (const k of KITS) for (const t of k.tools) { t.kit = k.id; t.category = k.label; }
+export const KIT_TOOLS = KITS.flatMap(k => k.tools);`, loader: 'js', resolveDir: path.resolve('js') }));
+  b.onLoad({ filter: /.*/, namespace: 'stubcss' }, () => ({ contents: '', loader: 'text' }));
+} };
+// Developer tools: js/element.dev.bundle.js.
+const DEV = /\/dev\/(cookie-editor|json-formatter|json-to-csv-converter|jwt-decoder|base64-encoder-decoder|url-encoder-decoder|unix-timestamp-converter|hash-generator)\.js$/;
+const devOnly = { name: 'dev-only', setup(b) {
+  b.onResolve({ filter: /\/registry\.js$/ }, () => ({ path: 'registry-dev', namespace: 'devreg' }));
+  b.onResolve({ filter: /kit-[a-z-]+\.css$/ }, a => (/kit-(office|dev)\.css$/.test(a.path) ? undefined : { path: a.path, namespace: 'stubcss' }));
+  b.onLoad({ filter: /.*/, namespace: 'devreg' }, () => ({ contents: `import { DEV_TOOLS } from ${JSON.stringify(path.resolve('js/kits/dev.js').replace(/\\/g, '/'))};
+export const KITS = [{ id: 'dev', label: 'Developer', title: 'Developer tools', tools: DEV_TOOLS }];
+for (const k of KITS) for (const t of k.tools) { t.kit = k.id; t.category = k.label; }
+export const KIT_TOOLS = KITS.flatMap(k => k.tools);`, loader: 'js', resolveDir: path.resolve('js') }));
+  b.onLoad({ filter: /.*/, namespace: 'stubcss' }, () => ({ contents: '', loader: 'text' }));
+} };
+// Hub / other kits: the studio stylesheet is not needed, and the tools of the two files above are only listed there (name, text and icon).
 const noStudioCss = { name: 'no-studio-css', setup(b) {
-  b.onResolve({ filter: /kit-(studio(-tools)?|pro-[klm])\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
+  b.onResolve({ filter: /kit-(studio(-tools)?|dev|pro-[k-p])\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
   b.onResolve({ filter: MORE }, a => ({ path: a.path, namespace: 'morestub' }));
-  b.onLoad({ filter: /.*/, namespace: 'morestub' }, () => ({ contents: "const f = () => { throw new Error('This tool is in element.more.bundle.js'); }; export { f as mountCard, f as mountFavicon, f as mountCollage, f as mountWordCloud, f as mountFonts, f as mountPalette };", loader: 'js' }));
+  b.onResolve({ filter: MAKE }, a => ({ path: a.path, namespace: 'morestub' }));
+  b.onResolve({ filter: DEV }, a => ({ path: a.path, namespace: 'morestub' }));
+  b.onLoad({ filter: /.*/, namespace: 'morestub' }, () => ({ contents: "const f = () => { throw new Error('This tool is in its own bundle'); }; export { f as mountCard, f as mountFavicon, f as mountCollage, f as mountWordCloud, f as mountFonts, f as mountPalette, f as mountCalendar, f as mountSketch, f as mountInvitation, f as mountCertificate, f as mountThumbnail, f as mountCookies, f as mountJson, f as mountJsonCsv, f as mountJwt, f as mountBase64, f as mountUrl, f as mountTimestamp, f as mountHash };", loader: 'js' }));
   b.onLoad({ filter: /.*/, namespace: 'stubcss' }, () => ({ contents: '', loader: 'text' }));
 } };
 // Design Studio tools only (js/element.design.bundle.js): the editor, renderer, fonts logic and templates. Loaded on the four design tool pages.
@@ -55,4 +79,6 @@ Promise.all([
   esbuild.build({ ...common, outfile: 'js/element.shop.bundle.js', plugins: [shopOnly] }),
   esbuild.build({ ...common, outfile: 'js/element.design.bundle.js', plugins: [designOnly] }),
   esbuild.build({ ...common, outfile: 'js/element.more.bundle.js', plugins: [moreOnly] }),
+  esbuild.build({ ...common, outfile: 'js/element.make.bundle.js', plugins: [makeOnly] }),
+  esbuild.build({ ...common, outfile: 'js/element.dev.bundle.js', plugins: [devOnly] }),
 ]).catch(() => process.exit(1));

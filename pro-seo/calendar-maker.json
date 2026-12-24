@@ -1,0 +1,54 @@
+{
+ "slug": "calendar-maker",
+ "name": "Calendar Maker",
+ "blurb": "Make a photo wall calendar, desk calendar, year page or weekly planner and export a print PDF.",
+ "keywords": "calendar maker photo calendar maker custom calendar printable calendar wall calendar desk calendar family calendar year at a glance weekly planner calendar with holidays birthday calendar calendar pdf",
+ "seoTitle": "Calendar Maker: Photo Calendars With Your Own Dates",
+ "metaDescription": "Calendar maker for photo wall calendars, desk calendars, year pages and weekly planners. Add birthdays and holidays, then export a print-ready PDF and PNG.",
+ "h1": "Calendar Maker",
+ "intro": "Add a photo for each month, type or paste your own dates, and choose from 10 monthly layouts, 3 year pages and 2 weekly planners. Your photos stay on your device, and one ZIP gives you a print PDF, PNG pages and a calendar file of your own dates.",
+ "steps": [
+  "Choose a wall, desk, year or weekly calendar, then set the first month, the paper size and a layout.",
+  "Add up to 12 monthly photos and a cover photo, then type, paste or import birthdays and events.",
+  "Set the language, holidays, colors and fonts, look through the pages, and export the ZIP."
+ ],
+ "faq": [
+  [
+   "Can I add a different photo for each month?",
+   "Yes. Choose many photos at once and they fill the months in order. Drag one photo onto another, or choose Swap with, to change the order, and move, zoom or turn each photo inside its frame. Months without a photo keep a drawn picture."
+  ],
+  [
+   "Which public holidays are included?",
+   "You can choose federal holidays for the United States, bank holidays for England and Wales, national holidays for Canada or Australia, or none. State, province and one-time holidays are not included, so check your local dates before you print."
+  ],
+  [
+   "How do I add birthdays and other dates?",
+   "Type them one by one, paste a list with one date per line, or import a CSV file. A birthday can repeat every year, and each date can have its own color. The export can include an .ics file, so the same dates open in a phone or computer calendar."
+  ],
+  [
+   "What paper sizes can I print?",
+   "US Letter, A4, 11 x 17 and A3 in portrait or landscape. Desk calendars use half Letter or A5, with a second PDF that puts two pages on each sheet. You can add 0.125 in of bleed for a print shop and leave 0.5 in free for binding."
+  ],
+  [
+   "Can the week start on Monday, and can I show week numbers?",
+   "Yes. The week starts on Sunday or Monday. You can also show ISO week numbers and moon phases."
+  ],
+  [
+   "Can the calendar start in a month other than January?",
+   "Yes. Start in any month of any year from 1900 to 2200, which is useful for school years and business years."
+  ],
+  [
+   "Are my photos uploaded?",
+   "No. Photos and dates are handled in your browser. They are kept in this browser so you can come back to the calendar, and Start again removes them."
+  ],
+  [
+   "What does the export cost?",
+   "Exporting is a one-time $1.99 payment at checkout, with no subscription or account. You get one ZIP with the print PDF, PNG pictures of the pages and an .ics file of your own dates if you added any."
+  ]
+ ],
+ "related": [
+  "collage-maker",
+  "photo-to-sketch",
+  "invitation-maker"
+ ]
+}

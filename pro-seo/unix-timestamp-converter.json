@@ -1,0 +1,54 @@
+{
+ "slug": "unix-timestamp-converter",
+ "name": "Unix Timestamp Converter",
+ "blurb": "Turn epoch numbers into dates and dates into epoch, in any time zone.",
+ "keywords": "unix timestamp converter epoch converter timestamp to date date to timestamp epoch time milliseconds unix time now discord timestamp iso 8601 time zone",
+ "seoTitle": "Unix Timestamp Converter: Epoch to Date and Back",
+ "metaDescription": "Unix timestamp converter that detects seconds, milliseconds, microseconds or nanoseconds and shows the date in any time zone. Converts dates to epoch too.",
+ "h1": "Unix Timestamp Converter",
+ "intro": "Type an epoch number or a date and see it in every common form, in your own zone or any other. It handles the hour that clocks skip and the hour they repeat, converts whole lists, and works out the time between two moments.",
+ "steps": [
+  "Type a timestamp or a date. The unit is worked out from the number of digits, or you can set it.",
+  "Choose a time zone and read the result as a date, ISO 8601, RFC 2822 or an epoch in four units.",
+  "Copy the line you need, or open the List and Difference tabs for more than one value."
+ ],
+ "faq": [
+  [
+   "What is a Unix timestamp?",
+   "It is the number of seconds since midnight UTC on January 1, 1970, not counting leap seconds. It is the same number everywhere in the world. Only the way it is shown depends on the time zone."
+  ],
+  [
+   "How do I know if a timestamp is in seconds or milliseconds?",
+   "Count the digits. Current times have 10 digits in seconds, 13 in milliseconds, 16 in microseconds and 19 in nanoseconds. The tool does this for you and tells you what it used."
+  ],
+  [
+   "What happens when the clocks change?",
+   "If a time happened twice, you choose the first or the second. If a time was skipped, the tool says so and shows the moment that programs normally use instead."
+  ],
+  [
+   "Can I convert a list of timestamps?",
+   "Yes. Put one value on each line, up to 50,000, and numbers and dates can be mixed. The result is a CSV table with UTC and local time."
+  ],
+  [
+   "How do Discord timestamps work?",
+   "Discord turns a code such as <t:1767225600:R> into a time in each reader's own zone. The tool gives you the code for every style with an example of how it looks."
+  ],
+  [
+   "Does it work for dates before 1970?",
+   "Yes. Those timestamps are negative numbers, such as -86400 for December 31, 1969."
+  ],
+  [
+   "Where do the time zone rules come from?",
+   "From your browser, which carries the public time zone database. An up-to-date browser has the current rules."
+  ],
+  [
+   "Is the timestamp converter free?",
+   "Yes. All parts are free to use without signing up."
+  ]
+ ],
+ "related": [
+  "jwt-decoder",
+  "cookie-editor",
+  "json-formatter"
+ ]
+}

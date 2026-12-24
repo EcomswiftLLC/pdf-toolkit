@@ -1,0 +1,54 @@
+{
+ "slug": "json-formatter",
+ "name": "JSON Formatter",
+ "blurb": "Format, check, repair and browse JSON without changing a single digit.",
+ "keywords": "json formatter json validator json beautifier json minifier pretty print json fix json repair json json viewer json tree jsonpath sort keys",
+ "seoTitle": "JSON Formatter, Validator and Repair Tool",
+ "metaDescription": "JSON formatter that shows the exact line and column of a mistake, repairs common errors, and keeps large numbers exactly as written in your browser.",
+ "h1": "JSON Formatter",
+ "intro": "Paste JSON to make it readable, make it small, or find out why it will not parse. Mistakes are explained with their line and column, and common ones can be repaired with a list of every change.",
+ "steps": [
+  "Paste JSON or open a file.",
+  "Choose 2 spaces, 4 spaces, tabs or minified, and sort the names if you like. If something is wrong, go to the mistake or press Repair.",
+  "Copy or download the result, or switch to the tree to search and copy a path or value."
+ ],
+ "faq": [
+  [
+   "How do I find the error in my JSON?",
+   "Paste it in. The tool names the first problem with its line and column, shows that line with the spot marked, and explains it in plain words, such as a comma after the last item."
+  ],
+  [
+   "What can Repair fix?",
+   "Trailing and missing commas, single quotes, comments, names without quotes, Python True, False and None, and similar slips. Every change is listed with its line. Your input stays as it is until you choose to replace it."
+  ],
+  [
+   "Will long numbers be changed?",
+   "No. Numbers are copied as text, so a long ID keeps every digit and 1.50 stays 1.50. If a number is too long for JavaScript to hold exactly, the tool warns you, because other programs may round it."
+  ],
+  [
+   "What happens with duplicate names?",
+   "Both are kept and you get a warning with their place. Most programs silently use only the last one, which can hide a mistake."
+  ],
+  [
+   "How do I get the JSONPath of a value?",
+   "Open the tree view, select the value and copy its path. You can also search names and values and step through the matches."
+  ],
+  [
+   "How large a file can it open?",
+   "Up to 40 MB. Large input is handled in the background so the page keeps responding. Only the start is shown on the screen, but copy and download use all of it."
+  ],
+  [
+   "Is my JSON uploaded?",
+   "No. The work happens in your browser. Your settings are remembered on your device, never the JSON."
+  ],
+  [
+   "Is the JSON formatter free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "json-to-csv-converter",
+  "jwt-decoder",
+  "base64-encoder-decoder"
+ ]
+}

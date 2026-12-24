@@ -1,0 +1,54 @@
+{
+ "slug": "base64-encoder-decoder",
+ "name": "Base64 Encoder and Decoder",
+ "blurb": "Encode and decode text, images and files, with clear errors when something is off.",
+ "keywords": "base64 encoder base64 decoder decode base64 encode base64 image to base64 base64 to image data uri base64url file to base64",
+ "seoTitle": "Base64 Encoder and Decoder for Text, Images and Files",
+ "metaDescription": "Base64 encoder and decoder for text and files. Preview decoded images, make data URIs, use the URL-safe form, and see exactly where a bad string goes wrong.",
+ "h1": "Base64 Encoder and Decoder",
+ "intro": "Turn text or any file into Base64, or turn Base64 back into readable text, an image or a download. The result updates as you type, and a damaged string gets a clear message with the position of the problem.",
+ "steps": [
+  "Choose Encode or Decode.",
+  "Type or paste, or open a file. Set the text encoding, line length, URL-safe form or data URI if you need them.",
+  "Copy the result, or download it as a file."
+ ],
+ "faq": [
+  [
+   "Is Base64 a kind of encryption?",
+   "No. It only writes bytes with 64 safe characters, and anyone can turn it back. Never use it to hide a password or a key."
+  ],
+  [
+   "How do I turn an image into a data URI?",
+   "Choose Encode, open the image and turn on Data URI. The result starts with data:image and can be pasted in HTML or CSS."
+  ],
+  [
+   "Can I turn Base64 back into a file?",
+   "Yes. Paste it with or without the data: part in front. The tool looks at the first bytes to find the type, shows a preview for images, and lets you download the file."
+  ],
+  [
+   "Why do my accents come out wrong?",
+   "The text was probably encoded with another character set. Choose a different text encoding, such as Windows-1252 or UTF-16, until it reads correctly."
+  ],
+  [
+   "What is URL-safe Base64?",
+   "It uses - and _ instead of + and /, so the text can go in an address or file name. It often leaves out the = signs at the end. Decoding accepts both forms."
+  ],
+  [
+   "Why is the result larger than my file?",
+   "Base64 needs four characters for every three bytes, so the text is about a third larger. Line breaks and a data URI add a little more."
+  ],
+  [
+   "Are my files uploaded?",
+   "No. Text and files are read in your browser and are not saved. Only your settings are remembered."
+  ],
+  [
+   "Is the Base64 tool free?",
+   "Yes. Text and files in both directions are free, with no sign-up."
+  ]
+ ],
+ "related": [
+  "url-encoder-decoder",
+  "jwt-decoder",
+  "hash-generator"
+ ]
+}

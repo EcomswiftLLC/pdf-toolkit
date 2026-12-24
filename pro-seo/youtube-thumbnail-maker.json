@@ -1,0 +1,54 @@
+{
+ "slug": "youtube-thumbnail-maker",
+ "name": "YouTube Thumbnail Maker",
+ "blurb": "Design video thumbnails, channel banners and social covers, check them at small size, and export PNG and JPG.",
+ "keywords": "youtube thumbnail maker thumbnail creator video thumbnail design youtube banner maker channel art shorts cover tiktok cover podcast cover art maker twitch banner linkedin banner facebook cover",
+ "seoTitle": "YouTube Thumbnail Maker With a Small-Size Check",
+ "metaDescription": "YouTube thumbnail maker with 25 layouts, photo cutouts, outlined text, a small-size preview and time stamp check. Export PNG, plus JPG under 2 MB.",
+ "h1": "YouTube Thumbnail Maker",
+ "intro": "Start from one of 25 layouts, change the words and photos, and see how the thumbnail reads in a small list before you post it. The same design can become a Shorts cover, channel banner, podcast cover or social header, and your photos stay on your device.",
+ "steps": [
+  "Pick a size and a layout. Changing the size later moves the parts of the design to fit the new shape.",
+  "Change the words and add your photo. You can remove its background, add an outline, and place arrows, circles and badges.",
+  "Read the small-size check, copy the design as version B or C if you want to compare ideas, then export the files."
+ ],
+ "faq": [
+  [
+   "What size should a YouTube thumbnail be?",
+   "The usual size is 1280 × 720 pixels, a 16:9 shape. The tool can also export 1920 × 1080, or both. Sites change their rules from time to time, so check the current help page of the site before a big launch."
+  ],
+  [
+   "Is this tool made by YouTube?",
+   "No. It is an independent tool. It is not made, sponsored or approved by YouTube or any other site named in the size list."
+  ],
+  [
+   "Can I remove the background from my photo?",
+   "Yes. Select the photo and choose Remove background. It runs on your device. The first time, your browser downloads a 46 MB helper file. It works best when the person or object stands out clearly, and you can bring the background back at any time."
+  ],
+  [
+   "Will the file be under 2 MB?",
+   "Every JPG is saved below 2 MB. The PNG has no size limit, so a detailed photo can make it larger. If a site turns the PNG away, use the JPG from the same ZIP."
+  ],
+  [
+   "Which other sizes can I make?",
+   "Covers for Shorts, Reels and TikTok, a YouTube channel banner with the safe area marked, Twitch, Facebook, LinkedIn and X headers, Instagram posts, a 3000 × 3000 podcast cover, and your own size from 200 to 4000 pixels."
+  ],
+  [
+   "How does the small-size check work?",
+   "It draws your design at the size of a small list, on a light and a dark page. It also points out text that is too small, too close in color to the background, or placed where the video length appears."
+  ],
+  [
+   "Are my photos uploaded?",
+   "No. The design is made in your browser. Your photos and your work are also kept in this browser, so they are still there if you leave the page and come back."
+  ],
+  [
+   "How much does it cost to export?",
+   "Making and previewing designs is free. Exporting is a one-time $0.99 payment at checkout, with no subscription or account. You get one ZIP with a PNG and a JPG of every version, and a transparent PNG when the background is off."
+  ]
+ ],
+ "related": [
+  "collage-maker",
+  "font-generator",
+  "photo-to-sketch"
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "slug": "photo-to-sketch",
+ "name": "Photo to Sketch",
+ "blurb": "Turn a photo into a pencil sketch, ink drawing, coloring page or stencil and export it.",
+ "keywords": "photo to sketch picture to drawing photo to pencil sketch photo to line art photo to coloring page image to sketch converter charcoal drawing crosshatch colored pencil stencil maker from photo sketch svg",
+ "seoTitle": "Photo to Sketch: Pencil, Ink, Coloring Page and Stencil",
+ "metaDescription": "Photo to sketch converter with 8 styles, from pencil and charcoal to coloring pages and stencils. Adjust the lines, then export PNG, PDF and SVG files.",
+ "h1": "Photo to Sketch",
+ "intro": "Add a photo and see it as a pencil sketch, soft graphite, charcoal, colored pencil, ink pen, crosshatch, coloring page or stencil. Change the detail, line thickness and paper, compare it with the photo, and export files for screens and print.",
+ "steps": [
+  "Add a photo from your device or a link, then crop, turn or straighten it.",
+  "Choose one of 8 drawing styles and adjust the detail, line thickness, darkness and paper.",
+  "Move the handle to compare the sketch with the photo, then export the ZIP."
+ ],
+ "faq": [
+  [
+   "How do I turn a photo into a coloring page?",
+   "Choose the Coloring page style. It finds the main areas of the photo and draws a closed black outline around each one, then adds small dark details such as eyes and lips. Lower the detail for young children, raise the line thickness for crayons, and print the Letter or A4 PDF."
+  ],
+  [
+   "Which photos work best?",
+   "Photos with clear light, a sharp subject and a plain background. Crop close to the face or the object. Fur, hair and leaves have many tiny edges, so use less detail for the coloring page, or choose pencil or charcoal."
+  ],
+  [
+   "What files do I get?",
+   "A PNG up to 4000 pixels on the long side, a transparent PNG without the paper, and print PDFs for US Letter and A4. Ink pen, coloring page and stencil also include an SVG, unless the drawing has too many tiny marks for a usable file."
+  ],
+  [
+   "Can I cut the stencil with a cutting machine?",
+   "Each of the 2 to 4 layers is saved as its own SVG, which most cutting programs can open. The tool does not add bridges, so loose middle parts fall out when you cut. Add bridges in your cutting program first."
+  ],
+  [
+   "Can I change the paper and line color?",
+   "Yes. Choose white, cream, gray, kraft or pale blue paper, or any color, and add paper texture. The line color can be graphite, black, sepia, navy, red chalk or your own. Colored pencil takes its colors from the photo."
+  ],
+  [
+   "Is the sketch made by artificial intelligence?",
+   "No. The tool measures light, color and edges in your photo and draws pencil strokes, hatching or outlines from them. It does not invent features that are not in the photo."
+  ],
+  [
+   "Is my photo uploaded?",
+   "No. The drawing is made in your browser. The photo is kept in this browser so you can come back to it, and Start again removes it."
+  ],
+  [
+   "What does the export cost?",
+   "Exporting is a one-time $0.99 payment at checkout, with no subscription or account. You get one ZIP with the PNG files, the print PDFs and, for the line styles, the SVG."
+  ]
+ ],
+ "related": [
+  "png-to-svg",
+  "collage-maker",
+  "calendar-maker"
+ ]
+}

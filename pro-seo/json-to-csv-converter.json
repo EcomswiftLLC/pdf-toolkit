@@ -1,0 +1,54 @@
+{
+ "slug": "json-to-csv-converter",
+ "name": "JSON to CSV Converter",
+ "blurb": "Turn JSON into a clean spreadsheet file, or CSV back into nested JSON.",
+ "keywords": "json to csv converter csv to json convert json to excel flatten json jsonl to csv ndjson nested json csv delimiter utf-8 bom",
+ "seoTitle": "JSON to CSV Converter with Nested Data and Excel Options",
+ "metaDescription": "JSON to CSV converter that flattens nested objects, joins or expands lists, and opens cleanly in Excel. Convert CSV back to JSON with types and nested keys.",
+ "h1": "JSON to CSV Converter",
+ "intro": "Turn an API response or JSON Lines file into a table you can open in a spreadsheet, or turn a CSV back into nested JSON. You choose the columns, how lists are handled and how the file is written.",
+ "steps": [
+  "Paste JSON, JSON Lines or CSV, or open a file, and pick the direction.",
+  "Choose which list becomes the rows, how nested names and lists are written, and which columns to keep and in what order.",
+  "Check the preview and the row count, then copy or download the file."
+ ],
+ "faq": [
+  [
+   "How are nested objects turned into columns?",
+   "Each nested value gets its own column. The name shows the path, such as customer.name, or customer[name] if you prefer brackets."
+  ],
+  [
+   "What happens to lists inside a row?",
+   "You decide. Join them in one cell, give each item its own numbered column, or make one row per item with the other values repeated."
+  ],
+  [
+   "Why does Excel show strange letters in a CSV?",
+   "Excel often guesses the wrong encoding. Keep the Excel option in File settings on. It adds a byte order mark, which tells Excel that the file is UTF-8."
+  ],
+  [
+   "Are leading zeros kept?",
+   "Yes. When CSV becomes JSON, values such as 02139 stay text. Excel may still drop the zeros when it opens a CSV, so import the column as text there."
+  ],
+  [
+   "What does the formula guard do?",
+   "A cell that starts with =, +, - or @ can run as a formula in a spreadsheet. The guard puts an apostrophe in front of risky cells. Turn it on when the data came from other people. It changes those cells, so leave it off for data that goes to a program."
+  ],
+  [
+   "Can I convert JSON Lines?",
+   "Yes. JSON Lines, also called NDJSON, is recognized when you paste or open it, with one record on each line."
+  ],
+  [
+   "Does my data leave my computer?",
+   "No. The conversion runs in your browser, and only your settings are remembered."
+  ],
+  [
+   "Is the converter free?",
+   "Yes. Both directions are free, with no sign-up and no row limit beyond the 40 MB input size."
+  ]
+ ],
+ "related": [
+  "json-formatter",
+  "base64-encoder-decoder",
+  "url-encoder-decoder"
+ ]
+}

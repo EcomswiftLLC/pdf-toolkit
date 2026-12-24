@@ -1,0 +1,54 @@
+{
+ "slug": "certificate-maker",
+ "name": "Certificate Maker",
+ "blurb": "Make one certificate or a whole class set from a list, and export print-ready PDFs with your names filled in.",
+ "keywords": "certificate maker certificate generator bulk certificate generator certificate of completion certificate of achievement award certificate maker employee of the month certificate kids certificate training certificate certificates from csv",
+ "seoTitle": "Certificate Maker: Single or Bulk From a List",
+ "metaDescription": "Certificate maker with 17 designs, signatures, a seal and a QR code. Make one certificate or up to 500 from a list or CSV, then export print-ready PDFs.",
+ "h1": "Certificate Maker",
+ "intro": "Write the wording once, then make a single certificate or paste a list and fill in up to 500 names, courses and dates. Add signatures, a logo and a seal, check each one, and export one ZIP with print-ready PDFs.",
+ "steps": [
+  "Pick the type of certificate and edit the title, text, issuer and date.",
+  "Choose a design, add signatures, a seal or a logo, and paste a list or open a CSV if you need more than one.",
+  "Step through the previews, look at any flagged names, then export the certificates."
+ ],
+ "faq": [
+  [
+   "How do I make certificates from a list or spreadsheet?",
+   "Paste the rows from your spreadsheet or open a CSV file. Choose which column holds the name, and write words such as {course} or {hours} in the text where the other columns should appear. One export covers up to 500 people."
+  ],
+  [
+   "What is in the export?",
+   "One ZIP with a print-ready PDF and a list of names and certificate numbers as CSV. A list also gives you one PDF with every certificate, a separate PDF named after each person, and PNG pictures for up to 50 people."
+  ],
+  [
+   "Are these official or accredited certificates?",
+   "No. The tool makes the document only. The issuer is responsible for what a certificate states, and for having the right to use any name, logo or signature on it. It is not an accreditation or a recognized qualification."
+  ],
+  [
+   "How do I add a signature?",
+   "Type a name in a handwriting style, draw with a mouse or finger, or upload a photo of ink on white paper. There is room for two signatures. You can also leave the line empty and sign the printed certificate by hand. Only use a signature with that person's permission."
+  ],
+  [
+   "How does certificate numbering work?",
+   "Choose the text before the number, the first number and how many digits it has. Each row then gets the next number. If your list already has a number column, choose that column instead. The CSV in the ZIP keeps a record."
+  ],
+  [
+   "Which paper sizes are supported?",
+   "US Letter and A4, landscape or portrait, at exact size. Choose a 0.25 in white margin for home printers, a design that runs to the edge, or a print shop file with 0.125 in of bleed and optional crop marks."
+  ],
+  [
+   "Is my list of names uploaded?",
+   "No. The certificates are made in your browser. Your list and design are kept in this browser so you can come back to them, and Start again clears them. On a shared computer, clear the list when you finish."
+  ],
+  [
+   "What does the export cost?",
+   "Exporting is a one-time $1.99 payment at checkout, with no subscription or account. The price is the same for one certificate or a list of 500."
+  ]
+ ],
+ "related": [
+  "signature-generator",
+  "invitation-maker",
+  "business-card-maker"
+ ]
+}

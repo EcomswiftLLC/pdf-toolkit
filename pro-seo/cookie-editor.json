@@ -1,0 +1,54 @@
+{
+ "slug": "cookie-editor",
+ "name": "Cookie Editor and Converter",
+ "blurb": "Edit exported cookies and convert them between JSON, cookies.txt, headers and test formats.",
+ "keywords": "cookie editor cookie converter json to netscape cookies.txt set-cookie builder cookie header parser playwright storagestate puppeteer cookies httponly samesite secure edit cookies online",
+ "seoTitle": "Cookie Editor and Converter: JSON, Netscape, Headers",
+ "metaDescription": "Cookie editor for exported cookies. Edit values, expiry and flags, spot problems, and convert between JSON, cookies.txt, Playwright, headers and curl.",
+ "h1": "Cookie Editor and Converter",
+ "intro": "Paste or open cookies you exported from your browser, edit them in a table, and write them in the format your test, script or browser needs. A second mode builds a Set-Cookie header and checks it against the rules browsers apply.",
+ "steps": [
+  "Paste cookies or open an export. JSON, cookies.txt, Cookie and Set-Cookie headers and rows copied from DevTools are recognized for you.",
+  "Edit values, domains, expiry and flags in the table, one cookie at a time or many together. Warnings show what a browser would refuse.",
+  "Choose the output format, read the note on what it leaves out, then copy or download the result."
+ ],
+ "faq": [
+  [
+   "Can this page edit the cookies in my browser?",
+   "No. Browsers do not let a web page read or change the cookies of other sites. This tool works on cookies that you export and paste. To edit cookies live, you need a browser extension, such as the Cookie Editor extension for Microsoft Edge on this site: https://www.ecomswiftllc.com/extensions/cookie-editor-extension"
+  ],
+  [
+   "Which cookie formats can it read?",
+   "JSON from common cookie extensions, Playwright storageState, Puppeteer JSON, Netscape cookies.txt with #HttpOnly_ lines, a Cookie request header, one or many Set-Cookie headers, and rows copied from the cookie table in DevTools."
+  ],
+  [
+   "How do I convert JSON cookies to Netscape cookies.txt?",
+   "Paste the JSON, choose Netscape cookies.txt as the output format, and download the file. That format has no place for SameSite or Partitioned, and the tool says so below the result."
+  ],
+  [
+   "Is it safe to paste cookies here?",
+   "The cookies are read by code in your own browser. They are not uploaded, not saved and not put in the page address. A session cookie works like a password, so use only your own and never share an export."
+  ],
+  [
+   "Why does a cookie have a warning?",
+   "The tool checks for expired cookies, more than 4,096 bytes, SameSite=None without Secure, the __Host- and __Secure- name rules, characters that are not allowed, duplicates, and lifetimes over 400 days, which Chrome shortens."
+  ],
+  [
+   "Why does the document.cookie script skip some cookies?",
+   "A script cannot set an HttpOnly cookie. Those are left out and counted in the note, so you know what is missing."
+  ],
+  [
+   "Can I build a Set-Cookie header?",
+   "Yes. The builder has starting points for a session, a preference, an embedded widget and deleting a cookie. It checks the rules as you type and shows matching code for Express, PHP, Flask and nginx."
+  ],
+  [
+   "Is the cookie editor free?",
+   "Yes. Editing, converting, copying and downloading are free, and you do not need an account."
+  ]
+ ],
+ "related": [
+  "jwt-decoder",
+  "json-formatter",
+  "unix-timestamp-converter"
+ ]
+}

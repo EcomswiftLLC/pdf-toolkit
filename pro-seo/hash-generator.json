@@ -1,0 +1,54 @@
+{
+ "slug": "hash-generator",
+ "name": "Hash Generator",
+ "blurb": "Hash text and large files, compare checksums and make HMAC signatures.",
+ "keywords": "hash generator sha256 generator md5 generator sha1 sha512 sha3 crc32 checksum file hash hmac generator verify checksum sha256sum",
+ "seoTitle": "Hash Generator: SHA-256, MD5, SHA-512 and File Checksum",
+ "metaDescription": "Hash generator for text and files with SHA-256, SHA-512, SHA3-256, MD5, SHA-1 and CRC32. Compare a download with its checksum and create HMAC values.",
+ "h1": "Hash Generator",
+ "intro": "Get the hash of a text or of several files at once, and check a download against the checksum its maker published. Large files are read in pieces on your device, so nothing is uploaded.",
+ "steps": [
+  "Choose text or files, and check the hash types you need.",
+  "Type the text or add the files. Add a secret key if you need an HMAC.",
+  "Copy a hash, paste an expected checksum to compare, or download a checksum file."
+ ],
+ "faq": [
+  [
+   "How do I check that a download is not damaged?",
+   "Add the file, then paste the checksum from the download page in the Expected checksum box. The tool recognizes the type and says if it matches."
+  ],
+  [
+   "Which hash should I use?",
+   "SHA-256 is the usual choice. Use MD5, SHA-1 or CRC32 only to match an older list or to spot a copy error, because they do not protect against somebody who changes a file on purpose."
+  ],
+  [
+   "Can I use a hash to store passwords?",
+   "Not a plain one. These hashes are fast, so guesses are fast too. Use a password function such as Argon2, scrypt or bcrypt on your server."
+  ],
+  [
+   "How large can a file be?",
+   "There is no set limit. Files are read in pieces, with a progress bar and a Cancel button for large ones. The time depends on your device and on how many types you choose."
+  ],
+  [
+   "Why is my text hash different from the one in my terminal?",
+   "The usual reason is an extra line break. The echo command adds one at the end, and Windows files use other line endings. The tool tells you when the text ends in a space or line break."
+  ],
+  [
+   "What is an HMAC?",
+   "It is a hash that also uses a secret key. It shows that a message came from someone who has the key, which is how many webhooks are signed."
+  ],
+  [
+   "Are my files or keys uploaded or saved?",
+   "No. Both are read only in your browser, and only your settings are remembered."
+  ],
+  [
+   "Is the hash generator free?",
+   "Yes. All hash types, file checks and checksum files are free, without an account."
+  ]
+ ],
+ "related": [
+  "base64-encoder-decoder",
+  "jwt-decoder",
+  "url-encoder-decoder"
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "slug": "url-encoder-decoder",
+ "name": "URL Encoder and Decoder",
+ "blurb": "Encode values, decode addresses, edit parameters and drop tracking tags.",
+ "keywords": "url encoder url decoder percent encoding encodeuricomponent decode url query string parser remove utm parameters punycode url parser",
+ "seoTitle": "URL Encoder and Decoder with Query Parameter Editor",
+ "metaDescription": "URL encoder and decoder for single values, whole addresses and lists. Split a link into parts, edit its parameters, and remove tracking tags in one click.",
+ "h1": "URL Encoder and Decoder",
+ "intro": "Encode a value so it survives inside a link, or decode an address full of percent signs. The second mode splits a link into its parts, lets you edit each parameter, and removes tracking tags.",
+ "steps": [
+  "Choose to encode or decode text, or to split an address.",
+  "Paste your text or link. Pick the kind of encoding, or change the parameters in the table.",
+  "Copy the finished text or address."
+ ],
+ "faq": [
+  [
+   "What is the difference between encoding a value and a whole address?",
+   "Encoding a value also changes / ? & and =, so it can sit inside a parameter. Encoding a whole address leaves those signs alone, because the address needs them to work."
+  ],
+  [
+   "Should a space be %20 or +?",
+   "Both are used. %20 works everywhere in an address. The plus sign means a space only in form data and query strings. Choose the form value option when a form expects +."
+  ],
+  [
+   "Why do I see %2520 in my link?",
+   "The text was encoded twice. The % sign of %20 became %25. The tool notices this when you decode and shows the fully decoded text as well."
+  ],
+  [
+   "Which tracking parameters does it remove?",
+   "Common ones such as the utm_ family, gclid and fbclid. The button says how many it found, and other parameters stay as they are. You can also uncheck any row yourself."
+  ],
+  [
+   "Can I decode many lines at once?",
+   "Yes. Turn on Each line on its own, and every line is handled separately. This is useful for a list of links from a report."
+  ],
+  [
+   "What does the xn-- form of a domain mean?",
+   "It is punycode, the plain letter form of a domain with accents or other scripts. The tool shows both forms, which helps you notice a look-alike name."
+  ],
+  [
+   "Is my link sent anywhere?",
+   "No. The address is read in your browser and is not opened, uploaded or saved."
+  ],
+  [
+   "Is this URL tool free?",
+   "Yes. Encoding, decoding and the parameter editor are free, without an account."
+  ]
+ ],
+ "related": [
+  "base64-encoder-decoder",
+  "json-formatter",
+  "unix-timestamp-converter"
+ ]
+}
