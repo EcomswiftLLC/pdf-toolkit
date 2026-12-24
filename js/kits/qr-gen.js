@@ -1,4 +1,5 @@
 // QR code generator workbench (all types). mountGenerator(container, { start }) returns a cleanup function.
+import { dropAndLink } from '../linkload.js';
 import { h, icon, panel, field, textarea, seg, check, range, row, note, announce, saveBlob, emit, uid, debounce } from '../ui.js';
 import { TYPES, buildPayload, encode, scanRisks, normHex, contrastRatio, drawCanvas, toSvg, toPngBlob, cellSizeFor, prepareLogo, LEVELS } from './qr-core.js';
 
@@ -121,6 +122,7 @@ export function mountGenerator(container, { start = 'url', gate = null } = {}) {
   const logoClear = h('button', { type: 'button', class: 'btn btn-quiet btn-sm', hidden: true }, icon('x', 'sm'), 'Remove logo');
   const logoEl = h('div', { class: 'opt lt-field' }, h('label', { class: 't', for: `${gid}-logo` }, 'Center logo (optional)'), h('div', { class: 'qr-logo-row' }, logoInput, logoClear),
     h('p', { class: 'help' }, 'The picture stays on your device. It is shrunk to about a fifth of the code width, and the correction level is set to H so the code still scans.'), logoErr);
+  dropAndLink(logoInput, logoEl);
   logoInput.addEventListener('change', async () => {
     logoErr.textContent = '';
     const f = logoInput.files && logoInput.files[0]; if (!f) return;

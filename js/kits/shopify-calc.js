@@ -1,6 +1,7 @@
 // Shopify tools that run fully in the browser: profit margin calculator, product CSV validator, policy generator, 301 redirect mapper.
 // All logic lives in ./shopify-calc-lib.js (pure functions, tested in Node). Nothing here sends data anywhere.
 // Classes are prefixed shc- (see css/kit-shopify-calc.css).
+import { linkOption, dropAndLink } from '../linkload.js';
 import { registerIcons } from '../core.js';
 import { h, icon, field, textarea, select, seg, check, panel, answer, note, copyButton, downloadButton, bind, announce, stack, row, stats, setStats, uid, debounce } from '../ui.js';
 import { ctaStack, ctaShopify, ctaServices, tableOf, pill } from './shopify-lib.js';
@@ -264,6 +265,7 @@ function mountCsv(root) {
   for (const ev of ['dragenter', 'dragover']) drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); });
   for (const ev of ['dragleave', 'drop']) drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); });
   drop.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) loadFile(f); });
+  drop.append(linkOption({ accept: fileIn.accept, onFiles: f => loadFile(f[0]), drop }));
   const runPaste = () => { const t = paste.get(); fileErr.textContent = ''; if (!t.trim()) { results.hidden = true; source = null; return; } fileMsg.textContent = ''; source = { text: t, name: '', size: t.length }; runCheck(t, '', t.length); };
   run.addEventListener('click', () => { if (!paste.get().trim()) { fileErr.textContent = 'Paste your CSV text above, or choose a file.'; paste.input.focus(); return; } runPaste(); });
   paste.input.addEventListener('input', debounce(() => { if (paste.get().trim().length) runPaste(); else { results.hidden = true; } }, 700));
@@ -488,10 +490,10 @@ function mountRedirects(root) {
         edits.clear(); recalc(); announce(`Loaded ${rec.length} lines from ${f.name}.`);
       } catch (e) { fileErr.textContent = 'That file could not be read. Try a plain CSV or text file.'; }
     });
-    return h('span', {}, inp, lab);
+    return dropAndLink(inp, h('div', { class: 'shc-pick' }, h('span', {}, inp, lab)));
   };
   const fileErr = h('p', { class: 'err-t', role: 'alert' });
-  const inputs = panel('Your URLs', h('div', { class: 'shc-two' }, h('div', {}, oldBox.el, h('div', { class: 'lt-bar' }, mkFile('Load old URLs from a CSV', oldBox))), h('div', {}, newBox.el, h('div', { class: 'lt-bar' }, mkFile('Load new URLs from a CSV', newBox)))), row(bare, keepQ), fileErr);
+  const inputs = panel('Your URLs', h('div', { class: 'shc-two' }, h('div', {}, oldBox.el, mkFile('Load old URLs from a CSV', oldBox)), h('div', {}, newBox.el, mkFile('Load new URLs from a CSV', newBox))), row(bare, keepQ), fileErr);
   inputs.classList.add('shc-form');
 
   const sum = h('p', { class: 'shc-status', role: 'status' });

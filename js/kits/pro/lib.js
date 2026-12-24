@@ -1,4 +1,5 @@
 // Shared parts of the Pro seller tools. Reuses the Business tools helpers and adds CSV, file drop, zip, money and report pages.
+import { linkOption } from '../../linkload.js';
 import { h, icon, announce } from '../../core.js';
 import { canvasOf, canvasesToPdf, userError, loadScript, VENDOR } from '../office-lib.js';
 export { h, icon, announce };
@@ -15,6 +16,7 @@ export function fileDrop({ title, hint, accept, multiple, onFiles, button = 'Cho
   ['dragenter', 'dragover'].forEach(t => box.addEventListener(t, e => { e.preventDefault(); box.classList.add('over'); }));
   ['dragleave', 'drop'].forEach(t => box.addEventListener(t, e => { e.preventDefault(); box.classList.remove('over'); }));
   box.addEventListener('drop', e => { const f = [...(e.dataTransfer?.files || [])]; if (f.length) onFiles(multiple ? f : f.slice(0, 1)); });
+  box.append(linkOption({ accept, multiple, onFiles, drop: box }));
   return box;
 }
 

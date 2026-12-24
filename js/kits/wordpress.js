@@ -1,5 +1,6 @@
 // WordPress tools: theme detector, plugin detector, version checker (they read a site's public pages through audit.ecomswiftllc.com)
 // and the salt generator (runs fully in the browser). Export WORDPRESS_TOOLS.
+import { dropAndLink } from '../linkload.js';
 import { registerIcons } from '../core.js';
 import { select, seg, textarea, check, field, copyButton, downloadButton } from '../ui.js';
 import { ring } from './shopify-audit.js';
@@ -251,7 +252,7 @@ function mountReplace(c) {
     out.ta.set(r.text);
     status.textContent = r.count ? `Replaced ${r.count.toLocaleString('en-US')} ${r.count === 1 ? 'match' : 'matches'}. ${r.fixed ? r.fixed.toLocaleString('en-US') + ' stored text lengths were recalculated so WordPress can still read them.' : 'No stored text lengths needed fixing.'}` : 'No matches found. Check the old text and the upper and lower case setting.';
   } }, 'Replace');
-  c.append(pn(null, h('p', { class: 'sh-intro' }, 'Replace addresses or text in a database export without breaking WordPress. Normal find and replace corrupts the stored lengths of serialized data. This tool fixes them. Everything runs in your browser.'), input, h('div', { class: 'opt lt-field' }, h('span', { class: 't' }, 'Or open a file'), file), pairs, esc, ci, h('div', { class: 'lt-bar' }, run), status),
+  c.append(pn(null, h('p', { class: 'sh-intro' }, 'Replace addresses or text in a database export without breaking WordPress. Normal find and replace corrupts the stored lengths of serialized data. This tool fixes them. Everything runs in your browser.'), input, dropAndLink(file, h('div', { class: 'opt lt-field' }, h('span', { class: 't' }, 'Or open a file'), file)), pairs, esc, ci, h('div', { class: 'lt-bar' }, run), status),
     pn(null, out.el, note('Always keep a backup of the original export. Import the result into a copy of the database first and check the site before you use it live.', 'warn')), wpHelp('We move WordPress sites without downtime or broken links. Tell us about your move.'));
 }
 

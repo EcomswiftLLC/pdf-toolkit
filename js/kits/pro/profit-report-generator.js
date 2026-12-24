@@ -1,4 +1,5 @@
 // Profit report generator: drop seller exports, add your costs, export the full report.
+import { dropAndLink } from '../../linkload.js';
 import { h, icon, announce, store, exporter, userError, fileDrop, parseCSV, readText, money, CURRENCIES, tiles, panel, field, select, check, debounce } from './lib.js';
 import { TYPES, readTable, detectType, autoMap, missingFields, dateOrder, combine, compute, listProducts, parseCosts, amount } from './profit-report-generator-core.js';
 import { buildZip, bridge } from './profit-report-generator-report.js';
@@ -153,7 +154,7 @@ export function mountProfit(container, { slug, gate }) {
   }
   productsBox.append(
     h('p', { class: 'muted prc-unit' }, ''),
-    h('div', { class: 'prc-row' }, h('button', { class: 'btn btn-quiet btn-sm prc-tap', type: 'button', onclick: () => costCsv.click() }, icon('upload', 'sm'), 'Import cost CSV'), costCsv),
+    dropAndLink(costCsv, h('div', {}, h('div', { class: 'prc-row' }, h('button', { class: 'btn btn-quiet btn-sm prc-tap', type: 'button', onclick: () => costCsv.click() }, icon('upload', 'sm'), 'Import cost CSV'), costCsv))),
     costMsg, search.el, h('p', { class: 'muted prc-none' }, 'Products appear here when a file with product lines is added.'), prodList, moreBtn);
 
   function rowsEditor(listKey, blank, label, makeRow, addText) {

@@ -1,4 +1,5 @@
 // Invoice and packing slip generator. The document is drawn on a canvas, so the preview matches the PDF and any language works.
+import { dropAndLink } from '../linkload.js';
 import { h, icon, panel, field, textarea, select, seg, announce, debounce } from '../ui.js';
 import { store, canvasOf, canvasesToPdf, previewOf, exporter, readImage, fileSafe, userError } from './office-lib.js';
 
@@ -197,7 +198,7 @@ export function mountInvoice(container, { slug, start, gate }) {
   items();
   container.replaceChildren(h('div', { class: 'bz-grid' },
     h('div', { class: 'bz-form' },
-      panel('Document', typeSeg.el, h('div', { class: 'bz-2' }, paperSeg.el, h('div', { class: 'opt lt-field' }, h('span', { class: 't' }, 'Accent color'), swatches)), h('div', { class: 'opt lt-field' }, h('span', { class: 't' }, 'Logo (optional)'), logoIn, logoX)),
+      panel('Document', typeSeg.el, h('div', { class: 'bz-2' }, paperSeg.el, h('div', { class: 'opt lt-field' }, h('span', { class: 't' }, 'Accent color'), swatches)), dropAndLink(logoIn, h('div', { class: 'opt lt-field' }, h('span', { class: 't' }, 'Logo (optional)'), logoIn, logoX))),
       panel('From and to', A('from', 'From', { placeholder: 'Business name\nStreet, city, postcode\nEmail, phone, tax ID' }), h('div', { class: 'bz-2' }, A('to', 'Bill to', { placeholder: 'Customer name\nAddress' }), A('shipTo', 'Ship to (optional)', { placeholder: 'If different' }))),
       panel('Details', h('div', { class: 'bz-2' }, T('number', 'Invoice number'), T('order', 'Order number (optional)')), h('div', { class: 'bz-3' }, T('date', 'Date', { type: 'date' }), due, cur)),
       panel('Items', list, add, money, A('notes', 'Notes', { rows: 2 })),

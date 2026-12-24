@@ -1,4 +1,5 @@
 // Google search result preview and meta tag generator. Widths are measured on a canvas in the fonts Google's results use.
+import { dropAndLink } from '../../linkload.js';
 import { h, icon, announce, saveBlob, store, clean, esc, isUrl, card, btn, binder, chips, checklist, liveLine, sampleBar, codeBox, copyButton } from './b-lib.js';
 import { parseCSV, csvBlob } from '../pro/lib.js';
 
@@ -205,13 +206,13 @@ export function mountSerp(container, { slug }) {
       h('div', { class: 'bz-side' }, card('Checks', status, ul))),
     card('Meta tags and social cards',
       h('div', { class: 'bz-2' }, B.text('ogImage', 'Share image URL', { type: 'url', placeholder: 'https://.../image-1200x630.jpg' }), B.text('ogAlt', 'Image description (alt text)')),
-      h('div', { class: 'grb-pick' }, h('span', { class: 'grb-t' }, 'Preview an image from your device'), imgIn, imgInfo),
+      dropAndLink(imgIn, h('div', { class: 'grb-pick' }, h('span', { class: 'grb-t' }, 'Preview an image from your device'), imgIn, imgInfo)),
       h('details', { class: 'grb-more' }, h('summary', {}, 'Social options'),
         h('div', { class: 'bz-2' }, B.text('ogTitle', 'Social title (if different)'), B.text('ogDesc', 'Social description (if different)')),
         h('div', { class: 'bz-3' }, B.pick('ogType', 'Open Graph type', ['website', 'article', 'product', 'profile']), B.pick('twCard', 'X card', [['summary_large_image', 'Large image'], ['summary', 'Small image']]), B.text('twSite', 'X handle', { placeholder: '@brand' }))),
       social,
       h('div', { class: 'grb-head' }, tabs, copyButton(() => metaBlocks(s)[tab], 'Copy tags')), code,
       h('p', { class: 'help' }, 'Paste these inside the <head> of your page. Social previews above are approximations.')),
-    card('Bulk check', bulkField, h('div', { class: 'grb-bar' }, h('label', { class: 'grb-t' }, 'Or upload a CSV ', csvIn), dl), bsum, list)));
+    card('Bulk check', bulkField, dropAndLink(csvIn, h('div', {}, h('div', { class: 'grb-bar' }, h('label', { class: 'grb-t' }, 'Or upload a CSV ', csvIn), dl))), bsum, list)));
   update(); drawBulk();
 }

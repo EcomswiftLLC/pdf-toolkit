@@ -2,6 +2,7 @@
 import { h, icon, fmtBytes, plural, sniff, sniffPdfLoose, LIMITS, AppError, Cancelled, saveBlob, emit, announce, uiHost, tick, toRanges, parseIndexes } from './core.js';
 import { loadDoc, openRender, renderPage, ensureLibs } from './pdfx.js';
 import { imageInfo, TYPE_LABEL, dims } from './kits/image-lib.js';
+import { linkOption } from './linkload.js';
 import { createFileGate, isPaidTool, safeThumb } from './filegate.js';
 
 const MAX_TOTAL = 200 * 1024 * 1024;
@@ -132,6 +133,7 @@ export function mountTool(root, tool, ctx = {}) {
     for (const ev of ['dragenter', 'dragover']) sheet.addEventListener(ev, e => { e.preventDefault(); sheet.classList.add('over'); });
     for (const ev of ['dragleave', 'drop']) sheet.addEventListener(ev, e => { e.preventDefault(); sheet.classList.remove('over'); });
     sheet.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+    sheet.querySelector('.btn-primary').after(linkOption({ accept: input.accept, multiple: tool.multi, onFiles: addFiles, drop: sheet }));
     stage.replaceChildren(sheet);
   }
 
@@ -176,6 +178,7 @@ export function mountTool(root, tool, ctx = {}) {
     const noteText = tool.listNote !== undefined ? tool.listNote : 'Drag to reorder, or use the arrow buttons. Files are combined from top to bottom.';
     const note = tool.multi && noteText ? h('p', { class: 'muted', style: 'font-size:14px;margin:0 0 12px' }, noteText) : null;
     const el = h('section', { class: 'card panel', 'aria-label': 'Files' }, h('div', { class: 'tools-bar' }, countEl, h('span', { class: 'sp' }), addBtn), note, listEl);
+    if (tool.multi) el.append(linkOption({ accept: input.accept, multiple: true, onFiles: addFiles, drop: el, label: 'Add from a link' }));
     el.addEventListener('dragover', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
     el.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files.length) { e.preventDefault(); addFiles(e.dataTransfer.files); } });
     renderList();

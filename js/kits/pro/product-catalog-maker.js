@@ -1,4 +1,5 @@
 // Product catalog and wholesale line sheet maker: CSV or manual entry -> one designed PDF.
+import { dropAndLink } from '../../linkload.js';
 import { h, icon, announce, panel, field, textarea, select, seg, check, debounce, store, exporter, userError, fileDrop, tiles, previewOf, toBlob, pdfLib, readImage, fileSafe, canvasOf, CURRENCIES } from './lib.js';
 import { parseTable, ticker } from './store-migration-converter-core.js';
 import { idbGet, idbSet, idbDel } from './store-migration-converter-idb.js';
@@ -196,7 +197,7 @@ export function mountCatalog(container, { slug, gate }) {
       h('div', { class: 'prd-card-h' }, h('span', {}, 'Product ' + (n + 1)), h('button', { class: 'iconbtn', type: 'button', 'aria-label': 'Remove product ' + (n + 1), disabled: s.manual.length === 1, onclick: () => { s.manual.splice(n, 1); drawManual(); changed(); announce('Product removed.'); } }, icon('trash', 'sm'))),
       h('div', { class: 'bz-2' }, f('name', 'Name'), f('type', 'Type or section')),
       h('div', { class: 'bz-3' }, f('sku', 'SKU'), f('retail', 'Retail price', { inputmode: 'decimal' }), f('wholesale', 'Wholesale', { inputmode: 'decimal' }), f('moq', 'MOQ', { inputmode: 'numeric' })),
-      f('options', 'Options, separated by commas', { placeholder: 'Small, Medium, Large' }), f('desc', 'Short description'), h('div', { class: 'prd-filebtn' }, pick, file));
+      f('options', 'Options, separated by commas', { placeholder: 'Small, Medium, Large' }), f('desc', 'Short description'), dropAndLink(file, h('div', {}, h('div', { class: 'prd-filebtn' }, pick, file)), 'Drop a picture, or use a link'));
   };
   const drawManual = () => man.replaceChildren(...s.manual.map(card));
   const addProduct = h('button', { class: 'btn btn-quiet btn-sm', type: 'button', onclick: () => { if (s.manual.length >= 150) return; s.manual.push(NEW(Math.max(0, ...s.manual.map(m => m.id)) + 1)); drawManual(); changed(); man.lastChild.querySelector('input').focus(); } }, '+ Add product');
@@ -299,7 +300,7 @@ export function mountCatalog(container, { slug, gate }) {
         h('div', { class: 'bz-2' }, G('paper', 'Paper', [{ v: 'a4', t: 'A4' }, { v: 'letter', t: 'US Letter' }]), G('style', 'Headings', [{ v: 'modern', t: 'Modern' }, { v: 'editorial', t: 'Editorial' }]))),
       panel('4. Cover', h('div', { class: 'bz-2' }, T('brand', 'Brand name'), T('title', 'Catalog title', { placeholder: 'Wholesale Line Sheet' })), h('div', { class: 'bz-2' }, T('subtitle', 'Subtitle'), T('season', 'Season or date')),
         S('coverStyle', 'Cover pictures', [{ v: 'mosaic', t: 'Three product pictures' }, { v: 'single', t: 'One large picture' }, { v: 'plain', t: 'No picture' }]),
-        h('div', { class: 'opt lt-field' }, h('span', { class: 't' }, 'Logo (optional)'), h('div', { class: 'prd-filebtn' }, logoBtn, logoX, logoIn))),
+        dropAndLink(logoIn, h('div', { class: 'opt lt-field' }, h('span', { class: 't' }, 'Logo (optional)'), h('div', { class: 'prd-filebtn' }, logoBtn, logoX, logoIn)))),
       panel('5. Prices and layout', S('currency', 'Currency', CURRENCIES.map(c => ({ v: c, t: c }))), wholesaleBox,
         h('div', { class: 'bz-2' }, S('section', 'Group into sections by', [{ v: 'type', t: 'Product type' }, { v: 'collection', t: 'Collection' }, { v: 'vendor', t: 'Vendor' }, { v: 'none', t: 'No sections' }]), S('sort', 'Order products by', [{ v: 'file', t: 'File order' }, { v: 'name', t: 'Name' }, { v: 'price', t: 'Price, low to high' }])),
         h('div', { class: 'prd-checks' }, C('showSku', 'Show SKUs'), C('showOptions', 'Show options'), C('showDesc', 'Show descriptions'), C('toc', 'Table of contents'), C('orderForm', 'Fillable order form'), C('termsPage', 'Contact and terms page'))),

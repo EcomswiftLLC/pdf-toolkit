@@ -13,7 +13,7 @@ const noKits = { name: 'no-kits', setup(b) {
 // Website and store tools only (js/element.shop.bundle.js): the lighter file the tool pages of that kit load, so they open fast.
 const shopOnly = { name: 'shop-only', setup(b) {
   b.onResolve({ filter: /\/registry\.js$/ }, () => ({ path: 'registry-shop', namespace: 'shopreg' }));
-  b.onResolve({ filter: /kit-(image|text|calc|qr|media|studio|studio-tools)\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
+  b.onResolve({ filter: /kit-(image|text|calc|qr|media|studio|studio-tools|office|pro-[a-z]|grow-[a-z])\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
   b.onLoad({ filter: /.*/, namespace: 'shopreg' }, () => ({ contents: `import { SHOPIFY_TOOLS, WEBSITE_TOOLS } from ${JSON.stringify(path.resolve('js/kits/shopify.js').replace(/\\/g, '/'))};
 import { WORDPRESS_TOOLS } from ${JSON.stringify(path.resolve('js/kits/wordpress.js').replace(/\\/g, '/'))};
 export const KITS = [{ id: 'website', label: 'Website', title: 'Website tools', tools: WEBSITE_TOOLS }, { id: 'shopify', label: 'Shopify', title: 'Shopify tools', tools: SHOPIFY_TOOLS }, { id: 'wordpress', label: 'WordPress', title: 'WordPress tools', tools: WORDPRESS_TOOLS }];

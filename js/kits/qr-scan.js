@@ -1,4 +1,5 @@
 // QR code reader: decodes a picture (upload, drop, paste) or the camera, entirely on this device.
+import { linkOption } from '../linkload.js';
 import { h, icon, panel, textarea, note, announce, copyButton } from '../ui.js';
 import { tick } from '../core.js';
 import jsQR from '../../vendor/qr/jsqr.js';
@@ -147,6 +148,7 @@ export function mountScanner(container) {
   // ---- inputs ----
   fileInput.addEventListener('change', () => { const f = fileInput.files && fileInput.files[0]; fileInput.value = ''; handleFile(f); });
   bChoose.addEventListener('click', () => fileInput.click());
+  drop.append(linkOption({ accept: 'image/*', onFiles: f => handleFile(f[0]), drop }));
   const stop = e => { e.preventDefault(); };
   const onOver = e => { stop(e); drop.classList.add('over'); };
   const onLeave = e => { if (!e.relatedTarget || !drop.contains(e.relatedTarget)) drop.classList.remove('over'); };

@@ -1,4 +1,5 @@
 // Bulk Product Photo Resizer: hundreds of photos in, one ZIP of marketplace-sized files out. Photos are never uploaded.
+import { dropAndLink } from '../../linkload.js';
 import { h, icon, announce, store, exporter, userError, previewOf, csvBlob, fileDrop, panel, field, textarea, select, seg, check, range, debounce } from './lib.js';
 import { fmtBytes, registerIcons } from '../../core.js';
 import { PRESETS, MAX_FILES, decode, inspect, trimBox, render, release, planNames, readMap, zipWriter, sampleFiles, SAMPLE_CSV, yieldUI } from './bulk-product-photo-resizer-core.js';
@@ -228,7 +229,7 @@ export function mountBulkPhotos(container, { slug, gate }) {
   csvInput.addEventListener('change', () => { if (csvInput.files[0]) useCsv(csvInput.files[0]); csvInput.value = ''; });
   const csvBox = textarea({ label: 'Old file name, SKU (one per line)', rows: 5, mono: true, nowrap: true, value: s.csv, placeholder: 'IMG_0012.jpg,MUG-NAVY', spellcheck: false, onInput: v => { s.csv = v.slice(0, 300000); change(); } });
   const csvWrap = h('details', { class: 'prF-more-box', open: !!s.csv }, h('summary', {}, 'Rename from a SKU list (CSV)'),
-    h('div', { class: 'prF-inner' }, h('div', {}, h('button', { class: 'btn btn-quiet btn-sm', type: 'button', onclick: () => csvInput.click() }, 'Choose CSV file'), csvInput), csvBox.el));
+    h('div', { class: 'prF-inner' }, dropAndLink(csvInput, h('div', {}, h('button', { class: 'btn btn-quiet btn-sm', type: 'button', onclick: () => csvInput.click() }, 'Choose CSV file'), csvInput)), csvBox.el));
   const nameList = h('div', { class: 'tbl-wrap prF-names' });
   const namesWrap = h('details', { class: 'prF-more-box', hidden: true }, h('summary', {}, 'Check every new name'), h('div', { class: 'prF-inner' }, nameList));
   namesWrap.addEventListener('toggle', () => drawNames());

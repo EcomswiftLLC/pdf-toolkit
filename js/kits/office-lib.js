@@ -1,4 +1,5 @@
 // Shared parts of the Business tools: saved form state, small preview, export through the paywall, small helpers.
+import { linkOption } from '../linkload.js';
 import { h, icon, saveBlob, announce } from '../core.js';
 
 export const store = {
@@ -88,5 +89,6 @@ export function dropzone({ title, hint, multiple, onFiles, button = 'Choose imag
   ['dragenter', 'dragover'].forEach(t => box.addEventListener(t, e => { e.preventDefault(); box.classList.add('over'); }));
   ['dragleave', 'drop'].forEach(t => box.addEventListener(t, e => { e.preventDefault(); box.classList.remove('over'); }));
   box.addEventListener('drop', e => { const f = [...(e.dataTransfer?.files || [])]; if (f.length) onFiles(multiple ? f : f.slice(0, 1)); });
+  box.append(linkOption({ accept: input.accept, multiple, onFiles, drop: box }));
   return box;
 }
