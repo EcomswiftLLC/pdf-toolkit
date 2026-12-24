@@ -117,3 +117,4 @@
 @media (max-width:820px){.xw-split,.xw-split.xw-q,.xw-opts{grid-template-columns:minmax(0,1fr)}.xw-exb,.xw-nav{grid-template-columns:minmax(0,1fr)}.xw-tree,.xw-toc{border-right:0;border-bottom:1px solid var(--line);max-height:260px;border-radius:0}.xw-src{min-height:220px;max-height:420px}}
 @media (max-width:560px){.xw-tabp{padding:16px 14px}.xw-code .dv-ph,.xw-ex .dv-ph{padding:12px 14px}.xw-vh{padding:8px 14px}.xw-say{padding:18px 16px}.xw-item{padding:14px 12px}.xw-g{padding-left:9px}.xw-cl{padding:12px}.xw-cmdb{grid-template-columns:minmax(0,1fr)}.xw-cmdb .btn{justify-self:start}}
 @media (prefers-reduced-motion:reduce){.xw-pvb{scroll-behavior:auto}}
+.dv .dv-help{overflow-wrap:anywhere}
