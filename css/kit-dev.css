@@ -204,3 +204,6 @@
 .dv-ckw{border-bottom:0}.dv-bulk .dv-slot .field{width:160px}.dv-bulk .field{min-width:116px}.dv-bulk .dv-b{padding-inline:11px}
 @media (max-width:560px){.dv-st{flex-basis:150px}.dv-pf .lk{margin-right:-10px}.dv-ph{gap:4px 6px}.dv-ph .dv-b{padding-inline:11px}.dv-bar .lt-field .mono{min-width:0}}
 .dv input[type=datetime-local]:focus-within{border-color:var(--blue);outline:3px solid var(--blue);outline-offset:1px}
+/* phones laid out at 320px: columns shrink to the screen and long tab names wrap */
+.dv,.dv-formy{grid-template-columns:minmax(0,1fr)}.dv-tabs,.dv-formy>*,.dv-formy .field{min-width:0;max-width:100%}
+@media (max-width:400px){.dv .seg span{white-space:normal;text-align:center;line-height:1.25;padding:4px 7px}.dv .seg label{min-width:0;display:flex}}
