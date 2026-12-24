@@ -13,6 +13,7 @@ export const PAID_TOOLS = new Set([
   'qr-code-generator', 'wifi-qr-code-generator', 'vcard-qr-code-generator', 'email-qr-code-generator',
   'invoice-generator', 'packing-slip-generator', 'barcode-generator', 'product-background-remover', 'marketplace-photo-resizer', 'email-signature-generator',
   'shipping-label-converter', 'packaging-box-template-maker', 'amazon-main-image-checker', 'gpsr-label-generator', 'profit-report-generator', 'chargeback-evidence-builder', 'store-migration-converter', 'product-catalog-maker', 'negative-keyword-finder', 'bulk-product-photo-resizer', 'png-to-svg', 'passport-photo-maker', 'signature-generator', 'address-label-maker',
+  'business-card-maker', 'collage-maker', 'font-generator', 'word-cloud-generator', 'favicon-generator',
 ]);
 export const isPaidTool = slug => PAID_TOOLS.has(slug);
 

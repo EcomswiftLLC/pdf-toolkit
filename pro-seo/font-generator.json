@@ -1,0 +1,54 @@
+{
+ "slug": "font-generator",
+ "name": "Font Generator",
+ "blurb": "Copy your words in 71 text styles for bios and posts, or export them as artwork in 68 fonts.",
+ "keywords": "font generator fancy text generator cursive font generator bold text italic text gothic font small caps bubble letters instagram fonts copy and paste fonts text effects curved text transparent png",
+ "seoTitle": "Font Generator: Fancy Text to Copy and Paste, Plus Artwork",
+ "metaDescription": "Font generator with 71 copy and paste text styles for bios and posts, plus a studio that sets your words in 68 fonts with 18 effects and curved text.",
+ "h1": "Font Generator",
+ "intro": "Type once and see your words in cursive, bold, gothic, bubble, small caps and dozens more styles you can copy into a bio or post. When you need a picture, the artwork studio sets the same words in real fonts with outlines, shadows, foil and curves.",
+ "steps": [
+  "Type your words and pick a group such as cursive, bold or gothic to narrow the list.",
+  "Tap Copy next to the style you like and paste it into your bio, post or message.",
+  "For an image, open Text as artwork, choose a look, font, effect and shape, then export the files."
+ ],
+ "faq": [
+  [
+   "How does copy and paste fancy text work?",
+   "Unicode, the standard behind text on every device, includes extra sets of letters such as script, bold and double-struck. The generator swaps your letters for those characters, so the style travels with the text when you paste it."
+  ],
+  [
+   "Why do I see boxes or question marks after pasting?",
+   "The app or device has no picture for that character. Try a simpler style such as bold or italic, and check how the text looks on another phone before you rely on it."
+  ],
+  [
+   "Can everyone read styled text?",
+   "Not easily. Screen readers often read these characters badly or skip them, and search may not find them. Use styled letters for a few words only, and keep names, dates, links and instructions in plain text."
+  ],
+  [
+   "Why do some letters or numbers stay plain?",
+   "Unicode does not have a styled version of every character. Many styles have no digits, and most have no accented letters. The tool lists the characters that have no styled form so you can choose another style."
+  ],
+  [
+   "Can I turn fancy text back into normal letters?",
+   "Yes. Paste it into the text box and press Plain text. Nearly every style can be read back. Styles that only have capitals come back as capitals, and backwards text has to be retyped."
+  ],
+  [
+   "Is the copy and paste part free?",
+   "Yes. All text styles, favorites, character counts and the Plain text button are free, with no account."
+  ],
+  [
+   "What do I get when I export text as artwork?",
+   "One ZIP with a transparent PNG 3000 pixels wide, a JPG of the same size and an SVG with the letters as outlines, so the design opens without the font installed. The SVG uses plain vector shapes, with no filters."
+  ],
+  [
+   "What does the artwork export cost?",
+   "Exporting is a one-time $0.99 payment at checkout, with no subscription or account. Designing and previewing your artwork is free."
+  ]
+ ],
+ "related": [
+  "word-cloud-generator",
+  "color-palette-generator",
+  "signature-generator"
+ ]
+}

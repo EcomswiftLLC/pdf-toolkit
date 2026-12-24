@@ -1,0 +1,54 @@
+{
+ "slug": "business-card-maker",
+ "name": "Business Card Maker",
+ "blurb": "Design a two-sided business card with a QR code and export files for a print shop or your own printer.",
+ "keywords": "business card maker business card design double sided business card template business card with qr code printable business cards business card size vcard qr code vertical business card square business card",
+ "seoTitle": "Business Card Maker: Two-Sided Cards With QR Code",
+ "metaDescription": "Business card maker with 18 two-sided designs and a contact QR code. Export a print shop PDF with bleed, a home printing sheet, PNG, SVG and a vCard.",
+ "h1": "Business Card Maker",
+ "intro": "Enter your details once and see them in 18 designs, front and back. Add a logo, a photo and a QR code that saves your contact, then export files that are ready for a print shop or for card stock in your own printer.",
+ "steps": [
+  "Type your name, job title and contact details, and add a logo or photo if you have one.",
+  "Choose a design, colors, fonts and a card size: US, EU or square, landscape or portrait.",
+  "Turn on the print guides, fix anything the tool flags, then export the card files."
+ ],
+ "faq": [
+  [
+   "What files do I get?",
+   "One ZIP with a print shop PDF (front and back), home printing sheets for Letter and A4, a 600 dpi PNG and an SVG of each side, and a .vcf contact file."
+  ],
+  [
+   "Is the PDF ready for a print shop?",
+   "It has 0.125 in of bleed on every side, the trim size set in the file and optional crop marks. Text is drawn as shapes, so no fonts can go missing. The colors are RGB, and the print shop converts them to CMYK."
+  ],
+  [
+   "Can I print the cards at home?",
+   "Yes. The sheet PDFs place the cards at true size, 10 per page for US cards. Print at 100% or Actual size, turn on two-sided printing with the flip on long edge setting, and try one plain sheet first."
+  ],
+  [
+   "What does the QR code do?",
+   "It either saves your contact to a phone or opens your website. The details are inside the code itself, so it keeps working without any service behind it. Test it with your phone before you order."
+  ],
+  [
+   "Which business card sizes can I make?",
+   "US 3.5 x 2 in, EU 85 x 55 mm and square 2.5 x 2.5 in. The US and EU sizes work in landscape and portrait."
+  ],
+  [
+   "What if my text is too long?",
+   "Text shrinks to fit the card. If a line falls under about 6 points, the tool warns you, because small type is hard to read in print. Shorten the line or choose a design with more room."
+  ],
+  [
+   "Are my contact details uploaded?",
+   "No. The card is drawn in your browser. Your last card is kept in this browser so you can come back to it, and Start again clears it."
+  ],
+  [
+   "What does the export cost?",
+   "Exporting is a one-time $1.99 payment at checkout, with no subscription or account. You get one ZIP with the print PDF, home printing sheets, PNG, SVG and contact files."
+  ]
+ ],
+ "related": [
+  "signature-generator",
+  "color-palette-generator",
+  "address-label-maker"
+ ]
+}

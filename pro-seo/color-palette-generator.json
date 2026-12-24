@@ -1,0 +1,54 @@
+{
+ "slug": "color-palette-generator",
+ "name": "Color Palette Generator",
+ "blurb": "Build a palette by shuffling, from a color wheel or from a photo, check contrast and download it.",
+ "keywords": "color palette generator color picker palette from image color wheel hex color picker contrast checker complementary colors tints and shades color blind palette tailwind colors ase swatches",
+ "seoTitle": "Color Palette Generator: Wheel, Photo and Color Picker",
+ "metaDescription": "Color palette generator with lock and shuffle, a harmony wheel, colors from a photo, a color picker and contrast checks. Free PNG, CSS and ASE downloads.",
+ "h1": "Color Palette Generator",
+ "intro": "Shuffle until a palette feels right, lock the colors you want to keep, or pull the main colors out of a photo. The color picker beside the palette gives you HEX, RGB, HSL and more, and every download is free.",
+ "steps": [
+  "Shuffle a palette, load a photo, or pick a color and choose a harmony rule on the wheel.",
+  "Lock, reorder and adjust the colors, then check text contrast and the color-blind preview.",
+  "Copy a color code, or download the palette as an image, code or a swatch file."
+ ],
+ "faq": [
+  [
+   "Is the color palette generator free?",
+   "Yes. Every feature and every download is free, and there is no account to create."
+  ],
+  [
+   "How do I get a color palette from an image?",
+   "Open From a photo and add a JPG, PNG or WebP picture. The tool groups similar colors and returns the 3 to 10 main ones. Move over the picture to magnify it and click to take one exact color."
+  ],
+  [
+   "Can I use it only as a color picker?",
+   "Yes. The picker is on the first screen. Choose a color by eye or type a HEX, RGB or HSL value or a color name, then copy the code you need. Some desktop browsers also let you pick any color on your screen."
+  ],
+  [
+   "What do the harmony rules do?",
+   "They place the colors at set distances around the wheel. Complementary uses opposite hues, analogous uses neighbors, triadic uses three evenly spaced hues, and monochrome stays with one hue."
+  ],
+  [
+   "Why does the wheel use OKLCH?",
+   "OKLCH describes color closer to the way people see it than HSL does. Two colors with the same lightness value look about equally light, so shuffled palettes and shades come out more even."
+  ],
+  [
+   "Can I trust the CMYK values for print?",
+   "Use them as a starting point. They come from a simple formula, and real print colors depend on the paper, ink and color profile. Ask your printer for their profile or a printed proof."
+  ],
+  [
+   "What contrast do I need for readable text?",
+   "WCAG level AA asks for 4.5 to 1 for normal text and 3 to 1 for large text. AAA asks for 7 to 1 and 4.5 to 1. The checker shows all four results and suggests the closest color that passes AA."
+  ],
+  [
+   "Which files can I download, and is my photo uploaded?",
+   "You can save a PNG sheet, SVG, CSS variables, SCSS, a Tailwind config, JSON, Adobe ASE and GIMP GPL. A photo you add from your device is read in your browser and is not uploaded."
+  ]
+ ],
+ "related": [
+  "font-generator",
+  "png-to-svg",
+  "business-card-maker"
+ ]
+}

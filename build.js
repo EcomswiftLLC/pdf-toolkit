@@ -21,9 +21,22 @@ for (const k of KITS) for (const t of k.tools) { t.kit = k.id; t.category = k.la
 export const KIT_TOOLS = KITS.flatMap(k => k.tools);`, loader: 'js', resolveDir: path.resolve('js') }));
   b.onLoad({ filter: /.*/, namespace: 'stubcss' }, () => ({ contents: '', loader: 'text' }));
 } };
-// Hub / other kits: the studio stylesheet is not needed (the hub only lists the design tools).
+// The six design tools outside the Design Studio (cards, collage, fonts, palette, word cloud, favicon) have their own file, js/element.more.bundle.js.
+const MORE = /\/pro\/(business-card-maker|collage-maker|font-generator|color-palette-generator|word-cloud-generator|favicon-generator)\.js$/;
+const moreOnly = { name: 'more-only', setup(b) {
+  b.onResolve({ filter: /\/registry\.js$/ }, () => ({ path: 'registry-more', namespace: 'morereg' }));
+  b.onResolve({ filter: /kit-[a-z-]+\.css$/ }, a => (/kit-(office|pro-[klm])\.css$/.test(a.path) ? undefined : { path: a.path, namespace: 'stubcss' }));
+  b.onLoad({ filter: /.*/, namespace: 'morereg' }, () => ({ contents: `import { DESIGN_MORE } from ${JSON.stringify(path.resolve('js/kits/design-more.js').replace(/\\/g, '/'))};
+export const KITS = [{ id: 'design', label: 'Design', title: 'Design tools', tools: DESIGN_MORE }];
+for (const k of KITS) for (const t of k.tools) { t.kit = k.id; t.category = k.label; }
+export const KIT_TOOLS = KITS.flatMap(k => k.tools);`, loader: 'js', resolveDir: path.resolve('js') }));
+  b.onLoad({ filter: /.*/, namespace: 'stubcss' }, () => ({ contents: '', loader: 'text' }));
+} };
+// Hub / other kits: the studio stylesheet is not needed, and the six tools above are only listed there (name, text and icon).
 const noStudioCss = { name: 'no-studio-css', setup(b) {
-  b.onResolve({ filter: /kit-studio(-tools)?\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
+  b.onResolve({ filter: /kit-(studio(-tools)?|pro-[klm])\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
+  b.onResolve({ filter: MORE }, a => ({ path: a.path, namespace: 'morestub' }));
+  b.onLoad({ filter: /.*/, namespace: 'morestub' }, () => ({ contents: "const f = () => { throw new Error('This tool is in element.more.bundle.js'); }; export { f as mountCard, f as mountFavicon, f as mountCollage, f as mountWordCloud, f as mountFonts, f as mountPalette };", loader: 'js' }));
   b.onLoad({ filter: /.*/, namespace: 'stubcss' }, () => ({ contents: '', loader: 'text' }));
 } };
 // Design Studio tools only (js/element.design.bundle.js): the editor, renderer, fonts logic and templates. Loaded on the four design tool pages.
@@ -41,4 +54,5 @@ Promise.all([
   esbuild.build({ ...common, outfile: 'js/element.all.bundle.js', plugins: [noStudioCss] }),
   esbuild.build({ ...common, outfile: 'js/element.shop.bundle.js', plugins: [shopOnly] }),
   esbuild.build({ ...common, outfile: 'js/element.design.bundle.js', plugins: [designOnly] }),
+  esbuild.build({ ...common, outfile: 'js/element.more.bundle.js', plugins: [moreOnly] }),
 ]).catch(() => process.exit(1));

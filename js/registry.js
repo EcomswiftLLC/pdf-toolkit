@@ -7,6 +7,7 @@ import { MEDIA_TOOLS } from './kits/media.js';
 import { SHOPIFY_TOOLS, WEBSITE_TOOLS } from './kits/shopify.js';
 import { WORDPRESS_TOOLS } from './kits/wordpress.js';
 import { DESIGN_META } from './kits/studio/meta.js';
+import { DESIGN_MORE } from './kits/design-more.js';
 import { OFFICE_TOOLS } from './kits/office.js';
 import { PRO_TOOLS } from './kits/pro.js';
 import { FEE_TOOLS, SEO_TOOLS } from './kits/growth.js';
@@ -20,7 +21,7 @@ export const KITS = [
   { id: 'website', label: 'Website', title: 'Website tools', tools: WEBSITE_TOOLS },
   { id: 'shopify', label: 'Shopify', title: 'Shopify tools', tools: SHOPIFY_TOOLS },
   { id: 'wordpress', label: 'WordPress', title: 'WordPress tools', tools: WORDPRESS_TOOLS },
-  { id: 'design', label: 'Design', title: 'Design tools', tools: DESIGN_META },
+  { id: 'design', label: 'Design', title: 'Design tools', tools: [...DESIGN_META, ...DESIGN_MORE] },
   { id: 'image', label: 'Images', title: 'Image tools', tools: IMAGE_TOOLS },
   { id: 'qr', label: 'QR codes', title: 'QR code tools', tools: QR_TOOLS },
   { id: 'media', label: 'Video & audio', title: 'Video and audio tools', tools: MEDIA_TOOLS },

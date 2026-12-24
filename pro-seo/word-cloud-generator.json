@@ -1,0 +1,54 @@
+{
+ "slug": "word-cloud-generator",
+ "name": "Word Cloud Generator",
+ "blurb": "Turn text or a word list into a word cloud in a heart, tree, letter or your own shape, with PNG, SVG and PDF files.",
+ "keywords": "word cloud generator word cloud maker word art generator tag cloud heart word cloud word cloud from text word cloud from csv word cloud svg word cloud shape custom silhouette",
+ "seoTitle": "Word Cloud Generator: Shapes, Fonts, SVG and PDF",
+ "metaDescription": "Word cloud generator for pasted text, word lists and CSV files. Choose a shape, font and palette, edit every word, and export PNG, SVG, PDF and a CSV.",
+ "h1": "Word Cloud Generator",
+ "intro": "Paste text, type words with numbers, or open a TXT or CSV file. Choose a shape, font and colors, and change any word by hand. Your text is not uploaded, and you export one ZIP with PNG, transparent PNG, SVG, PDF and a CSV of the counts.",
+ "steps": [
+  "Paste your text, enter a list of words with numbers, or open a TXT or CSV file.",
+  "Check the word table. Change a weight or color, hide words you do not want, and keep phrases together.",
+  "Choose a shape, direction, font and palette, press Rearrange until you like it, then export the files."
+ ],
+ "faq": [
+  [
+   "How does the tool decide how big each word is?",
+   "It counts how often each word appears, or uses the number you give it. Bigger counts make bigger words. The Size difference slider sets how strong the contrast is, and you can type a new weight for any word."
+  ],
+  [
+   "Can I make a word cloud in a custom shape?",
+   "Yes. Choose circle, heart, star, cloud, speech bubble, tree, or a letter or short word. You can also add your own silhouette picture, either a dark shape on a light background or a PNG with transparency."
+  ],
+  [
+   "Does it remove words like \"the\" and \"and\"?",
+   "Yes, for English, Spanish, French, German, Portuguese and Italian. The tool can detect the language or you can set it. You can add more words to remove, or keep every word."
+  ],
+  [
+   "How do I keep a phrase such as \"New York\" together?",
+   "Type it in the Phrases to keep together box, or press Find repeated phrases and the tool suggests pairs that appear more than once."
+  ],
+  [
+   "What happens if a word does not fit?",
+   "The tool lists the words it left out and marks them in the word table and the CSV. Use fewer words, lower the size difference, or pick a wider shape to make room."
+  ],
+  [
+   "Does it work with accents and other alphabets?",
+   "Accented letters work. If the chosen font lacks a letter, the word uses a plain fallback font. Scripts such as Arabic and Japanese use a font from your device, and those words are small pictures in the SVG and PDF. The tool tells you when this happens."
+  ],
+  [
+   "Can I edit the SVG file?",
+   "Yes. Words in the built-in fonts are saved as outlines, so you can recolor, scale or cut them in a vector program without having the font. You cannot retype them as text."
+  ],
+  [
+   "How much does it cost to export?",
+   "Building and previewing a word cloud is free. Exporting costs $0.99 and gives you one ZIP with a PNG up to 4000 pixels, a transparent PNG, an SVG, a PDF and a CSV of the word counts."
+  ]
+ ],
+ "related": [
+  "collage-maker",
+  "font-generator",
+  "color-palette-generator"
+ ]
+}

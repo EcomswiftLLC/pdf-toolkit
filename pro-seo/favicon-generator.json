@@ -1,0 +1,54 @@
+{
+ "slug": "favicon-generator",
+ "name": "Favicon Generator",
+ "blurb": "Turn letters, a logo, an icon or an emoji into a complete favicon set with the HTML code.",
+ "keywords": "favicon generator favicon maker ico converter png to ico favicon ico apple touch icon svg favicon site icon logo to favicon text favicon emoji favicon webmanifest maskable icon",
+ "seoTitle": "Favicon Generator: ICO, PNG and SVG From Logo or Text",
+ "metaDescription": "Favicon generator for logos, letters, icons and emoji. Check it at 16 px, in browser tabs and on phones, then export ICO, PNG, SVG and the HTML code.",
+ "h1": "Favicon Generator",
+ "intro": "Make a favicon from one to three letters, your logo, an icon or an emoji. See it at real size in light and dark browser tabs, in a search result and on phone home screens, then export every file your site needs.",
+ "steps": [
+  "Choose letters, a picture, an icon or an emoji.",
+  "Set the shape, colors, size and spacing while you check the 16 px preview.",
+  "Add your site name, export the favicon files and paste the HTML code into your site."
+ ],
+ "faq": [
+  [
+   "Which files are in the export?",
+   "favicon.ico with 16, 32 and 48 px inside, PNG icons at 16, 32, 48, 96, 192 and 512 px, an iPhone icon, an Android maskable icon, a site.webmanifest file and a guide. Letters, icons and SVG uploads also give a favicon.svg."
+  ],
+  [
+   "Can I turn a PNG or JPG logo into a favicon?",
+   "Yes. Add a PNG, JPG, WebP or SVG file. A square symbol of 512 px or more works best, because a full logo with small words cannot be read at 16 px."
+  ],
+  [
+   "How do I add the favicon to WordPress, Shopify or Wix?",
+   "All three have a favicon or site icon setting where you upload one PNG, with no code. The guide in the ZIP says which file to use and where to find the setting."
+  ],
+  [
+   "Do I still need a favicon.ico file?",
+   "It is worth keeping. Some browsers and other programs ask for /favicon.ico by name, while newer browsers can use the SVG or PNG files listed in your HTML."
+  ],
+  [
+   "Can the favicon change in dark mode?",
+   "Yes, for letters, icons and SVG uploads. The second set of colors is stored in favicon.svg and works in browsers that support it. The ICO and PNG files keep the main colors."
+  ],
+  [
+   "Why does my old favicon still show?",
+   "Browsers keep favicons for a long time. Open the site in a private window, or add ?v=2 after the file name in the HTML. Search engines update it after they visit your home page again."
+  ],
+  [
+   "Is my logo uploaded to a server?",
+   "No. The files are made in your browser. Your last favicon is kept in this browser so you can come back to it, and Start again clears it."
+  ],
+  [
+   "What does the export cost?",
+   "Exporting is a one-time $0.99 payment at checkout, with no subscription or account. You get one ZIP with the ICO, PNG and manifest files, the guide, and the SVG when your source allows it."
+  ]
+ ],
+ "related": [
+  "png-to-svg",
+  "color-palette-generator",
+  "business-card-maker"
+ ]
+}

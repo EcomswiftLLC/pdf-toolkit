@@ -1,0 +1,54 @@
+{
+ "slug": "collage-maker",
+ "name": "Collage Maker",
+ "blurb": "Arrange 2 to 30 photos in a grid, mosaic, scattered prints or a heart, then export JPG, PNG and a print PDF.",
+ "keywords": "collage maker photo collage maker picture collage heart photo collage photo grid instagram collage print collage 8x10 collage letter photo collage polaroid collage pinterest collage",
+ "seoTitle": "Collage Maker: Photo Grids, Mosaics and Hearts",
+ "metaDescription": "Collage maker for 2 to 30 photos. Pick a grid, mosaic, scattered prints or a heart or letter shape, add text, and export JPG, PNG and a print-size PDF.",
+ "h1": "Collage Maker",
+ "intro": "Add 2 to 30 photos and arrange them in a grid, a mosaic that follows the shape of each photo, loose prints, or a heart, circle or word. Your photos are not uploaded, and you export one ZIP with JPG, PNG and, for print sizes, a true-size PDF.",
+ "steps": [
+  "Add your photos. You can choose or drop several at once, or use a link.",
+  "Pick a layout and page size, then drag photos to swap them, drag the borders to resize, and zoom or move each photo in its frame.",
+  "Add a title or captions, set the colors and spacing, then export the collage files."
+ ],
+ "faq": [
+  [
+   "How many photos can I put in one collage?",
+   "From 2 to 30. The grid list changes with the number of photos, so you only see layouts that suit your set and page shape."
+  ],
+  [
+   "How do I make a heart photo collage?",
+   "Open the Layout tab, choose Shape, then Heart. The tool cuts the photos to the outline. If the shape has more tiles than you have photos, some photos repeat. Circle, a letter, a number and a short word work the same way."
+  ],
+  [
+   "Which page sizes can I use?",
+   "Instagram square and portrait, story, wide 16:9, Pinterest, 4 × 6, 5 × 7, 8 × 10, A4, Letter, or your own size in pixels, inches or millimeters."
+  ],
+  [
+   "Will the collage be sharp enough to print?",
+   "Print sizes are saved at 300 pixels per inch. Very large pages are saved at a lower number, and the tool shows it. It also names any photo that is too small for its place on the page."
+  ],
+  [
+   "Can I stop faces from being cut off?",
+   "Yes. The mosaic layout gives each photo a frame close to its own shape, so little is cropped. You can also drag a photo inside its frame, zoom it, or choose to show the whole photo."
+  ],
+  [
+   "Are my photos uploaded?",
+   "No. The collage is made in your browser. Your photos and settings are also kept in this browser so you can come back to them. Choose Start again to clear them."
+  ],
+  [
+   "Can I use HEIC photos from an iPhone?",
+   "Only if your browser can open them. If it cannot, the tool tells you which photo failed. Save that photo as JPG and add it again."
+  ],
+  [
+   "How much does it cost to export?",
+   "Making and previewing a collage is free. Exporting the finished files costs $0.99 and gives you one ZIP with the JPG, PNG and PDF files you selected. Print PDFs come with print sizes only."
+  ]
+ ],
+ "related": [
+  "word-cloud-generator",
+  "bulk-product-photo-resizer",
+  "passport-photo-maker"
+ ]
+}
