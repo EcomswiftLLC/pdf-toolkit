@@ -1,0 +1,54 @@
+{
+ "slug": "cron-expression-generator",
+ "name": "Cron Expression Generator",
+ "blurb": "Build a cron schedule and see its next run times.",
+ "keywords": "cron expression generator crontab generator cron parser cron job schedule quartz cron aws eventbridge cron github actions cron kubernetes cronjob next run systemd timer",
+ "seoTitle": "Cron Expression Generator and Explainer",
+ "metaDescription": "Cron expression generator that explains any schedule in plain English and lists the next runs in your time zone, with daylight saving changes marked.",
+ "h1": "Cron Expression Generator",
+ "intro": "Build a cron schedule by choosing times, or paste one to read it in plain English. You see the next runs in any time zone, warnings about common traps, and ready text for crontab, Kubernetes, GitHub Actions and more.",
+ "steps": [
+  "Choose the format, then paste an expression or start from an example.",
+  "Select a part, such as Hour, to change it, and check the sentence and the next runs.",
+  "Choose where the job will run and copy the finished text."
+ ],
+ "faq": [
+  [
+   "What do the five fields mean?",
+   "From left to right: minute, hour, day of the month, month and day of the week. A star means every value, so 30 9 * * 1-5 runs at 09:30 from Monday to Friday."
+  ],
+  [
+   "Why does my job run on days I did not expect?",
+   "In standard cron, when both the day of the month and the day of the week are set, the job runs if either one fits. So 0 0 13 * 5 runs on every 13th and on every Friday. The tool warns you about this."
+  ],
+  [
+   "What is the difference between cron and Quartz?",
+   "Quartz starts with a seconds field, numbers Sunday as 1 instead of 0, needs a question mark in one of the two day fields, and adds L, W and #. The tool converts between them where it can and says when it cannot."
+  ],
+  [
+   "What happens when the clocks change?",
+   "A time that is skipped does not exist on that day, and a time in the repeated hour comes twice. Both are marked in the list. Programs treat them in different ways, so avoid those hours for important jobs or use UTC."
+  ],
+  [
+   "Which time zone does GitHub Actions use?",
+   "UTC, unless the schedule names a time zone. Runs can also start late when the service is busy, and the shortest interval is 5 minutes."
+  ],
+  [
+   "Why is */7 not every 7 minutes?",
+   "The count starts again each hour. So */7 runs at minutes 0, 7, 14 and so on to 56, and then at 0 again, only 4 minutes later. Numbers that divide 60 evenly do not have this gap."
+  ],
+  [
+   "Does the tool run my job?",
+   "No. It writes and explains the schedule. You add it to your server or service yourself. Nothing you type is saved or sent."
+  ],
+  [
+   "Is the cron generator free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "unix-timestamp-converter",
+  "regex-tester",
+  "json-formatter"
+ ]
+}

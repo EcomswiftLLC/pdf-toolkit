@@ -1,0 +1,54 @@
+{
+ "slug": "shopify-robots-txt-generator",
+ "name": "Shopify robots.txt Generator",
+ "blurb": "Create a robots.txt.liquid file with your own crawl rules.",
+ "keywords": "shopify robots.txt liquid generator disallow block ai crawlers gptbot robots.txt.liquid crawl filter pages sitemap tester",
+ "seoTitle": "Shopify robots.txt Generator and Tester",
+ "metaDescription": "Shopify robots.txt generator that keeps the default rules and adds your own. Block AI crawlers or filter pages, test any address, and copy the Liquid.",
+ "h1": "Shopify robots.txt Generator",
+ "intro": "Make a robots.txt.liquid file that keeps the rules Shopify writes and adds yours. See the finished file, test addresses, and get a warning before you block something important.",
+ "steps": [
+  "Choose the pages and AI crawlers you want to keep out.",
+  "Check the preview and the warnings, and test a few addresses of your store.",
+  "Copy the code into templates/robots.txt.liquid in your theme."
+ ],
+ "faq": [
+  [
+   "Where do I edit robots.txt in Shopify?",
+   "In your theme code. Add a file named robots.txt.liquid to the templates folder. Without that file, Shopify writes robots.txt by itself."
+  ],
+  [
+   "Will I lose the default rules?",
+   "No. The code loops over Shopify's own default groups and adds your lines. If Shopify changes its defaults later, your file follows."
+  ],
+  [
+   "How do I block AI crawlers such as GPTBot?",
+   "Tick their names. They are grouped by purpose: training, search, and visits a person asks for. Blocking works only for crawlers that choose to respect it."
+  ],
+  [
+   "Does blocking Google-Extended hurt my Google ranking?",
+   "Google says Google-Extended does not affect Google Search. It controls the use of your content for Gemini."
+  ],
+  [
+   "Does robots.txt remove a page from Google?",
+   "No. A blocked page can stay in search. To remove it, let crawlers open it and use noindex, or delete the page."
+  ],
+  [
+   "Should I block filtered collection pages?",
+   "It can help large stores where filters create thousands of addresses. Small stores usually do not need it. Shopify's defaults already cover sorted pages and several filters at once."
+  ],
+  [
+   "How do I go back to the default file?",
+   "Delete robots.txt.liquid from your theme. Shopify then writes the standard file again."
+  ],
+  [
+   "Is the Shopify robots.txt generator free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "robots-txt-generator",
+  "xml-sitemap-generator",
+  "llms-txt-generator"
+ ]
+}

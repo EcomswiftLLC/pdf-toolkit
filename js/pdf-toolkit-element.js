@@ -12,6 +12,9 @@
   var MAKE = /^(calendar-maker|photo-to-sketch|invitation-maker|certificate-maker|youtube-thumbnail-maker)$/;
   // Cookie, JSON, token and other developer tools.
   var DEV = /^(cookie-editor|json-formatter|json-to-csv-converter|jwt-decoder|base64-encoder-decoder|url-encoder-decoder|unix-timestamp-converter|hash-generator)$/;
+  // Newer SEO, WordPress and Shopify, and developer tools: checked before the older lists, because some names start with shopify- or wordpress-.
+  var NEWER = [[/^(keyword-density-checker|robots-txt-generator|xml-sitemap-generator|hreflang-tag-generator|open-graph-preview|meta-tag-analyzer|keyword-clustering-tool|keyword-combiner|llms-txt-generator|readability-checker|search-console-analyzer|google-review-link-generator)$/, 'seo'], [/^(wordpress-child-theme-generator|wordpress-custom-post-type-generator|wordpress-theme-json-generator|wordpress-nginx-config-generator|wordpress-plugin-boilerplate-generator|wordpress-query-generator)$/, 'wpx'], [/^(shopify-section-schema-generator|shopify-size-chart-generator|shopify-discount-calculator|shopify-variant-generator|shopify-metafield-code-generator|shopify-robots-txt-generator)$/, 'shx'], [/^(regex-tester|sql-formatter|html-formatter|cron-expression-generator|markdown-to-html-converter|password-generator)$/, 'code']];
+  var newer = function (el) { if (el.hasAttribute('hub')) return ''; var t = el.getAttribute('tool') || ''; for (var i = 0; i < NEWER.length; i++) if (NEWER[i][0].test(t)) return 'js/element.' + NEWER[i][1] + '.bundle.js?v=1'; return ''; };
   class PdfToolkitApp extends HTMLElement {
     static get observedAttributes() { return ['tool', 'hub', 'base', 'kit']; }
     connectedCallback() { this.go(); }
@@ -21,7 +24,7 @@
       var self = this; clearTimeout(this._t);
       this._t = setTimeout(function () {
         if (!self.isConnected || (!self.hasAttribute('tool') && !self.hasAttribute('hub'))) return;
-        import(BASE + (self.hasAttribute('kit') || self.getAttribute('hub') === 'all' ? (!self.hasAttribute('hub') && DESIGN.test(self.getAttribute('tool') || '') ? 'js/element.design.bundle.js?v=3' : !self.hasAttribute('hub') && SHOP.test(self.getAttribute('tool') || '') ? 'js/element.shop.bundle.js?v=9' : !self.hasAttribute('hub') && DEV.test(self.getAttribute('tool') || '') ? 'js/element.dev.bundle.js?v=2' : !self.hasAttribute('hub') && MAKE.test(self.getAttribute('tool') || '') ? 'js/element.make.bundle.js?v=1' : !self.hasAttribute('hub') && MORE.test(self.getAttribute('tool') || '') ? 'js/element.more.bundle.js?v=1' : 'js/element.all.bundle.js?v=25') : 'js/element.bundle.js?v=11')).then(function (m) { return m.mount(self); })
+        import(BASE + (self.hasAttribute('kit') || self.getAttribute('hub') === 'all' ? newer(self) || (!self.hasAttribute('hub') && DESIGN.test(self.getAttribute('tool') || '') ? 'js/element.design.bundle.js?v=4' : !self.hasAttribute('hub') && SHOP.test(self.getAttribute('tool') || '') ? 'js/element.shop.bundle.js?v=10' : !self.hasAttribute('hub') && DEV.test(self.getAttribute('tool') || '') ? 'js/element.dev.bundle.js?v=3' : !self.hasAttribute('hub') && MAKE.test(self.getAttribute('tool') || '') ? 'js/element.make.bundle.js?v=2' : !self.hasAttribute('hub') && MORE.test(self.getAttribute('tool') || '') ? 'js/element.more.bundle.js?v=2' : 'js/element.all.bundle.js?v=26') : 'js/element.bundle.js?v=12')).then(function (m) { return m.mount(self); })
           .catch(function () { self.textContent = 'The PDF tools could not load. Please refresh the page.'; });
       }, 40);
     }

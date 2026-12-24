@@ -1,0 +1,54 @@
+{
+ "slug": "keyword-combiner",
+ "name": "Keyword Combiner",
+ "blurb": "Combine 2 to 5 word lists into keywords, Google Ads match types or URL slugs.",
+ "keywords": "keyword combiner keyword mixer merge words keyword multiplier keyword generator combine words google ads keywords match types phrase match exact match local keywords",
+ "seoTitle": "Keyword Combiner and Google Ads Match Types",
+ "metaDescription": "Keyword combiner that mixes 2 to 5 word lists, removes duplicates, and writes plain keywords, Google Ads match types, negative keywords or URL slugs.",
+ "h1": "Keyword Combiner",
+ "intro": "Put your words in up to five lists and get every combination of them. You see how many there will be before the list is made, and duplicates are removed.",
+ "steps": [
+  "Start from an example such as services and cities, or type your own lists. Mark a list as optional to also get combinations without it.",
+  "Choose whether the order is fixed, and set what to filter out.",
+  "Pick keywords, Google Ads or URL slugs, then copy the result or download it as TXT or CSV."
+ ],
+ "faq": [
+  [
+   "What does an optional list do?",
+   "Each combination is made once with every word from that list and once without any. With \"in\" as an optional list you get both \"roof repair in Austin\" and \"roof repair Austin\"."
+  ],
+  [
+   "How many combinations can it make?",
+   "The result stops at 200,000 keywords. The full count is always shown, so you know when a list is too long."
+  ],
+  [
+   "Which match types can it write?",
+   "Broad, phrase in quotation marks and exact in square brackets. You can also write them as negative keywords, for the Google Ads website or for Google Ads Editor."
+  ],
+  [
+   "Does it follow the Google Ads limits?",
+   "Keywords over 80 characters or 10 words are left out of the Google Ads result, and symbols that Google Ads rejects are removed. The tool tells you how many were affected."
+  ],
+  [
+   "Can I treat the same words in another order as a duplicate?",
+   "Yes. Switch on \"Same words in another order count as duplicates\" and only the first one is kept."
+  ],
+  [
+   "Should I make a page for every line?",
+   "No. Many near copies of one page can count as doorway pages under Google's spam policies. Make a page only where you have something different to say."
+  ],
+  [
+   "Are my lists saved?",
+   "No. They stay in your browser. Only the options are remembered."
+  ],
+  [
+   "Is it free?",
+   "Yes. The tool is free and needs no sign-up."
+  ]
+ ],
+ "related": [
+  "keyword-clustering-tool",
+  "negative-keyword-finder",
+  "keyword-density-checker"
+ ]
+}

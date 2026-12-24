@@ -1,0 +1,54 @@
+{
+ "slug": "wordpress-theme-json-generator",
+ "name": "WordPress theme.json Generator",
+ "blurb": "Set colors, fonts and spacing for a block theme.",
+ "keywords": "wordpress theme.json generator theme json generator block theme theme.json validator color palette fluid typography spacing presets style variations fontface",
+ "seoTitle": "theme.json Generator for WordPress Block Themes",
+ "metaDescription": "theme.json generator with a live sample page. Set colors, fonts, spacing and block styles, see contrast ratios, and check a file you already have.",
+ "h1": "WordPress theme.json Generator",
+ "intro": "Set the colors, fonts, spacing and block styles of a block theme and watch a sample page follow. You get a clean theme.json, or a ZIP with style variations, template files and fonts.",
+ "steps": [
+  "Change colors, type and spacing in the tabs. The sample page shows the result at once.",
+  "Look at the contrast list and correct any pair marked as too low.",
+  "Copy or download theme.json, or take the ZIP, and put the files in your theme folder."
+ ],
+ "faq": [
+  [
+   "Which version of theme.json does it write?",
+   "Version 3, for WordPress 6.6 and later. You can switch to version 2 for WordPress 5.9 to 6.5. The tool lists what it changed when you switch."
+  ],
+  [
+   "Can I check a theme.json I already have?",
+   "Yes. Paste it, open the file, drop it or use a link. Mistakes are shown with their line, and unknown names come with a hint, such as palette for pallete."
+  ],
+  [
+   "Does it keep settings it does not show?",
+   "Yes. When you open a file, parts without a field in the form stay in it and are written out again."
+  ],
+  [
+   "What are the CSS custom properties for?",
+   "WordPress turns presets into names such as --wp--preset--color--forest. The tool lists all of them with their values, so you can use them in style.css."
+  ],
+  [
+   "How do fluid font sizes work?",
+   "You enter the largest size and WordPress works out a clamp() value that shrinks on small screens. The tool shows the value next to each size. You can set your own limits or turn it off."
+  ],
+  [
+   "Can I add my own fonts?",
+   "Yes. Add a font file with its weight and style. It is shown in the preview and goes into the ZIP. Use only fonts whose license allows it."
+  ],
+  [
+   "Is the preview exactly my site?",
+   "No. It is a sample page with styles made from your settings. Your theme's templates and extra CSS can change the look, so check it on a test site."
+  ],
+  [
+   "Is the theme.json generator free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "wordpress-child-theme-generator",
+  "color-palette-generator",
+  "json-formatter"
+ ]
+}

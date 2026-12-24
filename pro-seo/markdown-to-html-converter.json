@@ -1,0 +1,54 @@
+{
+ "slug": "markdown-to-html-converter",
+ "name": "Markdown to HTML Converter",
+ "blurb": "Convert Markdown to clean HTML, or HTML back to Markdown.",
+ "keywords": "markdown to html converter html to markdown markdown editor markdown preview github flavored markdown commonmark word to markdown google docs to markdown html email",
+ "seoTitle": "Markdown to HTML Converter, Both Ways",
+ "metaDescription": "Markdown to HTML converter with a live preview, tables, task lists and footnotes. Paste from Word or a web page to turn formatted text back into Markdown.",
+ "h1": "Markdown to HTML Converter",
+ "intro": "Write or paste Markdown and see the finished page beside it. Copy clean HTML, a whole page or an email version, or go the other way and turn formatted text into Markdown.",
+ "steps": [
+  "Choose the direction, then write, paste or open a file.",
+  "Check the preview and set how the HTML should be written.",
+  "Copy the result or download it as an .html or .md file."
+ ],
+ "faq": [
+  [
+   "Which Markdown does it support?",
+   "CommonMark, plus the GitHub additions: tables, task lists, strikethrough, plain links and footnotes. Headings can get an id, and you can add a table of contents."
+  ],
+  [
+   "How do I turn a Word or Google Docs text into Markdown?",
+   "Choose HTML to Markdown, copy the text in your document and paste it into the box. Headings, lists, tables, links, bold and italic are kept. Colors and fonts are not, because Markdown has no way to write them."
+  ],
+  [
+   "What happens to HTML inside my Markdown?",
+   "You choose. It can be taken out, kept as written, or shown as text. If you keep it, publish it only if you trust where it came from."
+  ],
+  [
+   "Is the preview safe?",
+   "It cannot run scripts, and forms and embedded pages are removed. Pictures from other sites are loaded only after you press Load images."
+  ],
+  [
+   "What is the email version?",
+   "It writes the styles on each tag, because many email programs remove style sheets. Email programs differ, so send yourself a test first."
+  ],
+  [
+   "Which keyboard shortcuts work?",
+   "Ctrl or Command with B for bold, I for italic, K for a link, E for code and H for a heading. Enter continues a list, and Enter on an empty item ends it."
+  ],
+  [
+   "Is my text uploaded?",
+   "No. Everything happens in your browser. Your settings are remembered on your device, never the text."
+  ],
+  [
+   "Is the converter free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "html-formatter",
+  "readability-checker",
+  "word-cloud-generator"
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "slug": "wordpress-plugin-boilerplate-generator",
+ "name": "WordPress Plugin Boilerplate Generator",
+ "blurb": "Start a plugin with clean code and only the parts you need.",
+ "keywords": "wordpress plugin boilerplate generator plugin starter plugin template settings api shortcode generator block rest route dbdelta wp-cron ajax nonce readme.txt",
+ "seoTitle": "WordPress Plugin Boilerplate Generator",
+ "metaDescription": "WordPress plugin boilerplate generator with only the parts you tick: settings page, shortcode, block, REST route, database table, cron and more.",
+ "h1": "WordPress Plugin Boilerplate Generator",
+ "intro": "Name your plugin, tick the parts it needs and download a ZIP that is ready to activate. Parts you leave out add no files and no unused functions.",
+ "steps": [
+  "Enter a name. The folder, prefix and namespace are made from it, and you can change each one.",
+  "Tick the parts, such as a settings page, a shortcode or a block, and fill in their fields.",
+  "Read the files, download the ZIP and activate it on a test site."
+ ],
+ "faq": [
+  [
+   "Should I choose classes or functions?",
+   "Functions are easier to follow in a small plugin. Classes with a namespace keep a growing plugin in order, with one file per part. Both versions do the same."
+  ],
+  [
+   "Is the generated code safe?",
+   "It cleans input, escapes output, checks capabilities and uses nonces where a form or request needs them. What you add later needs the same care."
+  ],
+  [
+   "Does the block need a build step?",
+   "No. It uses block.json, render.php and one plain JavaScript file, so you can edit it without Node or npm."
+  ],
+  [
+   "What happens when someone deletes the plugin?",
+   "With Clean uninstall ticked, uninstall.php removes the plugin's own options, table and scheduled event. Deactivating keeps the data."
+  ],
+  [
+   "What is the prefix for?",
+   "It stands in front of functions, options and hooks, so they do not clash with another plugin. Pick something longer than three letters and not a common word."
+  ],
+  [
+   "Is the readme.txt ready for WordPress.org?",
+   "It has the format WordPress.org expects. Add your WordPress.org user name and your own description before you submit, and run the Plugin Check plugin."
+  ],
+  [
+   "Can I sell a plugin that I start here?",
+   "Yes. The generated code is yours to use. The header names the license you choose, and WordPress.org accepts only licenses that are compatible with the GPL."
+  ],
+  [
+   "Is the plugin boilerplate generator free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "wordpress-custom-post-type-generator",
+  "wordpress-query-generator",
+  "cron-expression-generator"
+ ]
+}

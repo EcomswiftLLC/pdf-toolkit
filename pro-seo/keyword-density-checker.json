@@ -1,0 +1,54 @@
+{
+ "slug": "keyword-density-checker",
+ "name": "Keyword Density Checker",
+ "blurb": "See which words and phrases a page repeats, how often, and in which places.",
+ "keywords": "keyword density checker keyword density keyword frequency word frequency counter phrase counter keyword stuffing checker n-gram content gap seo text analysis",
+ "seoTitle": "Keyword Density Checker for Text and HTML",
+ "metaDescription": "Keyword density checker for text or HTML. Count 1 to 4 word phrases, see where each one appears, check your keywords and compare with a second text.",
+ "h1": "Keyword Density Checker",
+ "intro": "Paste a text or the HTML of a page to see which phrases it repeats and where they appear. Check the keywords you want to cover, and compare your text with another one.",
+ "steps": [
+  "Paste text or HTML, or open a file. The language and stop words are detected, and you can change them.",
+  "Add the keywords you want to cover, one per line, to see which are used as written, used in another form, partly covered or missing.",
+  "Sort and search the phrases, mark one in the text, or open the comparison to find phrases only the other text uses. Download everything as CSV."
+ ],
+ "faq": [
+  [
+   "What is a good keyword density?",
+   "There is no official number. Google publishes no ideal density, and its spam policies warn against keyword stuffing. Use the figures to find repetition that would bother a reader, not to reach a target."
+  ],
+  [
+   "How is density calculated?",
+   "Times the phrase is used, divided by all words in the text, times 100. Some tools also multiply by the number of words in the phrase. You can switch to that formula."
+  ],
+  [
+   "What does \"Very frequent\" mean?",
+   "It is our own judgment, not a rule from Google. A single word is marked above 5% of the text. A phrase is marked when it is used at least 6 times and more than once every 40 words."
+  ],
+  [
+   "Can it read a web page?",
+   "Yes, if you paste the HTML or open the file. It then shows whether a phrase is in the title, meta description, H1, other headings, link text, alt text or address."
+  ],
+  [
+   "Are singular and plural counted together?",
+   "By default, yes. You can also group more word forms, such as run and running, or count only the exact spelling."
+  ],
+  [
+   "Which languages have stop words?",
+   "English, Spanish, French, German, Italian, Portuguese, Dutch and Swedish. You can add your own words in any language."
+  ],
+  [
+   "Is my text uploaded?",
+   "No. It is read in your browser. Only your settings are remembered, never the text."
+  ],
+  [
+   "Is it free?",
+   "Yes. The tool is free and needs no sign-up."
+  ]
+ ],
+ "related": [
+  "readability-checker",
+  "meta-tag-analyzer",
+  "keyword-combiner"
+ ]
+}

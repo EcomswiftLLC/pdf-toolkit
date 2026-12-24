@@ -1,0 +1,67 @@
+// Post types and taxonomies: tabs for the settings, a sketch of the admin menu, and the code in four forms.
+import { h, root, bind, grid, help, btn, tabs, codeOut, checksBox, steps, resetBtn, settings, debounce, announce, importer, field, addBtn, removeBtn, inl, redraw, saveBlob, zipBlob, code, plural } from './xw-ui.js';
+import * as C from './wordpress-custom-post-type-generator-core.js';
+import { slugify, pluralOf } from './xw-php.js';
+
+const EXAMPLE = `register_post_type( 'recipe', array(
+	'labels' => array( 'name' => __( 'Recipes', 'kitchen' ), 'singular_name' => __( 'Recipe', 'kitchen' ) ),
+	'public' => true,
+	'has_archive' => true,
+	'show_in_rest' => true,
+	'menu_icon' => 'dashicons-carrot',
+	'supports' => array( 'title', 'editor', 'thumbnail' ),
+) );`;
+const TRI = [['auto', 'Automatic'], ['true', 'Yes'], ['false', 'No']];
+export function mount(container, { slug }) {
+  const mem = settings(slug, { view: 'snippet', full: false }); let s = { ...C.defaults(), full: !!mem.full }, tab = 'type', find = '';
+  const ck = checksBox('No problems found.'), menu = h('ul', { class: 'xw-menu' }), mnote = help(), form = h('div', { class: 'xw-form' });
+  const zipBtn = btn('Plugin ZIP', async () => { const n = C.pluginSlug(s); try { saveBlob(await zipBlob([{ name: `${n}/${n}.php`, blob: new Blob([C.plugin(s)]) }]), n + '.zip'); announce('ZIP downloaded.'); } catch (e) { announce('The ZIP could not be made. Try again.'); } }, 'download', 'btn btn-primary dv-b');
+  const out = codeOut({ title: 'Your code', value: mem.view, onView: v => mem.save({ view: v, full: s.full }), actions: [zipBtn], views: [['snippet', 'functions.php', 'php', 'post-type.php'], ['class', 'Class', 'php', () => `class-${slugify(s.key) || 'item'}-post-type.php`], ['plugin', 'Plugin file', 'php', () => C.pluginSlug(s) + '.php'], ['cli', 'WP-CLI', 'sh', 'scaffold.sh']] });
+  function run() {
+    const list = C.check(s), bad = list.some(x => x.k === 'err'); ck.set(list); zipBtn.disabled = bad; 
+    out.set({ snippet: { text: C.snippetFile(s), note: 'Paste everything after <?php at the end of functions.php in a child theme. Then open Settings > Permalinks once, so the new addresses work.' }, class: { text: C.classFile(s), note: 'Load this file from your plugin or theme with require_once.' }, plugin: { text: C.plugin(s), note: 'The safest choice: your content stays reachable when you change the theme. The plugin renews the permalinks when you activate it.' }, cli: { text: C.cli(s), note: 'WP-CLI writes a starter file with fewer settings. Use the other tabs for all of them.' } });
+    const m = C.adminMenu(s); menu.replaceChildren(...m.items.map(([, label, , sub, own]) => h('li', { class: own ? 'own' : false, hidden: label === '-' }, h('span', {}, h('i', { 'aria-hidden': 'true' }), label), sub && sub.length ? h('ul', {}, sub.map(x => h('li', {}, x))) : null))); mnote.textContent = 'Sketch of the admin menu. ' + (m.note || (s.icon ? `Icon: ${s.icon}.` : ''));
+  }
+  const soon = debounce(run, 90);
+  const lab = (list, over, base) => h('div', { class: 'xw-grid' }, list.map(([k, v]) => field({ label: k, value: over[k] || '', placeholder: v, onInput: x => { if (x.trim()) over[k] = x; else delete over[k]; soon(); } }).el));
+  const auto = { plural: true, key: true, slug: true, pluginName: true, td: true, prefix: true }; // fields that follow the name until they are edited
+  function draw() { redraw(form, build); run(); }
+  function build() {
+    const b = bind(s, k => {
+      if (k === 'singular') { if (auto.plural) s.plural = pluralOf(s.singular.trim()); if (auto.key) s.key = slugify(s.singular, '_').slice(0, 20); }
+      if (k === 'plural' || k === 'singular') { if (k === 'plural') auto.plural = false; if (auto.slug) s.slug = slugify(s.plural); if (auto.pluginName) s.pluginName = 'My ' + (s.plural.trim() || 'Items'); if (auto.td) s.td = slugify(s.pluginName) || 'my-items'; if (auto.prefix) s.prefix = slugify(s.pluginName, '') || 'myitems'; sync(); } else if (k in auto) auto[k] = false; if (k === 'full') mem.save({ view: out.cur, full: s.full });
+      if (['menu', 'showUi', 'caps', 'rest', 'archive', 'rewrite', 'queryVar', 'hierarchical'].includes(k) || /taxes\.\d+\.(hierarchical|rest|rewrite)/.test(k)) draw(); else soon();
+    });
+    const live = {}, sync = () => { for (const k of ['plural', 'key', 'slug', 'pluginName', 'td', 'prefix']) if (live[k]) live[k].querySelector('input').value = s[k]; };
+    const T = {
+      type: () => [grid(b.text('singular', 'Name for one', { placeholder: 'Book' }), live.plural = b.text('plural', 'Name for many', { placeholder: 'Books' })), grid(live.key = b.text('key', 'Key', { code: 1, help: 'Up to 20 characters. Do not change it later: existing entries would disappear from view.' }), live.td = b.text('td', 'Text domain', { code: 1 }), live.prefix = b.text('prefix', 'Function prefix', { code: 1 })), b.text('description', 'Description (optional)'), inl('Name of the plugin', grid(live.pluginName = b.text('pluginName', 'Plugin name'), b.text('version', 'Version', { code: 1 }))),
+        b.set('supports', 'The editor offers', C.SUPPORTS), b.seg('hierarchical', 'Structure', [['false', 'Flat, like posts'], ['true', 'With parents, like pages']], { onInput: v => { s.hierarchical = v === 'true'; draw(); } }),
+        icons()],
+      labels: () => [help('Every label is filled in from the two names. Type in a field to change one; empty it to go back.'), lab(C.ptLabels(s), s.labels)],
+      behave: () => [h('h3', {}, 'Admin area'), h('div', { class: 'xw-ticks' }, b.tick('public', 'Public', 'Visitors can open single entries'), b.tick('showUi', 'Show in the admin area'), b.tick('rest', 'Show in the REST API', 'The block editor needs it'), s.rest ? b.tick('blockEditor', 'Block editor') : null, b.tick('canExport', 'Include in Tools > Export')),
+        s.showUi ? grid(b.pick('menu', 'Menu', [['top', 'Own menu item'], ['sub', 'Inside another menu'], ['none', 'Not in the menu']]), s.menu === 'top' ? b.pick('position', 'Position', [['', 'Automatic'], ['5', 'Below Posts'], ['10', 'Below Media'], ['20', 'Below Pages'], ['25', 'Below Comments'], ['60', 'Below the separator'], ['65', 'Below Plugins'], ['80', 'Below Settings']]) : s.menu === 'sub' ? b.text('menuParent', 'Parent menu file', { code: 1, placeholder: 'edit.php' }) : null) : null,
+        h('h3', {}, 'Addresses'), h('div', { class: 'xw-ticks' }, b.tick('archive', 'Archive page', 'A page that lists all entries'), b.tick('rewrite', 'Readable addresses'), s.rewrite ? b.tick('withFront', 'Use the permalink prefix', 'For example /blog/ before the address') : null, b.tick('queryVar', 'Query variable', 'Allows ?key=name')), grid(s.rewrite ? live.slug = b.text('slug', 'Address part', { code: 1, placeholder: s.key }) : null, s.archive ? b.text('archiveSlug', 'Archive address', { code: 1, placeholder: 'same as above' }) : null, s.rest ? b.text('restBase', 'REST address', { code: 1, placeholder: s.key }) : null, s.queryVar ? b.text('queryVarName', 'Query variable name', { code: 1, placeholder: s.key }) : null),
+        h('h3', {}, 'Rights'), grid(b.pick('caps', 'Who may edit', [['post', 'Same rights as posts'], ['page', 'Same rights as pages'], ['custom', 'Own rights']]), s.caps === 'custom' ? b.text('capS', 'Right, singular', { code: 1, placeholder: slugify(s.singular, '_') }) : null, s.caps === 'custom' ? b.text('capP', 'Right, plural', { code: 1, placeholder: slugify(s.plural, '_') }) : null, b.pick('deleteWithUser', 'Delete with the user', TRI, { help: 'Automatic follows the author setting.' })), s.caps === 'custom' ? help('Nobody has these rights at first, not even administrators. The plugin version gives them to administrators when you activate it.') : null,
+        inl('Block template', b.area('template', 'Blocks a new entry starts with, one per line', { rows: 4, mono: true, nowrap: true, spellcheck: false, placeholder: 'core/image\ncore/heading {"level":2}\ncore/paragraph {"placeholder":"Summary"}' }), b.pick('templateLock', 'Lock', [['', 'Free to change'], ['insert', 'Blocks can move, none added or removed'], ['all', 'Nothing can move'], ['contentOnly', 'Only the content can change']])),
+        inl('Seldom needed', grid(b.pick('publiclyQueryable', 'Open single entries by address', TRI), b.pick('excludeSearch', 'Leave out of search', TRI), b.pick('navMenus', 'Offer in navigation menus', TRI), b.pick('adminBar', 'Show under New in the toolbar', TRI), b.pick('feeds', 'Feeds', TRI)), h('div', { class: 'xw-ticks' }, b.tick('pages', 'Allow pages of an entry'), b.tick('full', 'Write every setting', 'Also those that keep the WordPress default')))],
+      taxes: () => [b.set('core', 'Also use', [['category', 'Categories'], ['post_tag', 'Tags']]), ...s.taxes.map((t, i) => { const p = `taxes.${i}.`, a = t._a ||= {}; Object.defineProperty(t, '_a', { value: a, enumerable: false, writable: true });
+        return h('section', { class: 'xw-item', 'aria-label': t.singular || 'Taxonomy' }, h('div', { class: 'xw-ih' }, h('h3', {}, t.plural || t.key || 'New taxonomy'), removeBtn(`taxonomy ${t.plural || t.key}`, () => { s.taxes.splice(i, 1); draw(); announce('Taxonomy removed.'); })), grid(b.text(p + 'singular', 'Name for one'), b.text(p + 'plural', 'Name for many', { placeholder: pluralOf(t.singular || 'Item') }), b.text(p + 'key', 'Key', { code: 1, help: 'Up to 32 characters' })),
+          b.seg(p + 'hierarchical', 'Works like', [['true', 'Categories'], ['false', 'Tags']], { onInput: v => { t.hierarchical = v === 'true'; draw(); } }), h('div', { class: 'xw-ticks' }, b.tick(p + 'public', 'Public'), b.tick(p + 'rest', 'Show in the REST API'), b.tick(p + 'adminColumn', 'Column in the list'), b.tick(p + 'quickEdit', 'Quick Edit'), b.tick(p + 'rewrite', 'Readable addresses'), b.tick(p + 'caps', 'Own rights')),
+          inl('More settings and labels', grid(b.text(p + 'slug', 'Address part', { code: 1, placeholder: t.key }), t.rest ? b.text(p + 'restBase', 'REST address', { code: 1, placeholder: t.key }) : null, b.text(p + 'also', 'Use for these post types too', { code: 1, placeholder: 'post, page' }), b.text(p + 'defaultTerm', 'Default term'), b.text(p + 'queryVar', 'Query variable name', { code: 1, placeholder: t.key })), h('div', { class: 'xw-ticks' }, b.tick(p + 'tagcloud', 'Tag cloud'), b.tick(p + 'navMenus', 'Navigation menus'), b.tick(p + 'withFront', 'Use the permalink prefix'), b.tick(p + 'deep', 'Parents in the address'), b.tick(p + 'sort', 'Remember the order of terms')), lab(C.taxLabels(t), t.labels))); }),
+        h('div', {}, addBtn('Add taxonomy', () => { const n = s.taxes.length + 1; s.taxes.push(C.newTax({ key: 'topic' + (s.taxes.some(t => t.key === 'topic') ? n : ''), singular: 'Topic', plural: 'Topics' })); draw(); announce('Taxonomy added.'); }))],
+    };
+    const tb = tabs('Settings', [['type', 'Post type', T.type], ['labels', 'Labels', T.labels], ['behave', 'Behavior', T.behave], ['taxes', `Taxonomies (${s.taxes.length})`, T.taxes]], { value: tab, onChange: k => { tab = k; } });
+    form.replaceChildren(tb.el, h('div', { class: 'dv-acts' }, resetBtn(() => { s = C.defaults(); for (const k in auto) auto[k] = true; tab = 'type'; find = ''; draw(); announce('Form reset.'); })));
+  }
+  function icons() {
+    const list = h('div', { class: 'xw-icons', role: 'group', 'aria-label': 'Icons' }), cnt = h('p', { class: 'dv-help', role: 'status' });
+    const show = () => { const q = find.trim().toLowerCase().split(/\s+/), m = C.DASHICONS.filter(d => q.every(w => d.includes(w))); list.replaceChildren(...m.slice(0, 60).map(d => h('button', { type: 'button', 'aria-pressed': String(s.icon === d), onclick: () => { s.icon = d; show(); soon(); } }, d))); cnt.textContent = m.length ? `${plural(m.length, 'icon')}${m.length > 60 ? ', the first 60 shown' : ''}. Selected: ${s.icon || 'none'}.` : 'No icon has that name. Try book, cart or star.'; };
+    const f = field({ label: 'Menu icon, search by name', value: find, spellcheck: false, onInput: v => { find = v; if (C.DASHICONS.includes(v.trim())) { s.icon = v.trim(); soon(); } show(); } }); if (!find) find = (s.icon || '').split('-')[0]; f.set(find); show();
+    return h('div', { class: 'dv-stack' }, f.el, list, cnt, help('These are Dashicons, the icons that come with WordPress. See their shapes at developer.wordpress.org/resource/dashicons.'));
+  }
+  const side = h('aside', { class: 'xw-side' }, h('section', { class: 'xw-admin', 'aria-label': 'Admin menu preview' }, menu, mnote), ck.el);
+  root(container, h('div', { class: 'xw-split' }, form, side), out.el,
+    importer({ title: 'Edit code you already have', intro: 'Paste code with register_post_type() or register_taxonomy(). It is read in your browser and never run.', placeholder: "register_post_type( 'book', array( ...", sample: EXAMPLE, onRead: t => { const r = C.importCode(t); s = { ...r.s, full: s.full }; for (const k in auto) auto[k] = false; tab = 'type'; find = ''; draw(); return ['Loaded into the form.', ...(r.notes || [])].join(' '); } }),
+    steps('Use it', [['Choose the plugin if the content should outlive your theme. Upload the ZIP under Plugins > Add New Plugin > Upload Plugin.'], ['Activate it. The new menu item appears at once.'], ['If a single entry shows "Page not found", open Settings > Permalinks and press Save. That renews the address rules.'], ['To change how entries look, add ', code('single-key.html'), ' to a block theme or ', code('single-key.php'), ' to a classic theme, with your own key.']]));
+  draw();
+}

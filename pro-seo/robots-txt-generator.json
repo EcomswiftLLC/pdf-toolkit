@@ -1,0 +1,54 @@
+{
+ "slug": "robots-txt-generator",
+ "name": "Robots.txt Generator and Tester",
+ "blurb": "Build a robots.txt file and test which pages it blocks.",
+ "keywords": "robots txt generator robots.txt tester robots txt validator robots checker block ai bots gptbot disallow allow crawl delay sitemap user agent googlebot",
+ "seoTitle": "Robots.txt Generator and Tester, Free",
+ "metaDescription": "Robots.txt generator with a tester: build rules for search and AI crawlers, find mistakes by line, and see which rule allows or blocks each address.",
+ "h1": "Robots.txt Generator and Tester",
+ "intro": "Build a robots.txt file from groups and rules, or paste the one you have and edit it. Then test a list of addresses against any crawler and see the exact line that decides each one.",
+ "steps": [
+  "Pick a preset for your platform, or paste your current file.",
+  "Add rules, choose which AI crawlers to block, and check the notes for each line.",
+  "Test your important addresses, then download robots.txt and upload it to the root of your site."
+ ],
+ "faq": [
+  [
+   "How do I test my robots.txt file?",
+   "Paste the file, choose a crawler, and enter one address per line. Each address is marked allowed or blocked, with the line number of the rule that decided it. The results can be saved as CSV."
+  ],
+  [
+   "Which matching rules does the tester follow?",
+   "The standard RFC 9309 and Google's published behavior. The longest matching rule wins, Allow wins a tie, * and $ work as wildcards, and groups for the same crawler are joined. The most specific crawler name is used."
+  ],
+  [
+   "Does blocking a page remove it from Google?",
+   "No. Google can still show the address without a description when other sites link to it. To keep a page out of results, let it be crawled and add a noindex tag, or put it behind a password."
+  ],
+  [
+   "How do I block AI crawlers?",
+   "Tick them in the AI crawlers part. They are grouped into training, search and answers, and visits made for a person, with names from each company's own documentation. Blocking a training crawler does not block the search crawler of the same company."
+  ],
+  [
+   "Should I use crawl-delay?",
+   "Only for crawlers that follow it. Google, Apple, Amazon and Yandex ignore it. Bing and Anthropic say they respect it."
+  ],
+  [
+   "What mistakes does the validator find?",
+   "Misspelled fields, rules before any User-agent line, a block on the whole site, a hidden byte order mark, relative sitemap addresses, and files over 500 KB, which is where Google stops reading."
+  ],
+  [
+   "Does the tool open my pages?",
+   "No. It works on the text you paste, in your browser. It does not visit your site, so it cannot see whether a page also has a noindex tag."
+  ],
+  [
+   "Is the robots.txt generator free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "xml-sitemap-generator",
+  "llms-txt-generator",
+  "meta-tag-analyzer"
+ ]
+}

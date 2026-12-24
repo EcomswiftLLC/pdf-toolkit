@@ -1,0 +1,54 @@
+{
+ "slug": "open-graph-preview",
+ "name": "Open Graph Preview and Generator",
+ "blurb": "See how a link looks when shared, and copy the tags.",
+ "keywords": "open graph preview og image preview open graph generator og tags twitter card facebook preview linkedin preview whatsapp link preview share image 1200x630",
+ "seoTitle": "Open Graph Preview and Tag Generator",
+ "metaDescription": "Open Graph preview for Facebook, LinkedIn, X, WhatsApp, Slack, Discord and iMessage. Write the tags, check the picture, and make a 1200 x 630 image.",
+ "h1": "Open Graph Preview and Generator",
+ "intro": "See roughly how your link will look in seven apps while you write the title, text and picture. Copy the finished tags as HTML, Next.js metadata, or a WordPress or Shopify snippet.",
+ "steps": [
+  "Fill in the page details, or paste the HTML of a page to read its tags.",
+  "Open your picture, or make a simple one from a title, a color and a photo.",
+  "Look at each app, fix the notes, and copy the tags."
+ ],
+ "faq": [
+  [
+   "What size should an Open Graph image be?",
+   "1200 x 630 pixels works well almost everywhere. Keep text away from the edges, because apps crop in different ways. Turn on the safe area to see a guide."
+  ],
+  [
+   "Are the previews exact?",
+   "No, they are approximate. Apps change their layouts and do not publish every rule. The cards show what each app usually uses: picture, title, text and site name."
+  ],
+  [
+   "Do I need separate tags for X?",
+   "Usually only twitter:card. X falls back to the Open Graph title, text and picture when its own are missing. You can set different ones if you want."
+  ],
+  [
+   "Why does an app still show the old picture?",
+   "It keeps a copy. Use the refresh tool of Facebook or LinkedIn, or give the picture a new file name."
+  ],
+  [
+   "Can it read my page from its address?",
+   "No. A web page cannot read other sites. View the source of your page, copy it and paste it here. A picture address is opened only when you press Load from the address."
+  ],
+  [
+   "Which checks does it run?",
+   "Missing or relative addresses, long titles and texts, a picture that is too small, too heavy or oddly shaped, duplicate tags, and tags placed outside the head."
+  ],
+  [
+   "Can I make the share picture here?",
+   "Yes. Choose one of four layouts, a color, a typeface and an optional photo, then download a PNG or JPG at 1200 x 630. There is no watermark."
+  ],
+  [
+   "Is the Open Graph tool free?",
+   "Yes. It is free with no sign-up, including the picture download."
+  ]
+ ],
+ "related": [
+  "meta-tag-analyzer",
+  "favicon-generator",
+  "youtube-thumbnail-maker"
+ ]
+}

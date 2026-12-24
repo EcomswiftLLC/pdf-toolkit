@@ -1,0 +1,54 @@
+{
+ "slug": "shopify-metafield-code-generator",
+ "name": "Shopify Metafield Code Generator",
+ "blurb": "Get the right Liquid for any metafield or metaobject.",
+ "keywords": "shopify metafields liquid code generator metaobject namespace key display metafield_tag value list metafield graphql product metafield",
+ "seoTitle": "Shopify Metafield Code Generator for Liquid",
+ "metaDescription": "Shopify metafield code generator for every type, from text to metaobjects. Get Liquid with blank checks, GraphQL queries, a CSV column, and a code check.",
+ "h1": "Shopify Metafield Code Generator",
+ "intro": "Choose the owner, key and type of a metafield and copy code that shows it safely. You can also do a whole table of fields, or check Liquid that does not work.",
+ "steps": [
+  "Choose where the metafield is, then enter its namespace, key and type.",
+  "Read what .value gives you for this type and copy the Liquid.",
+  "Take the GraphQL, CSV column or JSON-LD if you need them, or paste your own code to check it."
+ ],
+ "faq": [
+  [
+   "Why does my metafield show nothing?",
+   "The usual reasons are a missing .value, a wrong namespace or key, or an empty field on that product. Paste your code under Check my code to look for the first kind."
+  ],
+  [
+   "When do I need .value?",
+   "Almost always. It gives you the content in a form you can use. The exceptions are the filters metafield_tag and metafield_text, which need the metafield itself."
+  ],
+  [
+   "How do I show a list metafield?",
+   "Loop over its .value. The tool writes the loop, the empty check and the escaping. For long lists of references it can also add pages."
+  ],
+  [
+   "How do I show a metaobject?",
+   "Read the entry with .value, then each field with its key and .value. Type the field keys and the tool writes these lines."
+  ],
+  [
+   "Can I use metafields without code?",
+   "Often yes. Many section settings accept a metafield as a dynamic source in the theme editor. The tool lists the settings that fit your type."
+  ],
+  [
+   "Can I import metafields with a product CSV?",
+   "Product metafields can be imported, and the tool shows the column heading. Variant metafields cannot be imported with that file."
+  ],
+  [
+   "Does the code check test my real store?",
+   "No. It reads only the text you paste and looks for common mistakes. It does not know which fields exist in your store."
+  ],
+  [
+   "Is the metafield code generator free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "shopify-section-schema-generator",
+  "json-formatter",
+  "shopify-variant-generator"
+ ]
+}

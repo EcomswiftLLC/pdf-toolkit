@@ -1,0 +1,54 @@
+{
+ "slug": "wordpress-custom-post-type-generator",
+ "name": "WordPress Custom Post Type Generator",
+ "blurb": "Generate post type and taxonomy code, with every label.",
+ "keywords": "wordpress custom post type generator register_post_type generator custom taxonomy generator cpt generator register_taxonomy labels dashicons plugin zip",
+ "seoTitle": "Custom Post Type Generator for WordPress",
+ "metaDescription": "Custom post type generator for WordPress: labels, taxonomies, block editor, REST and permalinks, as a snippet, a class or a ready plugin ZIP.",
+ "h1": "WordPress Custom Post Type Generator",
+ "intro": "Type a name for one and for many, and the tool writes the full registration code with every label. Add any number of taxonomies and take the result as a snippet, a class or a plugin.",
+ "steps": [
+  "Enter the singular and plural name. The key, labels and address follow by themselves.",
+  "Choose what the editor offers, how the addresses work and which taxonomies belong to it.",
+  "Copy the snippet, or download the plugin ZIP and activate it."
+ ],
+ "faq": [
+  [
+   "How long can a post type key be?",
+   "Up to 20 characters, in lower case letters, numbers, hyphens and underscores. A taxonomy key may have 32. The tool stops you at the limit and at names WordPress uses itself."
+  ],
+  [
+   "Should I use functions.php or a plugin?",
+   "A plugin is safer. If the code sits in a theme, the entries seem to vanish when you change the theme. They are still in the database, but nothing registers them."
+  ],
+  [
+   "Why do my new entries show \"Page not found\"?",
+   "WordPress has not renewed its address rules. Open Settings > Permalinks and press Save. The plugin version does this once on activation."
+  ],
+  [
+   "Can I edit code I already have?",
+   "Yes. Paste code with register_post_type() or register_taxonomy() and the form fills itself. The code is read in your browser and never run."
+  ],
+  [
+   "Do I need REST for the block editor?",
+   "Yes. The block editor works only when the post type is shown in the REST API and supports the editor. The tool warns you if one of them is missing."
+  ],
+  [
+   "Can I give the post type its own rights?",
+   "Yes. Choose own rights and the capabilities are mapped. Nobody has them at first, so the plugin version gives them to administrators on activation."
+  ],
+  [
+   "Can new entries start with a block layout?",
+   "Yes. List the blocks, one per line, and choose whether editors may move, add or remove them."
+  ],
+  [
+   "Is the post type generator free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "wordpress-query-generator",
+  "wordpress-plugin-boilerplate-generator",
+  "wordpress-child-theme-generator"
+ ]
+}

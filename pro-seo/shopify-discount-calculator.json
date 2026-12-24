@@ -1,0 +1,54 @@
+{
+ "slug": "shopify-discount-calculator",
+ "name": "Shopify Discount Calculator",
+ "blurb": "See what a sale does to price, profit and break-even volume.",
+ "keywords": "shopify discount calculator sale price profit margin compare at price bogo bulk csv break even discount percent off price rounding buy x get y",
+ "seoTitle": "Shopify Discount Calculator: Profit and Margin",
+ "metaDescription": "Shopify discount calculator that shows profit and margin before and after a sale, how many more orders you need, and the lowest safe price. Bulk CSV too.",
+ "h1": "Shopify Discount Calculator",
+ "intro": "See what a discount really costs before you start a sale. Compare offers, or change the prices of many products with a Shopify CSV and an undo file.",
+ "steps": [
+  "Enter your price, cost, shipping and payment fee.",
+  "Choose an offer such as percent off, buy X get Y or free shipping, and add more offers to compare them.",
+  "For a store-wide sale, open your product CSV, choose the products, and download the import file and the undo file."
+ ],
+ "faq": [
+  [
+   "How do I work out how many extra orders I need?",
+   "Divide your current total profit by the profit per order during the sale. The tool does this for you and shows the extra orders and items."
+  ],
+  [
+   "What is the lowest safe discount?",
+   "It is the biggest price cut that still reaches the margin you set. Below that price, each order earns less than you accept."
+  ],
+  [
+   "How does Shopify apply several discount codes?",
+   "Product discounts come first, then order discounts on the subtotal that is left, then shipping discounts. The codes must be allowed to combine in Shopify."
+  ],
+  [
+   "What does compare-at price mean?",
+   "It is the old price shown next to the sale price. Shopify shows a sale only if it is higher than the price. Use a price you really charged."
+  ],
+  [
+   "Can I change prices for many products at once?",
+   "Yes. Open a product export, filter by vendor, type, tag, collection or title, and check the preview. You get a file to import into Shopify."
+  ],
+  [
+   "Will the CSV change my stock or descriptions?",
+   "The import file has only the columns needed to find each variant plus the two prices. A full copy of your export with changed prices is also available."
+  ],
+  [
+   "How do I end the sale?",
+   "Import the undo file you saved before the sale. It puts back the old price and compare-at price of every variant that was changed."
+  ],
+  [
+   "Is the discount calculator free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "shopify-variant-generator",
+  "profit-report-generator",
+  "shopify-size-chart-generator"
+ ]
+}

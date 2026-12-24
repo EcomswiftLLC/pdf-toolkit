@@ -1,0 +1,54 @@
+{
+ "slug": "regex-tester",
+ "name": "Regex Tester",
+ "blurb": "Test a pattern live, see every match and read what it means.",
+ "keywords": "regex tester regular expression tester regex checker regex explainer regex replace javascript regex named groups lookahead regex to python regex library",
+ "seoTitle": "Regex Tester with Plain-English Explanation",
+ "metaDescription": "Regex tester that marks every match and group as you type, explains the pattern in plain English, tests replacements and writes code for seven languages.",
+ "h1": "Regex Tester",
+ "intro": "Type a pattern, paste some text and see every match, group and position at once. The tool explains each part in plain English and stops patterns that run too long, so the page never freezes.",
+ "steps": [
+  "Type or paste a pattern and choose its flags.",
+  "Paste your text, or open a file, and look through the matches and groups.",
+  "Try a replacement, add lines that should and should not match, then copy code for your language."
+ ],
+ "faq": [
+  [
+   "Which regex engine does it use?",
+   "It runs the JavaScript engine of your browser. Most patterns behave the same in other languages, but not all. The Code tab notes where Python, PHP, Java, C#, Go or Ruby work differently."
+  ],
+  [
+   "Why did it stop my pattern?",
+   "A search is stopped after 2 seconds. Some patterns, such as a repeat inside a repeat, can try a huge number of ways to fit the same text. You can allow 15 seconds, but it is better to change the pattern."
+  ],
+  [
+   "What do the flags mean?",
+   "g finds all matches, i ignores case, m lets ^ and $ work on each line, s lets the dot match line breaks, u and v turn on Unicode rules, y matches only at one position, and d records where each group starts and ends."
+  ],
+  [
+   "How do I use groups in a replacement?",
+   "Write $1 for the first group, $<name> for a named group and $& for the whole match. The result is shown before you copy it."
+  ],
+  [
+   "Can I test several lines at once?",
+   "Yes. In Test cases, list the lines that should match and the lines that should not. Each line shows whether it behaves as you want."
+  ],
+  [
+   "Can a regex check that an email address is real?",
+   "No. A pattern can only check the shape. The way to know an address works is to send a message to it. The email pattern in the library says this too."
+  ],
+  [
+   "Is my text uploaded?",
+   "No. The pattern and the text stay in your browser and are not saved. Only settings such as the open tab are remembered on your device."
+  ],
+  [
+   "Is the regex tester free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "json-formatter",
+  "sql-formatter",
+  "cron-expression-generator"
+ ]
+}

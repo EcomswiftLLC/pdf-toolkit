@@ -1,0 +1,54 @@
+{
+ "slug": "meta-tag-analyzer",
+ "name": "Meta Tag Analyzer",
+ "blurb": "Check the title, canonical, robots, social tags and links in a page's source code.",
+ "keywords": "meta tag analyzer meta tags checker title tag checker meta description checker canonical checker noindex checker open graph checker heading checker json-ld on-page seo",
+ "seoTitle": "Meta Tag Analyzer for Any Page Source",
+ "metaDescription": "Meta tag analyzer for pasted page source. Finds noindex, canonical, title, heading, image, link and JSON-LD mistakes, and tells you how to fix each one.",
+ "h1": "Meta Tag Analyzer",
+ "intro": "Paste the source of a page to check its tags before or after it goes live. Every finding says what is wrong, why it matters and how to fix it.",
+ "steps": [
+  "Copy the page source and paste it, or open a saved .html file. The steps for both kinds of source are on the page.",
+  "Add the address of the page if you have it. The canonical link and the internal links can then be checked against it.",
+  "Filter the findings by problem, warning or note, look at the headings, links and images, and download the report as Markdown or CSV."
+ ],
+ "faq": [
+  [
+   "Why paste the source instead of an address?",
+   "So you can check pages that are not public yet, pages behind a login and drafts on your own computer. For a live address, use our website SEO checker."
+  ],
+  [
+   "What is the difference between View Source and copying from Inspect?",
+   "View Source shows what the server sent. Copying the html element from Inspect shows the page after its scripts have run. For pages built by scripts, check both."
+  ],
+  [
+   "What does the pixel width of a title mean?",
+   "Google cuts long titles to fit the screen, so width says more than the number of characters. Google publishes no limit. About 600 pixels is a common estimate for desktop."
+  ],
+  [
+   "Why does it say a tag closes the head early?",
+   "The head may only hold a few kinds of elements. If an image or a div is placed there, the head ends at that point, and a canonical or hreflang tag after it can be ignored."
+  ],
+  [
+   "Is it bad to have several H1 headings?",
+   "It is not an error for Google Search. One clear main heading is still easier for visitors and for people who use a screen reader."
+  ],
+  [
+   "Does it check structured data?",
+   "It finds JSON-LD blocks, shows syntax errors and lists the types. It does not check whether a type has every field Google asks for."
+  ],
+  [
+   "Does the pasted code run?",
+   "No. Scripts in it do not run, its images are not loaded, and nothing is uploaded."
+  ],
+  [
+   "Is it free?",
+   "Yes. The tool is free and needs no sign-up."
+  ]
+ ],
+ "related": [
+  "open-graph-preview",
+  "robots-txt-generator",
+  "hreflang-tag-generator"
+ ]
+}

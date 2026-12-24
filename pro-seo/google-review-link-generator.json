@@ -1,0 +1,54 @@
+{
+ "slug": "google-review-link-generator",
+ "name": "Google Review Link Generator",
+ "blurb": "Make a direct review link, QR code and printable card.",
+ "keywords": "google review link generator google review qr code place id review card counter sign ask for reviews template local seo",
+ "seoTitle": "Google Review Link Generator with QR Code",
+ "metaDescription": "Google review link generator: turn a place ID or Maps address into a direct review link, a QR code, a printable card or sign, and message templates.",
+ "h1": "Google Review Link Generator",
+ "intro": "Paste a place ID, a long Google Maps address or your Business Profile review link. You get links to write and read reviews, a QR code, cards and signs to print, and messages that ask every customer in the same way.",
+ "steps": [
+  "Paste your place ID, Maps address or review link, and open the result once to check that it shows your business.",
+  "Choose a color and download the QR code, a card or a counter sign.",
+  "Copy a message for email, text or WhatsApp and send it to all your customers."
+ ],
+ "faq": [
+  [
+   "How do I find my place ID?",
+   "Use the place ID finder in Google's documentation: type the business name, pick it on the map and copy the ID. The steps and the link are in the tool. You can also paste the long address from Google Maps, and the ID is worked out from it."
+  ],
+  [
+   "Why does my short Maps link not work?",
+   "A link such as maps.app.goo.gl does not contain the place. Open it on a computer, wait for the map, and copy the long address from the address bar."
+  ],
+  [
+   "Do customers need a Google account?",
+   "Yes. Google asks people to sign in before they post a review."
+  ],
+  [
+   "May I offer a discount for a review?",
+   "No. Google does not allow money, discounts or gifts in exchange for reviews, or for changing or removing one."
+  ],
+  [
+   "May I ask only happy customers?",
+   "No. Google's policy does not allow asking selectively for positive reviews or discouraging negative ones. The messages here ask everyone the same way."
+  ],
+  [
+   "Which print sizes are there?",
+   "Business card, 4 x 6 card, 5 x 7 and A5 counter signs, and Letter and A4 posters, each in five designs. Business cards can also be printed ten per page."
+  ],
+  [
+   "Will the QR code stop working?",
+   "The code holds the link itself, so it does not expire with this tool. Google may change place IDs over time, so scan it now and then, and make a new one if you move."
+  ],
+  [
+   "Is it free?",
+   "Yes. The links, QR codes, print files and messages are free with no sign-up and no watermark. This tool is not connected with Google."
+  ]
+ ],
+ "related": [
+  "signature-generator",
+  "business-card-maker",
+  "address-label-maker"
+ ]
+}

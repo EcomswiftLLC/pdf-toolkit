@@ -1,0 +1,54 @@
+{
+ "slug": "readability-checker",
+ "name": "Readability Checker",
+ "blurb": "Find long sentences and hard words, and see which school grade your text suits.",
+ "keywords": "readability checker readability score flesch reading ease flesch kincaid grade level gunning fog smog index coleman liau ari reading level checker passive voice",
+ "seoTitle": "Readability Checker: Flesch, Fog, SMOG and More",
+ "metaDescription": "Readability checker for English text. See Flesch, Fog, SMOG and three more scores, with long sentences, hard words and likely passives marked as you write.",
+ "h1": "Readability Checker",
+ "intro": "Write or paste English text and see which sentences are hard to read while you edit. Six published formulas show the reading level, and each score is explained.",
+ "steps": [
+  "Paste your text or open a file, and choose who you write for.",
+  "Click a marked word or sentence to see why it is marked. Where a simpler word is known, replace it with one press.",
+  "Work through the hardest sentences first. Keep a version as \"before\" to see what your edits changed."
+ ],
+ "faq": [
+  [
+   "Which scores are shown?",
+   "Flesch Reading Ease, Flesch-Kincaid Grade, Gunning Fog, SMOG, Coleman-Liau and the Automated Readability Index. The large number is the middle one of the five grades."
+  ],
+  [
+   "Why do the scores differ?",
+   "Each formula measures something else. Some count syllables, others count letters, and they were made with different texts. Two grades of difference is normal."
+  ],
+  [
+   "What grade should I aim for?",
+   "It depends on your readers. The general public setting uses grades 6 to 9 as its target. That is a common guideline, not a rule, and an expert audience can handle more."
+  ],
+  [
+   "Does Google use a readability score?",
+   "Google does not name a reading level it wants. Clear text helps the people who read it, which is reason enough."
+  ],
+  [
+   "Does it work for other languages?",
+   "No. The formulas and the marks are made for English. The tool says so when your text looks like another language."
+  ],
+  [
+   "How accurate is the syllable count?",
+   "It uses rules and a list of exceptions. An unusual word or name can be off by one, which has little effect on a full text."
+  ],
+  [
+   "Why is Dale-Chall missing?",
+   "It needs a published list of about 3,000 familiar words. We leave it out rather than show a number that only looks like it."
+  ],
+  [
+   "Is it free?",
+   "Yes. The tool is free and needs no sign-up."
+  ]
+ ],
+ "related": [
+  "keyword-density-checker",
+  "meta-tag-analyzer",
+  "markdown-to-html-converter"
+ ]
+}

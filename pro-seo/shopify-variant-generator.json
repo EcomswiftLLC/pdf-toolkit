@@ -1,0 +1,54 @@
+{
+ "slug": "shopify-variant-generator",
+ "name": "Shopify Variant Generator",
+ "blurb": "Create every size and color combination as an import CSV.",
+ "keywords": "shopify variant generator bulk variants sku barcode csv import options size color combinations sku generator product csv",
+ "seoTitle": "Shopify Variant Generator: Bulk CSV with SKUs",
+ "metaDescription": "Shopify variant generator that turns lists of sizes and colors into a product CSV, with SKU patterns, price rules, stock and checks before you import.",
+ "h1": "Shopify Variant Generator",
+ "intro": "Paste your sizes, colors and materials and get every combination as a Shopify product CSV. Set SKUs, prices and weights by rule, then change single variants in the table.",
+ "steps": [
+  "Enter the product and paste the values of up to three options.",
+  "Set the SKU pattern, prices and stock, and leave out combinations you do not sell.",
+  "Check the table, download the CSV, and import it under Products in Shopify."
+ ],
+ "faq": [
+  [
+   "How many variants can a Shopify product have?",
+   "Up to 2,048, with at most three options. Some themes and apps still expect 100 or fewer, so test a large product first."
+  ],
+  [
+   "How do SKU patterns work?",
+   "You write a pattern with parts such as the product code and a short code for each value. Every variant gets its own SKU, and the tool warns you if two are the same."
+  ],
+  [
+   "Can it create barcodes?",
+   "Not real ones. A UPC, EAN or other GTIN comes from GS1 or the maker of the product. The column stays empty unless you ask for internal codes for your own labels."
+  ],
+  [
+   "Can I add variants to a product I already have?",
+   "Yes. Export the product from Shopify and open the CSV here. The rows you have stay the same, and the new combinations are added."
+  ],
+  [
+   "Can larger sizes cost more?",
+   "Yes. Give a value a price change such as +2, +10% or =30. Weight works the same way, and you can still type over any single price."
+  ],
+  [
+   "Can I leave out some combinations?",
+   "Yes. Add a rule such as XL in White, or untick single variants in the table."
+  ],
+  [
+   "Why did Shopify skip my product on import?",
+   "If the URL handle already exists, Shopify skips the product unless you tick the box to overwrite products with matching handles."
+  ],
+  [
+   "Is the variant generator free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "shopify-discount-calculator",
+  "shopify-size-chart-generator",
+  "bulk-product-photo-resizer"
+ ]
+}

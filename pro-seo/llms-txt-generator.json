@@ -1,0 +1,54 @@
+{
+ "slug": "llms-txt-generator",
+ "name": "LLMs.txt Generator",
+ "blurb": "Create an llms.txt file that points AI tools to your key pages.",
+ "keywords": "llms.txt generator llms txt validator llms-full.txt ai search llm txt file markdown sitemap to llms.txt",
+ "seoTitle": "LLMs.txt Generator and Validator",
+ "metaDescription": "LLMs.txt generator and validator: build the file in a form, import pages from a sitemap or list, check it line by line, and join an llms-full.txt.",
+ "h1": "LLMs.txt Generator",
+ "intro": "Write an llms.txt file with a title, a short summary and grouped links to your best pages. Import the pages from a list, sitemap or HTML, or paste a file you have and check it line by line.",
+ "steps": [
+  "Start from the preset closest to your site, or import your pages.",
+  "Write the summary, keep the pages that matter, and add a short note to each link.",
+  "Download llms.txt and upload it so that it opens at the root of your site."
+ ],
+ "faq": [
+  [
+   "What is llms.txt?",
+   "A proposal for a Markdown file that lists the most useful pages of a site for AI tools. It has a title, a summary and sections of links with notes."
+  ],
+  [
+   "Will it help me rank or be mentioned by AI?",
+   "There is no promise of that. It is not a Google ranking factor, and support differs between AI companies. It is a small file that takes little time to make."
+  ],
+  [
+   "How is it different from robots.txt and a sitemap?",
+   "robots.txt says what crawlers may open. A sitemap lists every page for search engines. llms.txt is a short, hand-picked guide with explanations. It does not allow or block anything."
+  ],
+  [
+   "What is llms-full.txt?",
+   "A single file with the full text of your pages in Markdown. Some documentation sites publish one. It is a habit, not part of the proposal. The tool can join your Markdown files into one."
+  ],
+  [
+   "How many links should I include?",
+   "There is no fixed limit. Keep pages that answer real questions, such as prices, policies, guides and contact details, and leave out tags, filters and old news."
+  ],
+  [
+   "What does the validator check?",
+   "A missing title, sections in the wrong place, list items without a link, relative links without a base address, repeated links and more, each with its line number."
+  ],
+  [
+   "How accurate is the token count?",
+   "It is a rough guess of one token for four letters. Every model counts in its own way, so use it only to compare sizes."
+  ],
+  [
+   "Is the llms.txt generator free?",
+   "Yes. It is free with no sign-up, and what you type stays in your browser."
+  ]
+ ],
+ "related": [
+  "robots-txt-generator",
+  "xml-sitemap-generator",
+  "readability-checker"
+ ]
+}

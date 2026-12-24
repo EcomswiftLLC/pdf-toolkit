@@ -1,0 +1,54 @@
+{
+ "slug": "search-console-analyzer",
+ "name": "Search Console Analyzer",
+ "blurb": "Open a Search Console export and get short lists of queries and pages to work on.",
+ "keywords": "search console analyzer google search console export striking distance keywords low ctr queries keyword cannibalization brand vs non-brand gsc report seo opportunities",
+ "seoTitle": "Search Console Analyzer for Exported Data",
+ "metaDescription": "Search Console analyzer for your exported ZIP or CSV. Find queries close to the top, low click rates, lost clicks and questions, all in your browser.",
+ "h1": "Search Console Analyzer",
+ "intro": "Open the export from the Search Console performance report and see where to work first. Each view explains why it matters and what to do, and can be downloaded.",
+ "steps": [
+  "In Search Console, open the Performance report, choose Export and download the CSV version.",
+  "Drop the ZIP file here as it is, open single CSV files or paste rows.",
+  "Go through the views, set the limits that fit your site, and download the lists you want to work on."
+ ],
+ "faq": [
+  [
+   "Do I have to connect my Google account?",
+   "No. You export the file yourself and open it here. The tool never asks for access to your account."
+  ],
+  [
+   "What are queries close to the top?",
+   "Searches where your average position is about 5 to 20 and people already see you. A better page can move them up. You can change the range."
+  ],
+  [
+   "How is a low click rate decided?",
+   "By your own data. A query is listed when its click rate is under 60% of the middle value of your other queries in the same position group. No industry averages are used."
+  ],
+  [
+   "Why do my queries not add up to the total?",
+   "Google leaves out rare queries to protect privacy, and an export from the website holds at most 1,000 rows. The summary shows how much of your clicks the queries explain."
+  ],
+  [
+   "Can it find pages that compete with each other?",
+   "Only if the file has queries and pages in the same rows. The normal export lists them separately. A report from the Search Console API or Looker Studio can have both."
+  ],
+  [
+   "Can I compare two periods?",
+   "Yes. Use Compare in the date filter of Search Console before you export. The Changes view then lists what you gained and lost."
+  ],
+  [
+   "Does it work with exports in other languages?",
+   "Yes. Columns are recognized in several languages and by their place, and decimal commas are read. You can see which column was used for each number."
+  ],
+  [
+   "Is it free?",
+   "Yes. The tool is free and needs no sign-up."
+  ]
+ ],
+ "related": [
+  "keyword-clustering-tool",
+  "meta-tag-analyzer",
+  "xml-sitemap-generator"
+ ]
+}

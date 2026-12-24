@@ -1,0 +1,54 @@
+{
+ "slug": "keyword-clustering-tool",
+ "name": "Keyword Clustering Tool",
+ "blurb": "Sort a long keyword list into groups, with volume, likely intent and a page idea.",
+ "keywords": "keyword clustering tool keyword grouping tool group keywords keyword cluster keyword grouper topic clusters content plan search intent",
+ "seoTitle": "Keyword Clustering Tool for up to 20,000 Keywords",
+ "metaDescription": "Keyword clustering tool that groups up to 20,000 keywords by shared wording or by shared ranking URLs, then exports the groups and a content plan as CSV.",
+ "h1": "Keyword Clustering Tool",
+ "intro": "Turn a long keyword export into groups you can plan pages for. Keywords are grouped by their wording, or by the ranking URLs in your file if it has them.",
+ "steps": [
+  "Paste keywords or open a CSV or TSV file. The columns for volume, difficulty, CPC and URLs are found for you, and you can change them.",
+  "Set how strict the grouping is. Then rename groups, merge them, split keywords out, move them or leave them out.",
+  "Download the groups, or a content plan with one row per group."
+ ],
+ "faq": [
+  [
+   "How are keywords grouped?",
+   "By the meaningful words they share. Singular and plural count as one word, rare words count more than common ones, and words such as best or cheap count less."
+  ],
+  [
+   "Does it look at live search results?",
+   "No. It groups by wording. If your file has the URLs that rank for each keyword, choose \"Shared URLs\" to group by those results."
+  ],
+  [
+   "How many keywords can I use?",
+   "Up to 20,000 at a time. A progress bar appears for long lists, and you can cancel."
+  ],
+  [
+   "What does likely intent mean?",
+   "It is an estimate from the words, for example \"buy\" or \"how to\". Search for the main keyword and look at the results before you decide on a page."
+  ],
+  [
+   "Which strictness should I choose?",
+   "Start with Balanced. If different subjects end up in one group, go stricter. If one subject is spread over many groups, go looser."
+  ],
+  [
+   "Which files can I open?",
+   "CSV, TSV and plain text with one keyword per line. Exports with a few lines above the heading row, and with commas or semicolons, are recognized."
+  ],
+  [
+   "Are my keywords stored?",
+   "No. They stay in your browser and are gone when you close the page, so download the CSV first."
+  ],
+  [
+   "Is it free?",
+   "Yes. The tool is free and needs no sign-up."
+  ]
+ ],
+ "related": [
+  "keyword-combiner",
+  "search-console-analyzer",
+  "negative-keyword-finder"
+ ]
+}

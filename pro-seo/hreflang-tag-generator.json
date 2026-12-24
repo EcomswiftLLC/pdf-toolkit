@@ -1,0 +1,54 @@
+{
+ "slug": "hreflang-tag-generator",
+ "name": "Hreflang Tag Generator",
+ "blurb": "Create and check hreflang tags for languages and countries.",
+ "keywords": "hreflang tag generator hreflang checker hreflang validator x-default international seo language country codes return tags hreflang sitemap",
+ "seoTitle": "Hreflang Tag Generator and Checker",
+ "metaDescription": "Hreflang tag generator and checker: create tags for the page head, HTTP header or sitemap, and find missing return links and wrong country codes.",
+ "h1": "Hreflang Tag Generator",
+ "intro": "Choose your languages and countries, fill in the addresses, and copy tags that point to each other correctly. The checker reads the HTML of several pages or a sitemap and shows where a return link is missing.",
+ "steps": [
+  "Add the languages and countries you serve and choose the x-default page.",
+  "Fill in the grid by hand, from a CSV file, or from a URL pattern.",
+  "Copy the tags for the page head, HTTP header or sitemap, then use Check pages on the live source."
+ ],
+ "faq": [
+  [
+   "Why is en-UK wrong?",
+   "The country code of the United Kingdom is GB, so the right value is en-GB. The tool also catches other common slips, such as es-LA for Latin America and EU, which is not a country."
+  ],
+  [
+   "What is x-default for?",
+   "It names the page for visitors whose language is not in your list, such as a language chooser or your main version. It is optional."
+  ],
+  [
+   "What is a return link?",
+   "If page A lists page B as a language version, page B must list page A. Without it, Google may ignore the pair. The checker shows this for every page and language in a table."
+  ],
+  [
+   "Head, HTTP header or sitemap: which is best?",
+   "Google treats all three the same. Use one of them. The page head is easiest to inspect, the header suits PDFs, and the sitemap keeps the pages light when you have many languages."
+  ],
+  [
+   "Should each page list itself?",
+   "Yes. Every version needs the full set, including its own address. The generator does this for you."
+  ],
+  [
+   "Can I create tags for many pages at once?",
+   "Yes. Load a CSV with one row per page and one column per language, or give the tool a list of paths and the pattern of your folders, subdomains or domains."
+  ],
+  [
+   "Does the checker open my pages?",
+   "No. Paste the page source or a sitemap. The tool cannot tell you whether an address works or redirects."
+  ],
+  [
+   "Is the hreflang generator free?",
+   "Yes. It is free with no sign-up, and nothing you enter is uploaded."
+  ]
+ ],
+ "related": [
+  "xml-sitemap-generator",
+  "meta-tag-analyzer",
+  "robots-txt-generator"
+ ]
+}

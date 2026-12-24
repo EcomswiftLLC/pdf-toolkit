@@ -1,0 +1,54 @@
+{
+ "slug": "wordpress-child-theme-generator",
+ "name": "WordPress Child Theme Generator",
+ "blurb": "Create a ready-to-install child theme ZIP for any theme.",
+ "keywords": "wordpress child theme generator child theme creator child theme maker style.css functions.php child theme zip block child theme theme.json",
+ "seoTitle": "WordPress Child Theme Generator: Ready ZIP",
+ "metaDescription": "WordPress child theme generator that picks the right parent folder, loads the styles correctly and gives you a ZIP you can upload and activate.",
+ "h1": "WordPress Child Theme Generator",
+ "intro": "Pick your parent theme, give the child a name and download a ZIP that WordPress can install. The files change as you type, so you can read every line first.",
+ "steps": [
+  "Choose the parent theme from the list, or type its folder name.",
+  "Name the child theme and tick the extras you need, such as a custom CSS file, WooCommerce templates or a login logo.",
+  "Check the files in the tree, download the ZIP and upload it under Appearance > Themes."
+ ],
+ "faq": [
+  [
+   "Which parent folder name should I use?",
+   "The name of the theme's folder in wp-content/themes, not its display name. Hello Elementor, for example, sits in hello-elementor. Popular themes in the list already have the right folder."
+  ],
+  [
+   "Why does the code sometimes load two stylesheets and sometimes one?",
+   "Some parents load only their own style.css, some load the child's file too, and some load whichever theme is active. The tool sets the matching code for the themes in its list and says why."
+  ],
+  [
+   "What if my theme is not in the list?",
+   "Type its folder name, then paste the parent's functions.php under \"Not sure?\". The tool looks at how the stylesheet is loaded and picks the option. The code is read in your browser and never run."
+  ],
+  [
+   "Does it work for block themes?",
+   "Yes. In block mode you get style.css and theme.json, with folders for templates and template parts if you want them."
+  ],
+  [
+   "Will my Customizer settings carry over?",
+   "No. WordPress stores most Customizer settings per theme, so the child starts without them. Note your menus, logo and extra CSS before you switch, then set them again."
+  ],
+  [
+   "Where does the screenshot come from?",
+   "It is drawn in your browser from the theme name and a color you choose, 1200 by 900 pixels, so you can recognize the child theme in the admin area."
+  ],
+  [
+   "Is anything uploaded?",
+   "No. The files and the ZIP are made in your browser. Nothing goes to a server."
+  ],
+  [
+   "Is the child theme generator free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "wordpress-theme-json-generator",
+  "wordpress-plugin-boilerplate-generator",
+  "favicon-generator"
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "slug": "sql-formatter",
+ "name": "SQL Formatter",
+ "blurb": "Make SQL readable for MySQL, PostgreSQL, SQL Server and more.",
+ "keywords": "sql formatter sql beautifier format sql online mysql formatter postgresql formatter sql server formatter tsql bigquery snowflake oracle sqlite sql minifier",
+ "seoTitle": "SQL Formatter for MySQL, PostgreSQL and More",
+ "metaDescription": "SQL formatter for MySQL, PostgreSQL, SQL Server, Oracle, SQLite, BigQuery and Snowflake. Every word and value is checked to be the same before and after.",
+ "h1": "SQL Formatter",
+ "intro": "Paste a query to give it clear lines and indents in the style your team uses. After formatting, the tool compares every word, value and comment with your original, and it keeps your text if anything differs.",
+ "steps": [
+  "Paste SQL or open a .sql file and choose your database.",
+  "Pick the indent, the case of keywords, and where commas and AND go.",
+  "Copy or download the result. If a quote or bracket is not closed, go to the line shown."
+ ],
+ "faq": [
+  [
+   "Can formatting change what my query does?",
+   "It is built not to. Only spaces, line breaks and, if you choose, the case of keywords change. The tool then compares both versions piece by piece and shows your original if they differ."
+  ],
+  [
+   "Which databases are supported?",
+   "Standard SQL, MySQL and MariaDB, PostgreSQL, SQL Server, SQLite, Oracle, BigQuery and Snowflake. Choosing the right one matters for quotes, comments and special names."
+  ],
+  [
+   "Does it run my SQL?",
+   "No. It never connects to a database. It only rearranges text, so it also cannot tell you whether a table or column exists."
+  ],
+  [
+   "What happens to stored procedures?",
+   "Text inside dollar quotes in PostgreSQL is kept exactly as written. Blocks with BEGIN and END get careful indents. If a part is unusual, it is left close to how you wrote it."
+  ],
+  [
+   "How do I find a missing quote or bracket?",
+   "Paste the query. The tool names the line where the open quote or bracket starts, and a click takes you to it."
+  ],
+  [
+   "Can I put the query into my code?",
+   "Yes. Open Use it as a string in code, choose a language such as JavaScript, Python, PHP, Java, C# or Go, and copy the escaped text. For values from users, use query parameters and not joined text."
+  ],
+  [
+   "Is my SQL uploaded?",
+   "No. The work happens in your browser. Your layout settings are remembered on your device, never the SQL."
+  ],
+  [
+   "Is the SQL formatter free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "json-formatter",
+  "regex-tester",
+  "json-to-csv-converter"
+ ]
+}

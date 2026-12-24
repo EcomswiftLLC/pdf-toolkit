@@ -1,0 +1,54 @@
+{
+ "slug": "wordpress-query-generator",
+ "name": "WordPress WP_Query Generator",
+ "blurb": "Build WP_Query code for any list of posts or products.",
+ "keywords": "wp_query generator wordpress query generator meta_query generator tax_query generator date_query pre_get_posts get_posts woocommerce product query wordpress loop",
+ "seoTitle": "WP_Query Generator for WordPress",
+ "metaDescription": "WP_Query generator for posts and products: terms, custom fields, dates and sorting, with the loop, get_posts, pre_get_posts, WP-CLI and REST versions.",
+ "h1": "WordPress WP_Query Generator",
+ "intro": "Choose which posts or products you want and in what order. You get the full loop, the same query in other forms, and a sentence that says what it will find.",
+ "steps": [
+  "Start from a preset, such as related posts or upcoming events, or from an empty form.",
+  "Add conditions for terms, custom fields and dates, and put them in groups if you need AND and OR together.",
+  "Read the summary and the warnings, then copy the version you need."
+ ],
+ "faq": [
+  [
+   "Which presets are there?",
+   "Latest posts, related posts, upcoming events, featured products, products under a price, and forgotten drafts. Each one fills the form, and you can change everything."
+  ],
+  [
+   "How do I get featured WooCommerce products?",
+   "Featured is a term in the product_visibility taxonomy. Old code with the custom field _featured no longer works. The preset uses the current way and leaves out hidden products."
+  ],
+  [
+   "Why does offset break my page links?",
+   "WordPress ignores the page number when offset is set, so each page shows the same posts. The tool adds the skipped posts to every page and corrects the number of pages."
+  ],
+  [
+   "Why are my prices sorted 100, 20, 3?",
+   "Custom fields are stored as text. Sort by number instead of text. The tool warns you when a field that holds numbers is compared or sorted as text."
+  ],
+  [
+   "When should I use pre_get_posts?",
+   "When you want to change the list a page already shows, such as the blog or an archive. A second WP_Query there costs extra work and breaks the page links."
+  ],
+  [
+   "Can I load an existing query?",
+   "Yes. Paste the args array and the form fills itself. Parts it cannot read are named. The code is never run."
+  ],
+  [
+   "Why is there no REST address for my query?",
+   "The public REST API has no custom field or nested conditions, among others. The tool names the reason instead of giving you an address with parts missing."
+  ],
+  [
+   "Is the WP_Query generator free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "wordpress-custom-post-type-generator",
+  "wordpress-child-theme-generator",
+  "sql-formatter"
+ ]
+}

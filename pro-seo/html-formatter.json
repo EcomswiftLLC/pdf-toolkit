@@ -1,0 +1,54 @@
+{
+ "slug": "html-formatter",
+ "name": "HTML, CSS and XML Formatter",
+ "blurb": "Tidy or minify HTML, CSS and XML and find unclosed tags.",
+ "keywords": "html formatter css formatter xml formatter html beautifier css beautifier html minifier css minifier xml viewer xpath xml validator pretty print html unclosed tag",
+ "seoTitle": "HTML Formatter, CSS and XML Beautifier",
+ "metaDescription": "HTML formatter that also tidies and minifies CSS and XML, finds unclosed tags and duplicate ids with line numbers, and keeps spaces that change the page.",
+ "h1": "HTML, CSS and XML Formatter",
+ "intro": "Paste HTML, CSS or XML and the tool detects which one it is. It adds clean indents or makes the code small, and it points to unclosed tags, repeated ids and XML errors by line.",
+ "steps": [
+  "Paste code or open a file. The language is detected, and you can set it yourself.",
+  "Choose Easy to read or Small, and set the indent and line length.",
+  "Check the list of problems, then copy or download the result."
+ ],
+ "faq": [
+  [
+   "Will the page look the same after formatting?",
+   "That is the aim. Spaces between words, links and other inline parts can show on a page, so they are kept as spaces. Text inside pre and textarea is not touched. If your CSS changes how white space is shown, check the page."
+  ],
+  [
+   "Does it format JavaScript inside HTML?",
+   "No. Scripts are left exactly as they are, because changing them safely needs a different tool. CSS inside style tags is formatted."
+  ],
+  [
+   "What problems does it find?",
+   "Tags that are not closed or do not match, ids used twice, the same attribute twice on one tag, and for XML every error that stops a parser. Each one has a line number."
+  ],
+  [
+   "Can I use it with Liquid, PHP or Handlebars?",
+   "Yes. Template tags are kept as you wrote them and in the same order. The code around them is formatted."
+  ],
+  [
+   "How do I get the XPath of an element?",
+   "Paste XML, open the Tree, choose an element or attribute, and copy its path."
+  ],
+  [
+   "Is the gzip size real?",
+   "Yes. Your browser compresses both versions and the tool shows the result. A server with other settings may give a slightly different size."
+  ],
+  [
+   "Is my code uploaded?",
+   "No. It stays in your browser. It is not opened as a page, run or saved."
+  ],
+  [
+   "Is the formatter free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "markdown-to-html-converter",
+  "json-formatter",
+  "sql-formatter"
+ ]
+}

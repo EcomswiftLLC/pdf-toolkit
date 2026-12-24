@@ -1,0 +1,54 @@
+{
+ "slug": "xml-sitemap-generator",
+ "name": "XML Sitemap Generator",
+ "blurb": "Turn a list of links into a sitemap, or check one you have.",
+ "keywords": "xml sitemap generator sitemap validator sitemap checker sitemap index google sitemap image sitemap hreflang sitemap url list csv to sitemap gz",
+ "seoTitle": "XML Sitemap Generator and Validator",
+ "metaDescription": "XML sitemap generator that turns a URL list, CSV or page HTML into a clean sitemap, splits large lists, and checks or compares sitemaps you have.",
+ "h1": "XML Sitemap Generator",
+ "intro": "Paste a list of addresses, a CSV or the HTML of a page and get a sitemap with duplicates and tracking parameters removed. You can also check an existing sitemap or compare two versions.",
+ "steps": [
+  "Paste your addresses, open a CSV, or paste the HTML of a page that links to your content.",
+  "Choose what to clean and whether to add dates, images or language versions.",
+  "Download the sitemap, upload it to your site, and submit its address in Google Search Console."
+ ],
+ "faq": [
+  [
+   "Can it crawl my website for me?",
+   "No. A web page is not allowed to read other sites, so no tool that runs only in the browser can do this. Export the list from your store, CMS, crawler or analytics, or paste the HTML of a page with links."
+  ],
+  [
+   "How many addresses can one sitemap hold?",
+   "50,000 addresses or 50 MB uncompressed. Longer lists are split into several files with a sitemap index, and everything is packed into one ZIP."
+  ],
+  [
+   "Should I set priority and changefreq?",
+   "You can, but Google ignores both. A correct lastmod date is more useful. Other search engines set their own rules."
+  ],
+  [
+   "What date should lastmod show?",
+   "The day the main content of the page last changed. Do not put today's date on every page. Google uses lastmod only when it is consistently accurate."
+  ],
+  [
+   "Can it make an image or hreflang sitemap?",
+   "Yes. A CSV with image columns or language columns adds image entries and language versions to each address."
+  ],
+  [
+   "What does the check look for?",
+   "Wrong namespaces and encoding, invalid dates, incomplete addresses, duplicates, mixed hosts, and files over the limits. It reads .xml and .gz files. It does not open the pages in the sitemap."
+  ],
+  [
+   "Are my addresses uploaded?",
+   "No. The files are built and checked in your browser. Only the options are remembered on your device."
+  ],
+  [
+   "Is the sitemap generator free?",
+   "Yes. It is free with no sign-up and no page limit beyond the file size your browser can open."
+  ]
+ ],
+ "related": [
+  "robots-txt-generator",
+  "hreflang-tag-generator",
+  "meta-tag-analyzer"
+ ]
+}

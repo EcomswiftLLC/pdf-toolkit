@@ -1,0 +1,54 @@
+{
+ "slug": "wordpress-nginx-config-generator",
+ "name": "WordPress Nginx Config Generator",
+ "blurb": "Build an Nginx server block for WordPress with caching and SSL.",
+ "keywords": "wordpress nginx config generator nginx server block wordpress nginx conf php-fpm fastcgi cache woocommerce ssl http2 http3 multisite security headers",
+ "seoTitle": "Nginx Config Generator for WordPress",
+ "metaDescription": "Nginx config generator for WordPress: HTTPS, PHP-FPM, page cache with WooCommerce rules, login limits and matching PHP settings, with every block explained.",
+ "h1": "WordPress Nginx Config Generator",
+ "intro": "Enter your domain and choose what the server should do. You get a complete Nginx file in which every block is explained, plus the matching PHP settings and the commands to put it live.",
+ "steps": [
+  "Enter the domain, the PHP version and whether you run one site or a network.",
+  "Choose HTTPS, caching and protection, and read the warnings about settings that clash.",
+  "Download the file, copy it to the server, run nginx -t and reload."
+ ],
+ "faq": [
+  [
+   "What is the difference between \"http2 on;\" and \"listen 443 ssl http2\"?",
+   "They do the same job. The separate http2 line exists since Nginx 1.25.1 and the old spelling is deprecated there. On older versions only the old spelling works. Run nginx -v to see yours."
+  ],
+  [
+   "Is the page cache safe for WooCommerce?",
+   "Turn on the WooCommerce rules. They skip the cache for the cart, checkout and account pages and for shoppers with something in the cart. If your pages have other addresses, change them in that block."
+  ],
+  [
+   "Does it support multisite?",
+   "Yes, with subfolders or subdomains. A subdomain network needs a wildcard certificate, and the tool reminds you of that."
+  ],
+  [
+   "Which TLS settings does it use?",
+   "The intermediate profile that Mozilla publishes, with TLS 1.2 and 1.3. It suits most public sites."
+  ],
+  [
+   "Why do large uploads still fail?",
+   "Three limits must agree: client_max_body_size in Nginx, and upload_max_filesize and post_max_size in PHP. The tool gives you matching values for all of them."
+  ],
+  [
+   "Will blocking xmlrpc.php break anything?",
+   "It can. Jetpack and older mobile apps use it. Choose Limit instead of Block if you need them."
+  ],
+  [
+   "Was the file tested on my server?",
+   "No. It runs in your browser and cannot see your server. Always run nginx -t before you reload, and keep a copy of the old file."
+  ],
+  [
+   "Is the Nginx config generator free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "wordpress-plugin-boilerplate-generator",
+  "robots-txt-generator",
+  "xml-sitemap-generator"
+ ]
+}

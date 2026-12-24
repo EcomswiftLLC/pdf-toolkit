@@ -1,0 +1,54 @@
+{
+ "slug": "shopify-section-schema-generator",
+ "name": "Shopify Section Schema Generator",
+ "blurb": "Design section settings and blocks and copy the Liquid.",
+ "keywords": "shopify section schema generator liquid settings blocks presets theme schema json section settings visible_if theme editor preview input settings",
+ "seoTitle": "Shopify Section Schema Generator with Live Preview",
+ "metaDescription": "Shopify section schema generator with a form for settings, blocks and presets, a theme editor preview, clear error checks, and full Liquid to copy.",
+ "h1": "Shopify Section Schema Generator",
+ "intro": "Build the settings and blocks of a theme section in a form and see how they look in the theme editor. Copy only the schema, or a full section file with markup and styles.",
+ "steps": [
+  "Start from a template such as hero, features or FAQ, or paste the code of a section you already have.",
+  "Add settings and blocks, put them in order, and fix anything the checks point out.",
+  "Copy the schema or download the full .liquid file, then add it to the sections folder of your theme."
+ ],
+ "faq": [
+  [
+   "What is a section schema?",
+   "It is the JSON between the schema tags at the end of a section file. It tells the theme editor which settings, blocks and presets the section has."
+  ],
+  [
+   "Can I edit a section I already have?",
+   "Yes. Paste the whole file or open it. The tool reads the schema into the form and keeps your own Liquid around it. If you add a setting, you still need to use its ID in your markup."
+  ],
+  [
+   "Which setting types can I use?",
+   "The input settings in Shopify's theme documentation, such as text, rich text, number, range, select, color, image, video, product and metaobject, plus headers and paragraphs. Each one shows only the fields it accepts."
+  ],
+  [
+   "Why does my range setting fail?",
+   "A range needs a default that sits on a step, and it can have at most 101 steps. The checks tell you which number to change."
+  ],
+  [
+   "What is the difference between section blocks and theme blocks?",
+   "Section blocks are written inside the section file. Theme blocks are separate files in the blocks folder that many sections can share. The tool supports both, and app blocks too."
+  ],
+  [
+   "Why is my section missing from the Add section list?",
+   "It needs a preset. Without one, the section works only where a template already names it. You can add presets in the form."
+  ],
+  [
+   "Does the tool connect to my store?",
+   "No. Everything runs in your browser, and nothing is sent to Shopify or to us. You paste the code into your theme yourself."
+  ],
+  [
+   "Is the schema generator free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "shopify-metafield-code-generator",
+  "shopify-size-chart-generator",
+  "json-formatter"
+ ]
+}

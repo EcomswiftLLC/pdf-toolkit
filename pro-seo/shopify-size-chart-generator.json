@@ -1,0 +1,54 @@
+{
+ "slug": "shopify-size-chart-generator",
+ "name": "Shopify Size Chart Generator",
+ "blurb": "Make a size chart with inches and centimeters for any product.",
+ "keywords": "shopify size chart generator clothing shoes ring table html liquid inches cm size guide popup size table maker kids pets bra gloves hats",
+ "seoTitle": "Shopify Size Chart Generator: Inches and cm",
+ "metaDescription": "Shopify size chart generator with templates for clothes, shoes, rings and pets. Get inches and cm, a popup for your theme, HTML, a picture and a CSV.",
+ "h1": "Shopify Size Chart Generator",
+ "intro": "Fill in a table once and get a size chart in inches and centimeters. Use it as HTML, as a popup in your theme, or as a picture.",
+ "steps": [
+  "Choose a template and replace the sample numbers with your own measurements, or paste a table from Excel.",
+  "Pick the units, colors and measuring tips, and check the desktop and phone preview.",
+  "Copy the HTML or the theme files, or download a PNG or CSV."
+ ],
+ "faq": [
+  [
+   "Are the template sizes correct for my products?",
+   "Treat them as starting points. Sizes differ between brands and factories, so measure your own products or ask your supplier. The tool reminds you until you confirm that the numbers are yours."
+  ],
+  [
+   "How are inches turned into centimeters?",
+   "One inch is 2.54 cm. The result is rounded to the step you choose, for example half a centimeter. Ranges such as 34-36 are converted on both sides."
+  ],
+  [
+   "Can I paste a table from Excel or Google Sheets?",
+   "Yes. Copy the cells and paste them into any cell of the chart. Rows and columns are added when needed."
+  ],
+  [
+   "How do I add a size chart popup to my theme?",
+   "Copy the snippet into your theme and add one line near the size picker. The popup works with the keyboard and has a button to switch between inches and centimeters."
+  ],
+  [
+   "Can each product have a different chart?",
+   "Yes. Save several charts, then create a product metafield for the chart name. The instructions in the tool show the namespace, the key and the type."
+  ],
+  [
+   "Are US, UK and EU shoe sizes the same everywhere?",
+   "No. Brands use different tables, so the shoe template asks shoppers to compare foot length first. Check every row against the shoes you sell."
+  ],
+  [
+   "Where are my charts saved?",
+   "In this browser on your device. Clearing browser data removes them, so download the files you want to keep."
+  ],
+  [
+   "Is the size chart generator free?",
+   "Yes. It is free with no sign-up, and copy and download work right away."
+  ]
+ ],
+ "related": [
+  "shopify-variant-generator",
+  "shopify-metafield-code-generator",
+  "product-catalog-maker"
+ ]
+}

@@ -12,18 +12,22 @@ import { DESIGN_MAKE } from './kits/design-make.js';
 import { OFFICE_TOOLS } from './kits/office.js';
 import { PRO_TOOLS } from './kits/pro.js';
 import { DEV_TOOLS } from './kits/dev.js';
+import { DEV_MORE } from './kits/dev-more.js';
+import { SEO_MORE } from './kits/seo-more.js';
+import { WP_MORE } from './kits/wp-more.js';
+import { SHOPIFY_MORE } from './kits/shopify-more.js';
 import { FEE_TOOLS, SEO_TOOLS } from './kits/growth.js';
 
 // label = the category chip and the data-cat value on cards
 export const KITS = [
   { id: 'pro', label: 'Pro', title: 'Pro seller tools', tools: PRO_TOOLS },
   { id: 'fees', label: 'Fees', title: 'Seller calculators', tools: FEE_TOOLS },
-  { id: 'seo', label: 'SEO', title: 'SEO and marketing tools', tools: SEO_TOOLS },
+  { id: 'seo', label: 'SEO', title: 'SEO and marketing tools', tools: [...SEO_TOOLS, ...SEO_MORE] },
   { id: 'business', label: 'Business', title: 'Business tools', tools: OFFICE_TOOLS },
   { id: 'website', label: 'Website', title: 'Website tools', tools: WEBSITE_TOOLS },
-  { id: 'dev', label: 'Developer', title: 'Developer tools', tools: DEV_TOOLS },
-  { id: 'shopify', label: 'Shopify', title: 'Shopify tools', tools: SHOPIFY_TOOLS },
-  { id: 'wordpress', label: 'WordPress', title: 'WordPress tools', tools: WORDPRESS_TOOLS },
+  { id: 'dev', label: 'Developer', title: 'Developer tools', tools: [...DEV_TOOLS, ...DEV_MORE] },
+  { id: 'shopify', label: 'Shopify', title: 'Shopify tools', tools: [...SHOPIFY_TOOLS, ...SHOPIFY_MORE] },
+  { id: 'wordpress', label: 'WordPress', title: 'WordPress tools', tools: [...WORDPRESS_TOOLS, ...WP_MORE] },
   { id: 'design', label: 'Design', title: 'Design tools', tools: [...DESIGN_META, ...DESIGN_MORE, ...DESIGN_MAKE] },
   { id: 'image', label: 'Images', title: 'Image tools', tools: IMAGE_TOOLS },
   { id: 'qr', label: 'QR codes', title: 'QR code tools', tools: QR_TOOLS },
