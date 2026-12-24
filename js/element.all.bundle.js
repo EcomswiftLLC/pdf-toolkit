@@ -1289,100 +1289,100 @@ a.tcard:hover .go svg{transform:translateX(3px)}
   .tools-bar label.muted{flex-basis:100%}
   .tools-bar .field{flex:1 1 100%;max-width:none!important}
 }
-`;var zC=`/* Shared styles for the "live" tools (text, calculators, QR) and the combined tools hub. Same soft design system as toolkit.css. */\r
-.lt-panel{margin-top:0}\r
-.lt-panel+.lt-panel,.lt-stack+.lt-panel{margin-top:16px}\r
-.lt-stack{display:grid;gap:18px}\r
-.lt-cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}\r
-@media (max-width:780px){.lt-cols{grid-template-columns:1fr}}\r
-.lt-field .t{display:block;font-weight:600;font-size:14.5px;margin-bottom:8px}\r
-fieldset.lt-field{border:0;padding:0;margin:0;min-width:0}\r
-fieldset.lt-field legend.t{padding:0}\r
-.field.area{display:block;max-width:none;min-height:140px;padding:12px 14px;line-height:1.5;resize:vertical}\r
-.field.mono,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}\r
-.field[readonly]{background:#F8FAFF}\r
-.affix{display:flex;align-items:stretch;max-width:420px;border:1px solid var(--line-d);border-radius:12px;background:#fff;overflow:hidden}\r
-.affix:focus-within{outline:3px solid var(--blue-t);border-color:var(--blue)}\r
-.affix .field{border:0;border-radius:0;outline:0;flex:1;min-width:0;max-width:none}\r
-.affix .field:focus{outline:0}\r
-.affix .pre,.affix .suf{display:grid;place-items:center;padding:0 14px;background:#F4F6FD;color:var(--slate);font-weight:600;font-size:14.5px}\r
-.affix .pre{border-right:1px solid var(--line)}\r
-.affix .suf{border-left:1px solid var(--line)}\r
-.rgrow{display:flex;align-items:center;gap:14px;max-width:420px}\r
-.rg{flex:1;accent-color:var(--blue);min-height:32px}\r
-.rg-v{min-width:56px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}\r
-.lt-check label{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer;min-height:44px}\r
-.lt-check input{width:20px;height:20px;accent-color:var(--blue)}\r
-.lt-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}\r
-.lt-out .field.area{margin-top:0}\r
-\r
-/* results */\r
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0}\r
-.stat{padding:14px 14px 12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#fff,#F8FAFF)}\r
-.stat dt{color:var(--slate);font-size:13.5px;font-weight:500}\r
-.stat dd{margin:2px 0 0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}\r
-.stat.big{grid-column:1/-1}\r
-.stat.big dd{font-size:32px}\r
-.stat .sh{display:block;color:var(--slate);font-size:13px;font-weight:400;letter-spacing:0;line-height:1.4;margin-top:2px}\r
-.answer{padding:20px 22px;border-radius:18px;border:1px solid #D3DEFF;background:linear-gradient(145deg,#F2F5FF,#fff)}\r
-.answer.empty .ans-v{color:var(--slate);font-size:18px;font-weight:500}\r
-.ans-l{color:var(--slate);font-size:14.5px;font-weight:500}\r
-.ans-v{margin-top:2px;font-size:clamp(28px,5vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}\r
-.ans-s{margin-top:4px;color:var(--slate);font-size:14.5px}\r
-.ans-s:empty{display:none}\r
-.lt-empty{padding:26px 10px;text-align:center;color:var(--slate)}\r
-.lt-note{color:var(--slate);font-size:13.5px;margin-top:12px}\r
-\r
-/* tables (schedules, diffs) */\r
-.tbl-wrap{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:14px}\r
-table.dt{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}\r
-.dt th,.dt td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}\r
-.dt th:first-child,.dt td:first-child{text-align:left}\r
-.dt thead th{position:sticky;top:0;background:#F4F6FD;font-weight:600;color:var(--navy)}\r
-.dt tbody tr:last-child td{border-bottom:0}\r
-\r
-/* combined hub tile colours (data-cat = kit label) */\r
-.tcard[data-cat="Images"]{--t:143,168,255}\r
-.tcard[data-cat="QR codes"]{--t:126,224,195}\r
-.tcard[data-cat="Text"]{--t:255,158,196}\r
-.tcard[data-cat="Calculators"]{--t:255,213,138}\r
-.tcard[data-cat="PDF"]{--t:194,168,255}\r
-.kit-h{display:flex;align-items:baseline;gap:10px;margin:34px 0 14px}\r
-.kit-h:first-child{margin-top:0}\r
-.kit-h h2{font-size:20px}\r
-.kit-h span{color:var(--slate);font-size:14.5px}\r
-\r
-/* All tools page: search, category rail, compact tool list */\r
-.h-search{position:relative;display:flex;align-items:center;max-width:680px;margin:0 auto 26px}\r
-.h-search svg{position:absolute;left:20px;color:var(--slate);pointer-events:none}\r
-.h-search input{width:100%;min-height:60px;padding:0 22px 0 54px;border:1px solid var(--line-d);border-radius:999px;background:#fff;color:var(--navy);font:500 16.5px var(--font);box-shadow:0 18px 36px -28px rgba(27,35,66,.45)}\r
-.h-search input:focus{outline:3px solid var(--blue-t);border-color:var(--blue)}\r
-.h-body{display:grid;grid-template-columns:212px minmax(0,1fr);gap:28px;align-items:start}\r
-.h-side{position:sticky;top:96px}\r
-.h-cats{display:grid;gap:2px;padding:8px;border:1px solid var(--line);border-radius:18px;background:#fff}\r
-.h-cats button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;padding:0 12px;border:0;border-radius:11px;background:none;color:var(--navy);font:600 14.5px var(--font);cursor:pointer;text-align:left}\r
-.h-cats button:hover{background:var(--blue-t)}\r
-.h-cats button em{font-style:normal;font-weight:500;font-size:12.5px;color:var(--slate);font-variant-numeric:tabular-nums}\r
-.h-cats button[aria-pressed="true"]{background:var(--navy);color:#fff}\r
-.h-cats button[aria-pressed="true"] em{color:#C6CDEB}\r
-.h-main{display:grid;gap:26px;min-width:0}\r
-.h-sec-h{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}\r
-.h-sec-h h2{font-size:19px}\r
-.h-sec-h span{color:var(--slate);font-size:13px;font-weight:500}\r
-.h-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}\r
-.ht{display:flex;align-items:center;gap:12px;height:100%;min-height:72px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--navy);text-decoration:none;transition:border-color .2s,box-shadow .2s}\r
-.ht:hover{border-color:var(--blue-l);box-shadow:0 16px 28px -22px rgba(27,35,66,.4)}\r
-.ht-i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:11px;background:var(--blue-t);color:var(--blue)}\r
-.ht-t{display:grid;gap:1px;min-width:0;flex:1}\r
-.ht-t strong{font-size:14.5px;font-weight:600;line-height:1.3}\r
-.ht-t span{color:var(--slate);font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}\r
-.ht-go{color:var(--line-d);flex:none}\r
-.ht:hover .ht-go{color:var(--blue)}\r
-.h-new{padding:18px;border-radius:20px;background:radial-gradient(130% 120% at 0 0,#2A3566,#131A36 72%)}\r
-.h-new .h-sec-h h2{color:#fff}\r
-.h-new .h-sec-h span{padding:2px 9px;border-radius:999px;background:#F5C451;color:#1B2342;font-weight:700}\r
-.h-new .ht{border-color:transparent}\r
-@media (max-width:820px){.h-body{grid-template-columns:minmax(0,1fr);gap:18px}.h-side{position:static;min-width:0}.h-cats{display:flex;overflow-x:auto;scrollbar-width:none}.h-cats button{flex:none;gap:8px}.h-list{grid-template-columns:minmax(0,1fr)}.h-new{padding:14px}}\r
+`;var zC=`/* Shared styles for the "live" tools (text, calculators, QR) and the combined tools hub. Same soft design system as toolkit.css. */
+.lt-panel{margin-top:0}
+.lt-panel+.lt-panel,.lt-stack+.lt-panel{margin-top:16px}
+.lt-stack{display:grid;gap:18px}
+.lt-cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:780px){.lt-cols{grid-template-columns:1fr}}
+.lt-field .t{display:block;font-weight:600;font-size:14.5px;margin-bottom:8px}
+fieldset.lt-field{border:0;padding:0;margin:0;min-width:0}
+fieldset.lt-field legend.t{padding:0}
+.field.area{display:block;max-width:none;min-height:140px;padding:12px 14px;line-height:1.5;resize:vertical}
+.field.mono,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.field[readonly]{background:#F8FAFF}
+.affix{display:flex;align-items:stretch;max-width:420px;border:1px solid var(--line-d);border-radius:12px;background:#fff;overflow:hidden}
+.affix:focus-within{outline:3px solid var(--blue-t);border-color:var(--blue)}
+.affix .field{border:0;border-radius:0;outline:0;flex:1;min-width:0;max-width:none}
+.affix .field:focus{outline:0}
+.affix .pre,.affix .suf{display:grid;place-items:center;padding:0 14px;background:#F4F6FD;color:var(--slate);font-weight:600;font-size:14.5px}
+.affix .pre{border-right:1px solid var(--line)}
+.affix .suf{border-left:1px solid var(--line)}
+.rgrow{display:flex;align-items:center;gap:14px;max-width:420px}
+.rg{flex:1;accent-color:var(--blue);min-height:32px}
+.rg-v{min-width:56px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.lt-check label{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer;min-height:44px}
+.lt-check input{width:20px;height:20px;accent-color:var(--blue)}
+.lt-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lt-out .field.area{margin-top:0}
+
+/* results */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0}
+.stat{padding:14px 14px 12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#fff,#F8FAFF)}
+.stat dt{color:var(--slate);font-size:13.5px;font-weight:500}
+.stat dd{margin:2px 0 0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat.big{grid-column:1/-1}
+.stat.big dd{font-size:32px}
+.stat .sh{display:block;color:var(--slate);font-size:13px;font-weight:400;letter-spacing:0;line-height:1.4;margin-top:2px}
+.answer{padding:20px 22px;border-radius:18px;border:1px solid #D3DEFF;background:linear-gradient(145deg,#F2F5FF,#fff)}
+.answer.empty .ans-v{color:var(--slate);font-size:18px;font-weight:500}
+.ans-l{color:var(--slate);font-size:14.5px;font-weight:500}
+.ans-v{margin-top:2px;font-size:clamp(28px,5vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ans-s{margin-top:4px;color:var(--slate);font-size:14.5px}
+.ans-s:empty{display:none}
+.lt-empty{padding:26px 10px;text-align:center;color:var(--slate)}
+.lt-note{color:var(--slate);font-size:13.5px;margin-top:12px}
+
+/* tables (schedules, diffs) */
+.tbl-wrap{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:14px}
+table.dt{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.dt th:first-child,.dt td:first-child{text-align:left}
+.dt thead th{position:sticky;top:0;background:#F4F6FD;font-weight:600;color:var(--navy)}
+.dt tbody tr:last-child td{border-bottom:0}
+
+/* combined hub tile colours (data-cat = kit label) */
+.tcard[data-cat="Images"]{--t:143,168,255}
+.tcard[data-cat="QR codes"]{--t:126,224,195}
+.tcard[data-cat="Text"]{--t:255,158,196}
+.tcard[data-cat="Calculators"]{--t:255,213,138}
+.tcard[data-cat="PDF"]{--t:194,168,255}
+.kit-h{display:flex;align-items:baseline;gap:10px;margin:34px 0 14px}
+.kit-h:first-child{margin-top:0}
+.kit-h h2{font-size:20px}
+.kit-h span{color:var(--slate);font-size:14.5px}
+
+/* All tools page: search, category rail, compact tool list */
+.h-search{position:relative;display:flex;align-items:center;max-width:680px;margin:0 auto 26px}
+.h-search svg{position:absolute;left:20px;color:var(--slate);pointer-events:none}
+.h-search input{width:100%;min-height:60px;padding:0 22px 0 54px;border:1px solid var(--line-d);border-radius:999px;background:#fff;color:var(--navy);font:500 16.5px var(--font);box-shadow:0 18px 36px -28px rgba(27,35,66,.45)}
+.h-search input:focus{outline:3px solid var(--blue-t);border-color:var(--blue)}
+.h-body{display:grid;grid-template-columns:212px minmax(0,1fr);gap:28px;align-items:start}
+.h-side{position:sticky;top:96px}
+.h-cats{display:grid;gap:2px;padding:8px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.h-cats button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;padding:0 12px;border:0;border-radius:11px;background:none;color:var(--navy);font:600 14.5px var(--font);cursor:pointer;text-align:left}
+.h-cats button:hover{background:var(--blue-t)}
+.h-cats button em{font-style:normal;font-weight:500;font-size:12.5px;color:var(--slate);font-variant-numeric:tabular-nums}
+.h-cats button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.h-cats button[aria-pressed="true"] em{color:#C6CDEB}
+.h-main{display:grid;gap:26px;min-width:0}
+.h-sec-h{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.h-sec-h h2{font-size:19px}
+.h-sec-h span{color:var(--slate);font-size:13px;font-weight:500}
+.h-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.ht{display:flex;align-items:center;gap:12px;height:100%;min-height:72px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--navy);text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.ht:hover{border-color:var(--blue-l);box-shadow:0 16px 28px -22px rgba(27,35,66,.4)}
+.ht-i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:11px;background:var(--blue-t);color:var(--blue)}
+.ht-t{display:grid;gap:1px;min-width:0;flex:1}
+.ht-t strong{font-size:14.5px;font-weight:600;line-height:1.3}
+.ht-t span{color:var(--slate);font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ht-go{color:var(--line-d);flex:none}
+.ht:hover .ht-go{color:var(--blue)}
+.h-new{padding:18px;border:1px solid var(--line);border-radius:20px;background:#fff}
+
+.h-new .h-sec-h span{padding:2px 9px;border-radius:999px;background:#F5C451;color:#1B2342;font-weight:700}
+
+@media (max-width:820px){.h-body{grid-template-columns:minmax(0,1fr);gap:18px}.h-side{position:static;min-width:0}.h-cats{display:flex;overflow-x:auto;scrollbar-width:none}.h-cats button{flex:none;gap:8px}.h-list{grid-template-columns:minmax(0,1fr)}.h-new{padding:14px}}
 `;var RC=`/* kit-image: styles private to the image tools. Classes are prefixed .image- except the few result/option bits shared with js/flow.js. */\r
 \r
 /* ---- options added to flow.js: range value sits next to the slider, colour picker ---- */\r
