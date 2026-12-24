@@ -15,7 +15,7 @@
       var self = this; clearTimeout(this._t);
       this._t = setTimeout(function () {
         if (!self.isConnected || (!self.hasAttribute('tool') && !self.hasAttribute('hub'))) return;
-        import(BASE + (self.hasAttribute('kit') || self.getAttribute('hub') === 'all' ? (!self.hasAttribute('hub') && DESIGN.test(self.getAttribute('tool') || '') ? 'js/element.design.bundle.js?v=2' : !self.hasAttribute('hub') && SHOP.test(self.getAttribute('tool') || '') ? 'js/element.shop.bundle.js?v=9' : 'js/element.all.bundle.js?v=23') : 'js/element.bundle.js?v=11')).then(function (m) { return m.mount(self); })
+        import(BASE + (self.hasAttribute('kit') || self.getAttribute('hub') === 'all' ? (!self.hasAttribute('hub') && DESIGN.test(self.getAttribute('tool') || '') ? 'js/element.design.bundle.js?v=3' : !self.hasAttribute('hub') && SHOP.test(self.getAttribute('tool') || '') ? 'js/element.shop.bundle.js?v=9' : 'js/element.all.bundle.js?v=23') : 'js/element.bundle.js?v=11')).then(function (m) { return m.mount(self); })
           .catch(function () { self.textContent = 'The PDF tools could not load. Please refresh the page.'; });
       }, 40);
     }

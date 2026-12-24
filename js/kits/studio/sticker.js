@@ -2,6 +2,7 @@
 // Start screen: upload a photo (meme or die-cut sticker), start from a template, or a blank sticker canvas.
 // Editor extras: Photo (remove background, crop to shape, fit), Die-cut (outline, vector sticker edge), Meme text, Emoji art, Pack.
 // Paid export (WhatsApp WebP, transparent PNG, meme JPG and PNG, SVG for vector-only designs, and the sticker pack ZIP).
+import { linkOption, draggedLink } from '../../linkload.js';
 import { h } from '../../core.js';
 import { ic, deepClone } from './editor-util.js';
 import { mountStudio } from './editor.js';
@@ -41,6 +42,7 @@ const ART = {
 };
 const artEl = d => { const n = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); n.setAttribute('viewBox', '0 0 24 24'); n.setAttribute('class', 'st-i'); n.setAttribute('aria-hidden', 'true'); n.setAttribute('focusable', 'false'); n.innerHTML = d; return n; };
 
+const PHOTO_TYPES = 'image/png,image/jpeg,image/webp,image/gif,image/bmp,image/avif,image/svg+xml,.heic,.heif';
 function startScreen(ctx) {
   return function start(el, api) {
     el.replaceChildren(); el.hidden = false;
@@ -70,7 +72,7 @@ function startScreen(ctx) {
       const skip = h('button', { type: 'button', class: 'st-link sk-skip' }, 'Skip and open the editor'); skip.addEventListener('click', () => close());
       inner.replaceChildren(
         h('div', { class: 'lx-hero' }, h('h2', { class: 'sk-h1 lx-h', tabindex: '-1' }, 'Make a meme or a sticker'), h('p', { class: 'sk-lead lx-lead' }, 'Add a photo, pick a template or start blank. Designing is free, and you see the price before you export.')),
-        h('div', { class: 'sk-paths' }, pPhoto, pTpl, pBlank), errBox,
+        h('div', { class: 'sk-paths' }, pPhoto, pTpl, pBlank), linkOption({ accept: PHOTO_TYPES, onFiles: f => gotFile(f[0]), drop: inner, label: 'Use a photo link' }), errBox,
         h('div', { class: 'sk-start-foot' }, h('span', {}, 'You can also drag a picture anywhere on this screen or press ', h('kbd', {}, 'Ctrl'), ' + ', h('kbd', {}, 'V'), ' to paste one.'), skip));
       if (focusOn) setTimeout(() => { const f = inner.querySelector('.sk-path'); if (f && isOpen()) f.focus({ preventScroll: true }); }, 60);
     }
@@ -111,7 +113,7 @@ function startScreen(ctx) {
     ctx.cleanups.push(() => { mo.disconnect(); setInert(false); });
     // drop and paste anywhere on the start screen
     const hasFiles = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
-    el.addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
+    el.addEventListener('dragover', e => { if (hasFiles(e) || [...(e.dataTransfer ? e.dataTransfer.types : [])].includes('text/uri-list')) e.preventDefault(); });
     el.addEventListener('drop', e => { if (!hasFiles(e)) return; e.preventDefault(); e.stopPropagation(); const f = e.dataTransfer.files[0]; if (f) gotFile(f); });
     const onPaste = e => { if (!isOpen()) return; const f = [...(e.clipboardData ? e.clipboardData.files : [])][0]; if (!f) return; e.preventDefault(); e.stopPropagation(); gotFile(f); };
     api.container.addEventListener('paste', onPaste, true);
@@ -211,12 +213,12 @@ export function stickerConfig() {
     ctx.engine = createPhotoEngine(api); ctx.pack = createPack(api); ctx.edge = createEdgeController(api, m => api.toast(m, { kind: 'err' }));
     ctx.cleanups.push(() => { ctx.engine.cancel(); ctx.edge.destroy(); });
     const css = document.createElement('style'); css.setAttribute('data-es-sticker', ''); css.textContent = STICKER_CSS; api.container.append(css);
-    const hidden = document.createElement('input'); hidden.type = 'file'; hidden.accept = 'image/png,image/jpeg,image/webp,image/gif,image/bmp,image/avif,image/svg+xml,.heic,.heif'; hidden.className = 'st-file'; hidden.tabIndex = -1; hidden.setAttribute('aria-hidden', 'true');
+    const hidden = document.createElement('input'); hidden.type = 'file'; hidden.accept = PHOTO_TYPES; hidden.className = 'st-file'; hidden.tabIndex = -1; hidden.setAttribute('aria-hidden', 'true');
     api.container.append(hidden); ctx.cleanups.push(() => hidden.remove());
     ctx.chooseFile = () => new Promise(res => { const ok = () => { hidden.removeEventListener('change', ok); hidden.removeEventListener('cancel', no); const f = hidden.files[0]; hidden.value = ''; res(f || null); }; const no = () => { hidden.removeEventListener('change', ok); hidden.removeEventListener('cancel', no); res(null); }; hidden.addEventListener('change', ok); hidden.addEventListener('cancel', no); hidden.click(); });
     // add a photo, or replace the selected one (keeps its place, size and crop)
-    ctx.pickPhoto = async () => {
-      const f = await ctx.chooseFile(); if (!f) return;
+    ctx.pickPhoto = async given => {
+      const f = given || await ctx.chooseFile(); if (!f) return;
       let photo; try { photo = await readPhotoFile(f); } catch (e) { api.toast(e && e.userMessage ? e.userMessage : 'That file could not be opened.', { kind: 'err', ms: 6000 }); if (!(e instanceof PhotoError)) console.error(e); return; }
       const enc = await canvasToDataUrl(photo.canvas);
       const sel = api.store.selected().filter(e => e.type === 'image' && !(e.sk && e.sk.edge)), pg = api.project().page;

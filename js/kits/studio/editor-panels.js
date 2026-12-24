@@ -1,4 +1,5 @@
 // Design Studio editor: the left-hand panels (Templates, Text, Elements, Uploads, Background, Layers).
+import { linkOption } from '../../linkload.js';
 import { renderSVG } from './render.js';
 import { newEl } from './model.js';
 import { fontInfo, fontCss, previewFont } from './fonts.js';
@@ -315,10 +316,11 @@ export function createPanels({ store, actions, canvas, overlays, colors, cfg, op
     ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
     ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
     drop.addEventListener('drop', async e => { if (e.dataTransfer && e.dataTransfer.files.length) { await actions.addFiles(e.dataTransfer.files); draw(); } });
+    const fromLink = linkOption({ accept: input.accept, multiple: true, onFiles: async f => { await actions.addFiles(f); draw(); }, drop });
     function draw() {
       grid.replaceChildren(...(actions.uploads.length ? actions.uploads.map(u => { const b = h('button', { type: 'button', class: 'st-up', 'aria-label': `Add ${u.name} to the page`, title: u.name }, h('img', { src: u.src, alt: '', draggable: 'false' })); b.addEventListener('click', () => actions.addImage(u.src, u.w, u.h, { name: u.name.replace(/\.[^.]+$/, '').slice(0, 30) })); return b; }) : [h('p', { class: 'st-empty' }, 'Images you upload in this session appear here so you can reuse them.')]));
     }
-    const el = mk('images', 'Uploads', drop, input, h('p', { class: 'st-hint' }, 'PNG, JPG, WebP and SVG up to 15 MB. Your images stay in your browser and are not uploaded to a server.'), h('h3', { class: 'st-sec-h' }, 'This session'), grid);
+    const el = mk('images', 'Uploads', drop, fromLink, input, h('p', { class: 'st-hint' }, 'PNG, JPG, WebP and SVG up to 15 MB. Your images stay in your browser and are not uploaded to a server.'), h('h3', { class: 'st-sec-h' }, 'This session'), grid);
     hooks.images = draw; P_.images = { el, refresh: draw };
   }
 
@@ -326,7 +328,9 @@ export function createPanels({ store, actions, canvas, overlays, colors, cfg, op
   {
     const body = h('div', { class: 'st-bg-body' });
     const input = h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/svg+xml', class: 'st-file', 'aria-label': 'Choose a background image', tabindex: '-1' });
-    input.addEventListener('change', async () => { const f = input.files[0]; input.value = ''; if (!f) return; const r = await actions.readImage(f); if (r) { actions.setBackground({ image: r.src, fit: 'cover', dim: 0 }); draw(); } });
+    const useFile = async f => { if (!f) return; const r = await actions.readImage(f); if (r) { actions.setBackground({ image: r.src, fit: 'cover', dim: 0 }); draw(); } };
+    input.addEventListener('change', () => { const f = input.files[0]; input.value = ''; useFile(f); });
+    const bgLink = linkOption({ accept: input.accept, onFiles: f => useFile(f[0]), label: 'Use an image link' }); // kept outside draw() so a half-typed link is not lost
     const bgIs = () => P().bg;
     let gcatBg = 'all', pcatBg = 'all';
     const patternSvg = (id, w, hh) => {
@@ -354,7 +358,7 @@ export function createPanels({ store, actions, canvas, overlays, colors, cfg, op
             const c = p.defaultColors, b = h('button', { type: 'button', class: 'st-pat', 'aria-label': `${p.name} pattern background`, title: p.name, html: `<svg viewBox="0 0 64 64" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="pp" width="${p.tile.w}" height="${p.tile.h}" patternUnits="userSpaceOnUse" patternTransform="scale(${Math.max(.6, 40 / Math.max(p.tile.w, p.tile.h) / 1.6)})">${dataPat.patternInner(id, c)}</pattern></defs><rect width="64" height="64" fill="${c.bg}"/><rect width="64" height="64" fill="url(#pp)"/></svg>` });
             b.addEventListener('click', () => { applyPattern(id); draw(); }); return b; })));
       }
-      frag.push(h('h3', { class: 'st-sec-h' }, 'Image'), btn({ icon: 'image', label: 'Upload a background image', text: 'Upload an image', cls: 'st-btn-bordered st-btn-wide', onClick: () => input.click() }));
+      frag.push(h('h3', { class: 'st-sec-h' }, 'Image'), btn({ icon: 'image', label: 'Upload a background image', text: 'Upload an image', cls: 'st-btn-bordered st-btn-wide', onClick: () => input.click() }), bgLink);
       if (bg && bg.image) {
         const dim = slider({ label: 'Darken for readability', min: 0, max: 0.85, step: 0.01, value: bg.dim || 0, onInput: v => store.update(p => { p.bg = { ...p.bg, dim: v }; }, { coalesce: 'bgdim' }), fmt: v => Math.round(v * 100) + '%' });
         frag.push(dim.el, btn({ icon: 'trash', label: bg.pattern ? 'Remove pattern' : 'Remove background image', text: bg.pattern ? 'Remove pattern' : 'Remove image', cls: 'st-btn-bordered st-btn-wide', onClick: () => { actions.setBackground('#ffffff'); draw(); } }));

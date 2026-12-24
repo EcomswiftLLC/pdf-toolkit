@@ -91,6 +91,9 @@ export async function fetchLink(raw, { accept = '', signal } = {}) {
   } finally { clearTimeout(timer); if (signal) signal.removeEventListener('abort', stop); }
 }
 
+// the address carried by a picture or link that is dragged over from another tab
+export const draggedLink = e => (e.dataTransfer ? e.dataTransfer.getData('text/uri-list') : '').split(/\r?\n/).find(x => /^https?:/i.test(x)) || '';
+
 let n = 0;
 // Adds the option to an upload box. o: { accept, multiple, onFiles(files), drop: element that also takes links dragged from another tab }
 export function linkOption({ accept = '', multiple, onFiles, drop, label = 'Use a link' }) {
@@ -134,7 +137,7 @@ export function linkOption({ accept = '', multiple, onFiles, drop, label = 'Use 
   // a picture or link dragged over from another tab carries an address instead of a file
   if (drop) drop.addEventListener('drop', e => {
     const d = e.dataTransfer; if (!d || d.files.length || ctl) return;
-    const u = (d.getData('text/uri-list') || '').split(/\r?\n/).find(x => /^https?:/i.test(x)); if (!u) return;
+    const u = draggedLink(e); if (!u) return;
     e.preventDefault(); open(true); box.value = u; run();
   });
   return el;

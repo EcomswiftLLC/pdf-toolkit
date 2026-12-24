@@ -357,6 +357,19 @@
 .studio .st-drop .st-i{width:28px;height:28px;color:var(--st-blue)}
 .studio .st-drop strong{color:var(--st-ink);font-size:15px}
 .studio .st-drop span{font-size:13px}
+/* the sticker start screen is dark */
+.studio .st-start .lk{margin-top:14px}
+.studio .st-start .lk-t{color:#EBD093}
+.studio .st-start .lk-t:hover{background:rgba(235,208,147,.12)}
+.studio .st-start .lk-l{color:#fff}
+.studio .st-start .lk-h{color:#C3CAE6}
+.studio .st-start .lk-e{color:#FFB4AB}
+.studio .st-start .lk-in,.studio .st-start .lk-go{color:#1B2342}
+.studio .lk .lk-h,.studio .lk .lk-e{margin-top:6px}
+.studio .st-panel .lk{margin-top:6px}
+.studio .st-panel .lk-r{flex-direction:column}
+.studio .st-panel .lk-go{width:100%}
+.studio .st-panel .lk-in{max-height:110px}
 .studio .st-drop:hover,.studio .st-drop.over{border-color:var(--st-blue);background:var(--st-blue-t)}
 .studio .st-upgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .studio .st-up{aspect-ratio:1;padding:0;border:1px solid var(--st-line);border-radius:12px;overflow:hidden;background:repeating-conic-gradient(#eef0f6 0 25%,#fff 0 50%) 0 0/14px 14px}

@@ -1,4 +1,5 @@
 // Design Studio editor: mountStudio(container, cfg). See API-editor.md for the options and the studioApi it returns.
+import { fetchLink, draggedLink } from '../../linkload.js';
 import { newProject, PAGE_PRESETS, normalise } from './model.js';
 import { renderSVG, warmFonts } from './render.js';
 import { getPass, hasAccess, redeemReturn, PRICES } from './gate.js';
@@ -103,7 +104,8 @@ export function mountStudio(container, cfg = {}) {
 
   // ---------- rail + panels ----------
   const extra = cfg.extraTabs || [];
-  const tabIds = [...(cfg.tabs && cfg.tabs.length ? cfg.tabs : DEFAULT_TABS)]; for (const t of extra) if (!tabIds.includes(t.id)) tabIds.push(t.id);
+  const tabIds = (cfg.tabs && cfg.tabs.length ? cfg.tabs : DEFAULT_TABS).map(id => (id === 'uploads' ? 'images' : id)); // the Uploads panel is registered as 'images'
+  for (const t of extra) if (!tabIds.includes(t.id)) tabIds.push(t.id);
   const tabDefs = tabIds.map(id => { const x = extra.find(e => e.id === id); if (x) return { id, label: x.label || id, icon: x.icon && (hasIcon(x.icon) || String(x.icon).startsWith('<')) ? x.icon : 'sparkle', extra: x }; const d = panelsApi.defs[id]; return d ? { id, label: d[0], icon: d[1] } : null; }).filter(Boolean);
   const rail = h('nav', { class: 'st-rail', role: 'tablist', 'aria-orientation': 'vertical', 'aria-label': 'Design tools' });
   const panelWrap = h('div', { class: 'st-panelwrap', hidden: true });
@@ -161,9 +163,13 @@ export function mountStudio(container, cfg = {}) {
   const banner = h('div', { class: 'st-banner', role: 'status', hidden: true });
   const dropHint = h('div', { class: 'st-drophint', hidden: true, 'aria-hidden': 'true' }, ic('upload'), h('strong', {}, 'Drop to add your image'));
   const stageWrap = h('div', { class: 'st-stagewrap' }, canvas.el, banner, floatBar, dropHint);
-  ['dragenter', 'dragover'].forEach(ev => stageWrap.addEventListener(ev, e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); dropHint.hidden = false; } }));
+  ['dragenter', 'dragover'].forEach(ev => stageWrap.addEventListener(ev, e => { if (e.dataTransfer && [...e.dataTransfer.types].some(t => t === 'Files' || t === 'text/uri-list')) { e.preventDefault(); dropHint.hidden = false; } }));
   stageWrap.addEventListener('dragleave', e => { if (!stageWrap.contains(e.relatedTarget)) dropHint.hidden = true; });
-  stageWrap.addEventListener('drop', async e => { e.preventDefault(); dropHint.hidden = true; if (e.dataTransfer && e.dataTransfer.files.length) { await actions.addFiles(e.dataTransfer.files); if (activeTab === 'images') panelsApi.hooks.images(); } });
+  stageWrap.addEventListener('drop', async e => { e.preventDefault(); dropHint.hidden = true; if (e.dataTransfer && e.dataTransfer.files.length) { await actions.addFiles(e.dataTransfer.files); if (activeTab === 'images') panelsApi.hooks.images(); return; }
+    const link = draggedLink(e); if (!link) return; // a picture dragged over from another web page
+    say('Opening the picture.');
+    try { await actions.addFiles([await fetchLink(link, { accept: fileInput.accept })]); if (activeTab === 'images') panelsApi.hooks.images(); } catch (err) { toast(err.message, { kind: 'err', ms: 7000 }); }
+  });
   const work = h('div', { class: 'st-work' }, inspector.bar, stageWrap);
   const startEl = h('div', { class: 'st-start', hidden: true });
   const main = h('div', { class: 'st-main' }, rail, panelWrap, work, inspector.drawer, startEl);

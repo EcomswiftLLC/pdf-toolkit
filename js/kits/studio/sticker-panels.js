@@ -1,4 +1,5 @@
 // Design Studio: Meme and Sticker Maker, editor side panels (part 1: Photo and Die-cut) and shared panel helpers.
+import { linkOption } from '../../linkload.js';
 import { h, ic, debounce, clamp } from './editor-util.js';
 import { btn, segmented, switchRow, slider } from './editor-ui.js';
 import { SHAPES, getSk, defaultSk, renderEdge, EDGE_NAME } from './sticker-photo.js';
@@ -123,7 +124,7 @@ export function photoPanel(api, ctx) {
     const centre = () => { const t = photoTarget(api); if (t) api.update(p => { const e = p.els.find(x => x.id === t.id); if (e) { e.x = (p.page.w - e.w) / 2; e.y = (p.page.h - e.h) / 2; } }, { ids: [t.id] }); };
 
     root.append(
-      sec(null, null, card, h('div', { class: 'sk-row' }, upBtn, resetBtn, undoBtn), status.el,
+      sec(null, null, card, h('div', { class: 'sk-row' }, upBtn, resetBtn, undoBtn), linkOption({ accept: 'image/*', onFiles: f => ctx.pickPhoto(f[0]), label: 'Use a photo link' }), status.el,
         h('p', { class: 'sk-note' }, 'Photos stay on your device. Large pictures are reduced to a working size so editing stays smooth.')),
       sec('Remove background', 'Works best on a plain backdrop. For a busy one, choose Pick a colour and click the background.', modeSeg.el, pickBox, tolS.el, softS.el, h('div', { class: 'sk-row' }, removeBtn, keepBtn)),
       sec('Crop to shape', 'Frames the photo in a shape. The die-cut outline follows it.', shapes, zoomS.el, pxS.el, pyS.el),
