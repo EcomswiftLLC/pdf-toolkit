@@ -9,6 +9,8 @@ import { WORDPRESS_TOOLS } from './kits/wordpress.js';
 import { DESIGN_META } from './kits/studio/meta.js';
 import { DESIGN_MORE } from './kits/design-more.js';
 import { DESIGN_MAKE } from './kits/design-make.js';
+import { DESIGN_PHOTO } from './kits/design-photo.js';
+import { WRITE_TOOLS, WRITE_SELLER } from './kits/write.js';
 import { OFFICE_TOOLS } from './kits/office.js';
 import { PRO_TOOLS } from './kits/pro.js';
 import { DEV_TOOLS } from './kits/dev.js';
@@ -20,7 +22,7 @@ import { FEE_TOOLS, SEO_TOOLS } from './kits/growth.js';
 
 // label = the category chip and the data-cat value on cards
 export const KITS = [
-  { id: 'pro', label: 'Pro', title: 'Pro seller tools', tools: PRO_TOOLS },
+  { id: 'pro', label: 'Pro', title: 'Pro seller tools', tools: [...PRO_TOOLS, ...WRITE_SELLER] },
   { id: 'fees', label: 'Fees', title: 'Seller calculators', tools: FEE_TOOLS },
   { id: 'seo', label: 'SEO', title: 'SEO and marketing tools', tools: [...SEO_TOOLS, ...SEO_MORE] },
   { id: 'business', label: 'Business', title: 'Business tools', tools: OFFICE_TOOLS },
@@ -29,10 +31,10 @@ export const KITS = [
   { id: 'shopify', label: 'Shopify', title: 'Shopify tools', tools: [...SHOPIFY_TOOLS, ...SHOPIFY_MORE] },
   { id: 'wordpress', label: 'WordPress', title: 'WordPress tools', tools: [...WORDPRESS_TOOLS, ...WP_MORE] },
   { id: 'design', label: 'Design', title: 'Design tools', tools: [...DESIGN_META, ...DESIGN_MORE, ...DESIGN_MAKE] },
-  { id: 'image', label: 'Images', title: 'Image tools', tools: IMAGE_TOOLS },
+  { id: 'image', label: 'Images', title: 'Image tools', tools: [...DESIGN_PHOTO, ...IMAGE_TOOLS] },
   { id: 'qr', label: 'QR codes', title: 'QR code tools', tools: QR_TOOLS },
   { id: 'media', label: 'Video & audio', title: 'Video and audio tools', tools: MEDIA_TOOLS },
-  { id: 'text', label: 'Text', title: 'Text tools', tools: TEXT_TOOLS },
+  { id: 'text', label: 'Writing', title: 'Writing and text tools', tools: [...WRITE_TOOLS, ...TEXT_TOOLS] },
   { id: 'calc', label: 'Calculators', title: 'Calculators', tools: CALC_TOOLS },
 ];
 for (const k of KITS) for (const t of k.tools) { t.kit = k.id; t.category = k.label; }

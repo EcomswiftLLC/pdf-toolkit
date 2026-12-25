@@ -380,7 +380,7 @@ T({
   id: 'maison-rose-salon', name: 'Maison Rose Salon', cat: 'beauty', tags: ['salon', 'hair', 'price list', 'elegant', 'rose'],
   page: 'letter', pal: 'rosewater', pair: 'couture',
   fonts: { head: { weight: 400, upper: true, ls: 140, lh: 1.05 } },
-  content: { headline: 'Maison Rose', subline: 'Hair studio and colour bar', details: ['Cut and finish|65', 'Colour and gloss|120', 'Keratin smoothing|180', 'Bridal trial|90'], cta: 'Scan to book', foot: 'Tuesday to Saturday, 9 to 6. 27 Lantern Walk.' },
+  content: { headline: 'Maison Rose', subline: 'Hair studio and color bar', details: ['Cut and finish|65', 'Color and gloss|120', 'Keratin smoothing|180', 'Bridal trial|90'], cta: 'Scan to book', foot: 'Tuesday to Saturday, 9 to 6. 27 Lantern Walk.' },
   layout(B, C, K) {
     B.setBg(C.bg);
     const hz = B.mode === 'l';
@@ -504,7 +504,7 @@ T({
 });
 
 T({
-  id: 'brightpath-tutoring', name: 'Brightpath Tutoring', cat: 'school', tags: ['tutoring', 'kids', 'after school', 'colourful', 'education'],
+  id: 'brightpath-tutoring', name: 'Brightpath Tutoring', cat: 'school', tags: ['tutoring', 'kids', 'after school', 'colorful', 'education'],
   page: 'letter', pal: 'electric', pair: 'sunny',
   fonts: { head: { weight: 600, ls: -5, upper: false, lh: 1 } },
   content: { headline: 'Brightpath Tutoring', subline: 'Friendly small-group help for grades 3 to 8, right after school.', details: ['Maths', 'Reading', 'Science', 'Writing'], cta: 'Scan to book a trial', when: 'Monday to Thursday, 3:30 to 6pm|Brightpath Learning Rooms, 18 Maple Court|First session free' },

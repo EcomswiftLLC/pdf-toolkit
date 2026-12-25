@@ -40,7 +40,7 @@ export function styleTabs({ label, onPick }) {
   };
 }
 
-// Pick a plate (dark or pearl) for a thumbnail from the colour of its biggest text: light ink goes on dark.
+// Pick a plate (dark or pearl) for a thumbnail from the color of its biggest text: light ink goes on dark.
 const lum = c => { const m = /^#?([0-9a-f]{6})/i.exec(String(c || '')); if (!m) return null; const v = [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16) / 255).map(x => (x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
 export function plateFor(built) {
   if (built && typeof built.bg === 'string') return lum(built.bg) != null && lum(built.bg) < .35 ? 'dark' : 'pearl';

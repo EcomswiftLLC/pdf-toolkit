@@ -2,7 +2,7 @@
 //   brand = { name, tagline, initials, palette:{bg,fg,accent,muted,soft}, fonts:{head,body}, iconHint, lockPalette?, lockFonts? }
 // Each template has its own considered look (a palette from data/palettes.js and a pairing from data/pairings.js, see `look`).
 // A palette chosen by the user (anything other than the editor default) overrides the template palette; fonts the user chose
-// (brand.lockFonts or non-default brand.fonts) replace the template fonts. Designs for dark palettes get a colour plate (bg),
+// (brand.lockFonts or non-default brand.fonts) replace the template fonts. Designs for dark palettes get a color plate (bg),
 // light ones stay transparent. All names (1 to 40 characters, with or without tagline) are fitted by the layout toolkit.
 import { T, B, col, row, sp, R, D, RG, I, S, X, put, hair, rectEl, solidEl, iconEl, ellipseEl, resolveLook, widthEm, vm, mix } from './logo-layout.js';
 import { newEl } from './model.js';
@@ -343,7 +343,7 @@ tpl('script-retro', 'Retro Script', 'script', ['script', 'retro', 'cafe'], { pal
 });
 
 // =====================================================================================================  BOLD
-tpl('bold-block', 'Colour Block', 'bold', ['bold', 'block', 'street'], { palette: 'signal', pairing: 'heavyweight' }, L => {
+tpl('bold-block', 'Color Block', 'bold', ['bold', 'block', 'street'], { palette: 'signal', pairing: 'heavyweight' }, L => {
   const name = hb(L, L.name, { size: 100, ls: -10, maxW: 620, maxLines: 2, minSize: 46, fill: L.P.bg });
   const plate = over(R(name.w + 130, name.h + 120, L.P.accent), name);
   return put(col([plate, L.tag ? 36 : null, tagB(L, { size: 27, ls: 280, w: 500, maxW: plate.w })])).els;

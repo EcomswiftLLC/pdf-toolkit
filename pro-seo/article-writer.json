@@ -1,0 +1,54 @@
+{
+ "slug": "article-writer",
+ "name": "Article Writer",
+ "blurb": "Answer short questions and get a structured draft with headings and search details.",
+ "keywords": "article writer blog post writer article generator article outline blog post outline how-to article template list article product review template case study template comparison article",
+ "seoTitle": "Article Writer: Blog Post Drafts and Outlines From Answers",
+ "metaDescription": "Article writer that turns your own answers into a structured draft. Pick one of 8 formats, fill in the facts, then copy or download the article.",
+ "h1": "Article Writer",
+ "intro": "Answer short questions about your topic and watch a draft take shape, with headings, sections and a search title and description. The facts are yours. Required questions you skip stay in the draft as highlighted questions, so nothing is made up to fill the space.",
+ "steps": [
+  "Choose a format, such as how-to, list, comparison or review, then enter the topic, tone and length.",
+  "Answer the questions in each section. Move, remove or add sections, or edit any section as text.",
+  "Work through the open questions and checks, then copy the article or download it as Markdown, HTML or plain text."
+ ],
+ "faq": [
+  [
+   "Is the article writer free?",
+   "Yes. Every format, copy button and download is free, and there is no account to create."
+  ],
+  [
+   "Does it write the whole article for me?",
+   "No. It asks questions and arranges your answers into a draft with headings and short linking sentences. It does not research the topic, so the facts, examples and opinions have to come from you."
+  ],
+  [
+   "Which article formats are included?",
+   "How-to, list, comparison, review, explainer, case study, announcement and opinion. Each one has its own sections and questions."
+  ],
+  [
+   "What are the highlighted questions in the draft?",
+   "They mark required facts you have not given yet. Select one to jump to the field that fills it. If you copy the draft before they are answered, they appear in square brackets."
+  ],
+  [
+   "Can I use it as an article outline tool?",
+   "Yes. Choose a format and a topic, and the sections appear with questions in place of the missing text. Reorder them, change the headings, or add a section of your own."
+  ],
+  [
+   "How long can the article be?",
+   "You choose a target of about 600, 1,200 or 2,000 words, and each section shows how far along it is. The target is a guide. The tool does not pad the text to reach it."
+  ],
+  [
+   "Does it use AI?",
+   "The draft is built with written rules, not AI. In browsers that offer their own on-device model, an optional panel can rewrite one section at a time. The browser may need to download that model first, and the result needs a fact check."
+  ],
+  [
+   "Where are my drafts saved?",
+   "In this browser, on your device. You can keep up to 30 drafts and nothing is uploaded. Download anything important, because clearing the browser data removes the drafts."
+  ]
+ ],
+ "related": [
+  "headline-generator",
+  "spell-checker",
+  "text-summarizer"
+ ]
+}

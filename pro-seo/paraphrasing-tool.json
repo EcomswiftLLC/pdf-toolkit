@@ -1,0 +1,54 @@
+{
+ "slug": "paraphrasing-tool",
+ "name": "Paraphrasing Tool",
+ "blurb": "Reword sentences to be simpler, shorter, more formal or more casual, and compare the change.",
+ "keywords": "paraphrasing tool reword sentences rewrite text sentence rephraser paraphrase online sentence rewriter simplify text make text formal shorten text",
+ "seoTitle": "Paraphrasing Tool: Reword Sentences and Compare Changes",
+ "metaDescription": "Paraphrasing tool that rewords English text in five modes, from simpler to formal. Compare each change, pick another wording and lock the words you need.",
+ "h1": "Paraphrasing Tool",
+ "intro": "This paraphrasing tool rewords text, reorders sentences where it can, and shows you each change. Pick a mode, choose between other wordings where there are any, and bring your own words back wherever you like them better.",
+ "steps": [
+  "Paste your text or open a .txt, .md or .docx file, then choose Simpler, Shorter, Formal, Casual or Smoother.",
+  "Set Change to A little or More, and add any names or terms that must stay to Locked words.",
+  "Select marked words to try another wording or keep yours. Check the meaning, then copy or download the text."
+ ],
+ "faq": [
+  [
+   "Is the paraphrasing tool free?",
+   "Yes. All five modes, the comparison view and the downloads are free, and you do not need an account."
+  ],
+  [
+   "What do the five modes do?",
+   "Simpler uses everyday words and shorter sentences. Shorter trims words. Formal writes out contractions and picks businesslike words. Casual does the reverse. Smoother joins choppy sentences, splits long ones and varies the wording."
+  ],
+  [
+   "Why did some sentences stay the same?",
+   "The tool is careful. It changes a phrase only when the words around it suggest the swap is safe, and leaves the rest alone. Try another mode or set Change to More, but expect some sentences to stay as they are."
+  ],
+  [
+   "Do I still need to credit the source?",
+   "Yes. New wording does not make an idea yours. Name the source whenever the ideas, facts or structure come from someone else, and follow the citation rules that apply to you."
+  ],
+  [
+   "Can I keep certain words unchanged?",
+   "Yes. Type them under Locked words, or select a changed word and lock it there. Numbers, links and quotations also stay as you wrote them."
+  ],
+  [
+   "Does it understand the meaning of my text?",
+   "No. It works with tables of English words and phrases plus checks on the words nearby. A replacement can miss a shade of meaning, so read the result against the original."
+  ],
+  [
+   "Does it use AI?",
+   "Not for the main result. In some desktop browsers that have their own on-device model, an optional button can reword whole sentences. The browser may need to download that model first, and AI can change meaning, so check names, numbers and facts."
+  ],
+  [
+   "Is my text uploaded?",
+   "No. The text is processed in your browser. A copy stays in this browser until you press Clear, so clear it when you finish on a shared computer."
+  ]
+ ],
+ "related": [
+  "spell-checker",
+  "text-summarizer",
+  "text-compare"
+ ]
+}

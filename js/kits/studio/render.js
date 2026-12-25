@@ -832,7 +832,7 @@ function imageFilterDef(f, defs) {
     if (f.saturate !== 1) add('feColorMatrix', `type="saturate" values="${fmt(f.saturate, 3)}"`);
     if (f.gray > 0) add('feColorMatrix', `type="saturate" values="${fmt(1 - f.gray, 3)}"`);
     if (f.sepia > 0) { const a = f.sepia, m = [.393, .769, .189, .349, .686, .168, .272, .534, .131].map((v, i) => fmt((i % 3 === 0 ? 1 - a + a * v : (i % 3 === Math.floor(i / 3) ? 1 - a + a * v : a * v)), 4)); add('feColorMatrix', `type="matrix" values="${m[0]} ${m[1]} ${m[2]} 0 0 ${m[3]} ${m[4]} ${m[5]} 0 0 ${m[6]} ${m[7]} ${m[8]} 0 0 0 0 0 1 0"`); }
-    if (f.duo) { // duotone: luminance, then a two-colour ramp (shadows -> a, highlights -> b)
+    if (f.duo) { // duotone: luminance, then a two-color ramp (shadows -> a, highlights -> b)
       const A = parseColor(f.duo.a), B = parseColor(f.duo.b), t = (p, q) => `${fmt(p / 255, 4)} ${fmt(q / 255, 4)}`;
       add('feColorMatrix', 'type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0"');
       add('feComponentTransfer', '', `<feFuncR type="table" tableValues="${t(A.r, B.r)}"/><feFuncG type="table" tableValues="${t(A.g, B.g)}"/><feFuncB type="table" tableValues="${t(A.b, B.b)}"/>`);

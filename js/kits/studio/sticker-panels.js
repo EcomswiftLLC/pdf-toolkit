@@ -35,7 +35,7 @@ export function colorChoices(api, { value, onPick, presets, label }) {
     const b = h('button', { type: 'button', class: 'sk-col', style: `background:${c}`, 'aria-label': name, title: name, 'aria-pressed': 'false' }); b.dataset.c = c;
     b.addEventListener('click', () => { onPick(c); set(c); }); el.append(b);
   }
-  const more = h('button', { type: 'button', class: 'sk-col sk-col-more', 'aria-label': label + ': custom colour' }, 'Custom');
+  const more = h('button', { type: 'button', class: 'sk-col sk-col-more', 'aria-label': label + ': custom color' }, 'Custom');
   more.addEventListener('click', () => api.pickColor(more, { value: value() || '#FFFFFF', label, onLive: v => { if (typeof v === 'string') { onPick(v, true); } }, onCommit: v => { if (typeof v === 'string') { onPick(v); set(v); } } }));
   el.append(more); set(value());
   return { el, set };
@@ -70,11 +70,11 @@ export function photoPanel(api, ctx) {
     const status = statusBlock(engine);
 
     // remove background
-    const modeSeg = segmented({ label: 'How to find the background', value: ui.mode, options: [{ v: 'corners', text: 'Automatic' }, { v: 'pick', text: 'Pick a colour' }], onChange: v => { ui.mode = v; pickBox.hidden = v !== 'pick'; if (v === 'pick') drawPick(); updateButtons(); } });
+    const modeSeg = segmented({ label: 'How to find the background', value: ui.mode, options: [{ v: 'corners', text: 'Automatic' }, { v: 'pick', text: 'Pick a color' }], onChange: v => { ui.mode = v; pickBox.hidden = v !== 'pick'; if (v === 'pick') drawPick(); updateButtons(); } });
     const rerunCut = debounce(() => { const t = photoTarget(api); if (t && getSk(t).cut.on) engine.apply(t.id, s => { s.cut.tol = ui.tol; s.cut.feather = ui.feather; }, { label: 'Updating the cut-out...', coalesce: true }); }, 380);
     const tolS = slider({ label: 'Tolerance', min: 1, max: 100, step: 1, value: ui.tol, fmt: v => String(Math.round(v)), onInput: v => { ui.tol = v; rerunCut(); } });
     const softS = slider({ label: 'Edge softness', min: 0, max: 6, step: 0.5, value: ui.feather, onInput: v => { ui.feather = v; rerunCut(); } });
-    const pickCanvas = h('canvas', { width: 10, height: 10, role: 'application', 'aria-label': 'Your photo. Click the colour you want to remove, or use the arrow keys to move the marker and press Enter to remove the colour under it.', tabindex: '0' });
+    const pickCanvas = h('canvas', { width: 10, height: 10, role: 'application', 'aria-label': 'Your photo. Click the color you want to remove, or use the arrow keys to move the marker and press Enter to remove the color under it.', tabindex: '0' });
     const dot = h('span', { class: 'sk-pick-dot', hidden: true });
     const pickBox = h('div', { class: 'sk-pick', hidden: true }, pickCanvas, dot);
     const removeBtn = cta('Remove background', WAND, 'st-cta-primary', () => runCut());
@@ -89,10 +89,10 @@ export function photoPanel(api, ctx) {
     pickCanvas.addEventListener('click', e => {
       const r = pickCanvas.getBoundingClientRect(), fx = clamp((e.clientX - r.left) / r.width, 0, 1), fy = clamp((e.clientY - r.top) / r.height, 0, 1);
       placeDot(fx, fy); const t = photoTarget(api); if (!t) return;
-      engine.apply(t.id, s => { s.cut.on = true; s.cut.mode = 'pick'; s.cut.pt = [fx, fy]; s.cut.tol = ui.tol; s.cut.feather = ui.feather; }, { label: 'Removing that colour...' });
+      engine.apply(t.id, s => { s.cut.on = true; s.cut.mode = 'pick'; s.cut.pt = [fx, fy]; s.cut.tol = ui.tol; s.cut.feather = ui.feather; }, { label: 'Removing that color...' });
     });
     let kx = 0.05, ky = 0.05;
-    const pickAt = (fx, fy) => { placeDot(fx, fy); const t = photoTarget(api); if (!t) return; engine.apply(t.id, s => { s.cut.on = true; s.cut.mode = 'pick'; s.cut.pt = [fx, fy]; s.cut.tol = ui.tol; s.cut.feather = ui.feather; }, { label: 'Removing that colour...' }); };
+    const pickAt = (fx, fy) => { placeDot(fx, fy); const t = photoTarget(api); if (!t) return; engine.apply(t.id, s => { s.cut.on = true; s.cut.mode = 'pick'; s.cut.pt = [fx, fy]; s.cut.tol = ui.tol; s.cut.feather = ui.feather; }, { label: 'Removing that color...' }); };
     pickCanvas.addEventListener('focus', () => placeDot(kx, ky));
     pickCanvas.addEventListener('keydown', e => {
       const step = e.shiftKey ? 0.1 : 0.02, mv = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
@@ -101,7 +101,7 @@ export function photoPanel(api, ctx) {
     });
     function runCut() {
       const t = photoTarget(api); if (!t) return;
-      if (ui.mode === 'pick' && !getSk(t).cut.pt) { api.toast('Click the background colour on the photo first.', { kind: 'err' }); return; }
+      if (ui.mode === 'pick' && !getSk(t).cut.pt) { api.toast('Click the background color on the photo first.', { kind: 'err' }); return; }
       engine.apply(t.id, s => { s.cut.on = true; s.cut.mode = ui.mode; s.cut.tol = ui.tol; s.cut.feather = ui.feather; }, { label: 'Removing the background...', fit: false });
     }
 
@@ -126,7 +126,7 @@ export function photoPanel(api, ctx) {
     root.append(
       sec(null, null, card, h('div', { class: 'sk-row' }, upBtn, resetBtn, undoBtn), linkOption({ accept: 'image/*', onFiles: f => ctx.pickPhoto(f[0]), label: 'Use a photo link' }), status.el,
         h('p', { class: 'sk-note' }, 'Photos stay on your device. Large pictures are reduced to a working size so editing stays smooth.')),
-      sec('Remove background', 'Works best on a plain backdrop. For a busy one, choose Pick a colour and click the background.', modeSeg.el, pickBox, tolS.el, softS.el, h('div', { class: 'sk-row' }, removeBtn, keepBtn)),
+      sec('Remove background', 'Works best on a plain backdrop. For a busy one, choose Pick a color and click the background.', modeSeg.el, pickBox, tolS.el, softS.el, h('div', { class: 'sk-row' }, removeBtn, keepBtn)),
       sec('Crop to shape', 'Frames the photo in a shape. The die-cut outline follows it.', shapes, zoomS.el, pxS.el, pyS.el),
       sec('Fit on the sticker', null, h('div', { class: 'sk-row' }, cta('Fit', 'fit', 'st-cta-quiet', () => fitTo('fit')), cta('Fill', 'resize', 'st-cta-quiet', () => fitTo('fill')), cta('Centre', 'focus', 'st-cta-quiet', centre))));
     const btns = [removeBtn, keepBtn, resetBtn, ...shapeBtns.map(x => x[1])]; const sliders = [tolS, softS, zoomS, pxS, pyS];
@@ -168,7 +168,7 @@ export function diecutPanel(api, ctx) {
     const onSw = switchRow({ label: 'Die-cut outline', value: false, onChange: v => run(s => { s.out.on = v; }, v ? 'Drawing the outline...' : 'Removing the outline...', { fit: false }) });
     const wS = slider({ label: 'Width', min: 2, max: 48, step: 1, value: 14, fmt: v => Math.round(v) + ' px', onInput: v => eW(v) });
     const gS = slider({ label: 'Gap between photo and outline', min: 0, max: 24, step: 1, value: 0, fmt: v => Math.round(v) + ' px', onInput: v => eG(v) });
-    const col = colorChoices(api, { label: 'Outline colour', value: () => { const t = photoTarget(api); return t ? getSk(t).out.color : '#FFFFFF'; }, presets: OUTLINE_COLORS, onPick: (c, live) => { if (live) return; run(s => { s.out.color = c; s.out.on = true; }, 'Colouring the outline...'); } });
+    const col = colorChoices(api, { label: 'Outline color', value: () => { const t = photoTarget(api); return t ? getSk(t).out.color : '#FFFFFF'; }, presets: OUTLINE_COLORS, onPick: (c, live) => { if (live) return; run(s => { s.out.color = c; s.out.on = true; }, 'Coloring the outline...'); } });
     const smooth = switchRow({ label: 'Smooth, rounded corners', value: true, onChange: v => run(s => { s.out.smooth = v; }) });
     const shadow = switchRow({ label: 'Soft shadow', value: true, onChange: v => run(s => { s.out.shadow = v; }) });
     const inner = switchRow({ label: 'Thin inner line', value: false, onChange: v => run(s => { s.out.inner = v; }) });
@@ -179,13 +179,13 @@ export function diecutPanel(api, ctx) {
     const setE = patch => api.update(p => { p.meta = p.meta || {}; p.meta.skEdge = { on: false, width: 12, gap: 0, color: '#FFFFFF', shadow: true, ...(p.meta.skEdge || {}), ...patch }; if (patch.on === false) p.els = p.els.filter(e => !isEdge(e)); }, { coalesce: 'skedge' });
     const eOn = switchRow({ label: 'Sticker edge around the whole design', value: false, onChange: v => setE({ on: v }) });
     const eWidth = slider({ label: 'Edge width', min: 2, max: 40, step: 1, value: 12, fmt: v => Math.round(v) + ' px', onInput: v => setE({ width: v }) });
-    const eCol = colorChoices(api, { label: 'Edge colour', value: () => E().color, presets: OUTLINE_COLORS, onPick: (c, live) => { if (!live) setE({ color: c, on: true }); } });
+    const eCol = colorChoices(api, { label: 'Edge color', value: () => E().color, presets: OUTLINE_COLORS, onPick: (c, live) => { if (!live) setE({ color: c, on: true }); } });
     const eShadow = switchRow({ label: 'Soft shadow', value: true, onChange: v => setE({ shadow: v }) });
     const eMsg = h('p', { class: 'sk-note' }, 'Adds a white die-cut border under all your text, shapes and art, and keeps it up to date as you edit. Leave a little space between your art and the page edge.');
 
     root.append(
-      sec('Photo outline', 'A die-cut border that follows the cut-out shape of the selected photo.', status.el, onSw.el, wS.el, gS.el, h('div', { class: 'st-lab', style: 'margin-top:12px' }, 'Outline colour'), col.el, smooth.el, shadow.el, inner.el, hint),
-      sec('Vector sticker look', 'For stickers made of text, shapes and emoji art.', eOn.el, eWidth.el, h('div', { class: 'st-lab', style: 'margin-top:12px' }, 'Edge colour'), eCol.el, eShadow.el, eMsg));
+      sec('Photo outline', 'A die-cut border that follows the cut-out shape of the selected photo.', status.el, onSw.el, wS.el, gS.el, h('div', { class: 'st-lab', style: 'margin-top:12px' }, 'Outline color'), col.el, smooth.el, shadow.el, inner.el, hint),
+      sec('Vector sticker look', 'For stickers made of text, shapes and emoji art.', eOn.el, eWidth.el, h('div', { class: 'st-lab', style: 'margin-top:12px' }, 'Edge color'), eCol.el, eShadow.el, eMsg));
     const ctrls = [wS, gS]; const sw = [smooth, shadow, inner];
     const sync = rafOnce(() => {
       const t = photoTarget(api), sk = t ? getSk(t) : defaultSk(); hint.hidden = !!t;

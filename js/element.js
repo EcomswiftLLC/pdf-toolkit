@@ -31,6 +31,9 @@ import K_PRO_M from '../css/kit-pro-m.css';
 import K_PRO_N from '../css/kit-pro-n.css';
 import K_PRO_O from '../css/kit-pro-o.css';
 import K_PRO_P from '../css/kit-pro-p.css';
+import K_PRO_Q from '../css/kit-pro-q.css';
+import K_WRITE from '../css/kit-write.css';
+import K_WRITE_B from '../css/kit-write-b.css';
 import K_DEV from '../css/kit-dev.css';
 import K_X_S from '../css/kit-x-s.css';
 import K_X_T from '../css/kit-x-t.css';
@@ -41,7 +44,7 @@ import K_GROW_A from '../css/kit-grow-a.css';
 import K_GROW_B from '../css/kit-grow-b.css';
 import K_STUDIO from '../css/kit-studio.css';
 import K_STUDIO_TOOLS from '../css/kit-studio-tools.css';
-const KIT_CSS = [LIVE_CSS, K_IMAGE, K_TEXT, K_CALC, K_QR, K_MEDIA, K_SHOPIFY, K_SHOPIFY_CALC, K_SHOPIFY_UI, K_STUDIO, K_STUDIO_TOOLS, K_OFFICE, K_PRO_A, K_PRO_B, K_PRO_C, K_PRO_D, K_PRO_E, K_PRO_F, K_PRO_G, K_PRO_H, K_PRO_I, K_PRO_J, K_PRO_K, K_PRO_L, K_PRO_M, K_PRO_N, K_PRO_O, K_PRO_P, K_DEV, K_X_S, K_X_T, K_X_W, K_X_H, K_X_C, K_GROW_A, K_GROW_B].join(String.fromCharCode(10));
+const KIT_CSS = [LIVE_CSS, K_IMAGE, K_TEXT, K_CALC, K_QR, K_MEDIA, K_SHOPIFY, K_SHOPIFY_CALC, K_SHOPIFY_UI, K_STUDIO, K_STUDIO_TOOLS, K_OFFICE, K_PRO_A, K_PRO_B, K_PRO_C, K_PRO_D, K_PRO_E, K_PRO_F, K_PRO_G, K_PRO_H, K_PRO_I, K_PRO_J, K_PRO_K, K_PRO_L, K_PRO_M, K_PRO_N, K_PRO_O, K_PRO_P, K_PRO_Q, K_WRITE, K_WRITE_B, K_DEV, K_X_S, K_X_T, K_X_W, K_X_H, K_X_C, K_GROW_A, K_GROW_B].join(String.fromCharCode(10));
 
 const BASE = new URL('../', import.meta.url).href;
 let cssPromise, libsPromise;

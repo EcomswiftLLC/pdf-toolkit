@@ -780,6 +780,16 @@
 .studio .lx-quiet-row{justify-content:flex-start;gap:6px 26px;margin-top:14px}
 .studio .lx-inline{display:inline-flex;align-items:center;gap:10px;color:var(--lx-mute);font-size:15px;font-weight:600}
 .studio .lx-sizesel{width:auto;min-height:46px;padding:0 12px;font-size:15px}
+/* Long size names must not make the start screen wider than a small phone. */
+.studio .lx-copy{min-width:0}
+.studio .lx-inline{min-width:0;max-width:100%}
+.studio .lx-inline>span{flex:none}
+.studio .lx-sizesel{min-width:0;max-width:100%;flex:0 1 auto;text-overflow:ellipsis}
+.studio.st-m .lx-inline{flex-direction:column;gap:6px;width:100%}
+.studio.st-m .lx-sizesel{width:100%;max-width:320px}
+.studio.st-m .st-tg:has(>.st-ctx-note){min-width:0;flex:1 1 auto}
+@media(max-width:480px){.studio.st-m .st-tg:has(>.st-ctx-note){display:none}}
+.studio.st-m .st-ctx-note{white-space:normal;line-height:1.35;font-size:13px;min-width:0}
 .studio .lx-show{position:relative;display:grid;place-items:center;padding:18px 0 18px;min-height:280px}
 .studio .lx-pg{display:block;padding:0;border:0;background:none;color:inherit}
 .studio .lx-pg-front{position:relative;z-index:1;width:min(80%,380px);margin-right:16%;transform:rotate(-2.2deg);transition:transform .3s cubic-bezier(.2,.7,.2,1);border-radius:6px}

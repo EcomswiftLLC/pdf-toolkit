@@ -37,11 +37,38 @@ export const POSTER_PAGES = [
   { id: 'custom', label: 'Custom size', w: 1800, h: 2400, unit: 'in', dpi: 200, bleed: 12.5, group: 'Custom', custom: true },
 ];
 
+export const POST_PAGES = [
+  pg('portrait-post', 'Portrait post 1080 x 1350 px', 1080, 1350, 'px', 96, 'Instagram'),
+  pg('square-post', 'Square post 1080 x 1080 px', 1080, 1080, 'px', 96, 'Instagram'),
+  pg('fb-post', 'Facebook and link post 1200 x 630 px', 1200, 630, 'px', 96, 'Other networks'),
+  pg('x-post', 'X post 1600 x 900 px', 1600, 900, 'px', 96, 'Other networks'),
+  pg('pin', 'Pinterest pin 1000 x 1500 px', 1000, 1500, 'px', 96, 'Other networks'),
+];
+export const STORY_PAGES = [pg('story', 'Story, reel and TikTok 1080 x 1920 px', 1080, 1920, 'px', 96, 'Vertical')];
+export const BANNER_PAGES = [
+  pg('yt-banner', 'YouTube banner 2560 x 1440 px', 2560, 1440, 'px', 96, 'Channel and profile'),
+  pg('fb-cover', 'Facebook cover 1702 x 630 px', 1702, 630, 'px', 96, 'Channel and profile'),
+  pg('x-header', 'X header 1500 x 500 px', 1500, 500, 'px', 96, 'Channel and profile'),
+  pg('li-cover', 'LinkedIn profile cover 1584 x 396 px', 1584, 396, 'px', 96, 'Channel and profile'),
+  pg('twitch-banner', 'Twitch banner 1200 x 480 px', 1200, 480, 'px', 96, 'Channel and profile'),
+  pg('web-banner', 'Website banner 1920 x 600 px', 1920, 600, 'px', 96, 'Website'),
+];
+export const MENU_PAGES = [
+  pg('letter', 'US Letter 8.5 x 11 in', 850, 1100, 'in', 300, 'Print (inches)'),
+  pg('legal', 'US Legal 8.5 x 14 in', 850, 1400, 'in', 300, 'Print (inches)'),
+  pg('tabloid', 'Tabloid 11 x 17 in', 1100, 1700, 'in', 300, 'Print (inches)'),
+  pg('half-letter', 'Half Letter 5.5 x 8.5 in', 550, 850, 'in', 300, 'Print (inches)'),
+  pg('menu-slim', 'Slim menu 4.25 x 11 in', 425, 1100, 'in', 300, 'Print (inches)'),
+  pg('a4', 'A4 210 x 297 mm', 827, 1169, 'mm', 300, 'Print (metric)'),
+  pg('a5', 'A5 148 x 210 mm', 583, 827, 'mm', 300, 'Print (metric)'),
+  pg('landscape-post', 'Menu screen 1920 x 1080 px', 1920, 1080, 'px', 96, 'Screen'),
+];
+
 export const pageById = (list, id) => list.find(p => p.id === id) || null;
 // A page object from any {w,h} (used by the custom size row and by tests).
 export const customPage = (w, h, unit = 'in', dpi = 300) => ({ id: 'custom', label: 'Custom size', w: Math.max(100, Math.round(w)), h: Math.max(100, Math.round(h)), unit, dpi, bleed: unit === 'px' ? 0 : 12.5, group: 'Custom', custom: true });
 
-// ------------------------------------------------------------------ small maths and colour helpers
+// ------------------------------------------------------------------ small maths and color helpers
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const r1 = v => Math.round(v * 10) / 10;
 const hex = c => { let t = String(c || '#000000').trim(); if (t[0] !== '#') t = '#000000'; if (t.length === 4) t = '#' + [...t.slice(1)].map(x => x + x).join(''); return t.slice(0, 7); };
@@ -51,7 +78,7 @@ export const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return toHex(x.m
 export const alpha = (c, a) => hex(c) + Math.round(clamp(a, 0, 1) * 255).toString(16).padStart(2, '0');
 const lum = c => { const [r, g, b] = rgb(c).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
 export const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
-// Best text colour on a background: the better of light / dark.
+// Best text color on a background: the better of light / dark.
 export const onColor = (bg, light = '#ffffff', dark = '#111111') => contrast(bg, light) >= contrast(bg, dark) ? light : dark;
 
 // ------------------------------------------------------------------ text measuring (estimate; the renderer lays out the real glyphs)
@@ -184,7 +211,7 @@ export function patternSrc(id, w, h, colors, k = 1) {
 
 // ------------------------------------------------------------------ the builder
 const PAIR_BY_ID = Object.fromEntries(Object.entries(PAIRINGS).map(([k, p]) => [p.id || k, p]));
-const BASE = { flyer: { w: 850, h: 1100 }, poster: { w: 1800, h: 2400 } };
+const BASE = { flyer: { w: 850, h: 1100 }, poster: { w: 1800, h: 2400 }, post: { w: 1080, h: 1080 }, story: { w: 1080, h: 1920 }, banner: { w: 1500, h: 500 }, menu: { w: 850, h: 1100 } };
 const BLEED_X = 13; // elements that touch the page edge are pushed this far outside so a bleed export has no white sliver
 
 class Builder {
@@ -200,7 +227,7 @@ class Builder {
     this.y1 = this.H - this.m - (this.screen && this.ar < .6 ? Math.round(this.H * .09) : 0);
     this.x0 = this.m; this.x1 = this.W - this.m; this.cw = this.x1 - this.x0; this.ch = this.y1 - this.y0;
     this.els = []; this.n = 0; this.bg = '#ffffff';
-    // colours and fonts: template defaults, replaced by the user's brand only when the editor marks it custom
+    // colors and fonts: template defaults, replaced by the user's brand only when the editor marks it custom
     const pal = typeof def.pal === 'string' ? (PALETTES[def.pal] || PALETTES['ivory-noir']).colors : (def.pal || PALETTES['ivory-noir'].colors);
     this.C = { ...pal, ...(def.colors || {}) };
     const pr = typeof def.pair === 'string' ? PAIR_BY_ID[def.pair] || null : null;

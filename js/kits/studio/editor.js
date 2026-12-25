@@ -190,7 +190,7 @@ export function mountStudio(container, cfg = {}) {
       const seg = segmented({ label: 'Preview style', value: 'flat', options: [{ v: 'flat', text: 'Design' }, ...mock.map(m => ({ v: m.id, text: m.label }))], onChange: v => { if (v === 'flat') holder.replaceChildren(stageBox); else { const m = mock.find(x => x.id === v); try { holder.replaceChildren(m.render(out.svg, p, api)); } catch (e) { holder.replaceChildren(h('p', { class: 'st-empty' }, 'That preview could not be built.')); } } } });
       body = h('div', {}, h('div', { class: 'st-prev-seg' }, seg.el), holder);
     }
-    const d = overlays.dialog({ title: 'Preview', cls: 'st-dlg-wide st-dlg-preview', body: h('div', { class: 'st-prev' }, body, h('p', { class: 'st-hint' }, 'This is exactly what you will download. Editing and previewing are free.')), actions: [{ label: 'Keep editing', onClick: c => c() }, { label: 'Download', primary: true, icon: 'download', onClick: c => { c(); paywall.open(); } }], onClose: () => URL.revokeObjectURL(url) });
+    const d = overlays.dialog({ title: 'Preview', cls: 'st-dlg-wide st-dlg-preview', body: h('div', { class: 'st-prev' }, body, h('p', { class: 'st-hint' }, mock.length ? 'You download the design on its own, without the mockup. Editing and previewing are free.' : 'This is exactly what you will download. Editing and previewing are free.')), actions: [{ label: 'Keep editing', onClick: c => c() }, { label: 'Download', primary: true, icon: 'download', onClick: c => { c(); paywall.open(); } }], onClose: () => URL.revokeObjectURL(url) });
   });
 
   // ---------- layout classes (container width, not viewport) ----------
@@ -305,6 +305,7 @@ export function mountStudio(container, cfg = {}) {
     closeStart: () => { startEl.hidden = true; },
     settled: () => canvas.settled(),
   };
+  try { if (cfg.onReady) cfg.onReady(api); } catch (e) { console.error(e); }
   return {
     destroy() { ro.disconnect(); ro2.disconnect(); canvas.destroy(); overlays.destroy(); store.flushSave(); root.remove(); if (wrap) { if (wrapOld == null) wrap.removeAttribute('style'); else wrap.setAttribute('style', wrapOld); } },
     getProject: () => store.project, setProject: (p, o) => store.set(p, o), api,

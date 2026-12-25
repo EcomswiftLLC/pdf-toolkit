@@ -259,3 +259,10 @@ a.tcard:hover .go svg{transform:translateX(3px)}
   .tools-bar label.muted{flex-basis:100%}
   .tools-bar .field{flex:1 1 100%;max-width:none!important}
 }
+.ext-row{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;margin-top:22px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);text-decoration:none}
+.ext-row:hover{border-color:var(--navy)}
+.ext-row:focus-visible{outline:3px solid #4558E8;outline-offset:2px}
+.ext-t{display:grid;gap:2px;min-width:0;flex:1 1 220px;font-size:15px;line-height:1.4}
+.ext-t span{color:#4b5270;font-size:14px}
+.ext-go{display:inline-flex;align-items:center;gap:6px;min-height:24px;font-size:14px;font-weight:600}
+.ext-go svg{width:16px;height:16px}

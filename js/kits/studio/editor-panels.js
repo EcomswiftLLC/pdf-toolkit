@@ -156,7 +156,7 @@ export function createPanels({ store, actions, canvas, overlays, colors, cfg, op
     };
     const lineGrid = () => h('div', { class: 'st-linegrid' }, lineKinds.map(([label, d, k]) => { const b = h('button', { type: 'button', class: 'st-shape st-linebtn', 'aria-label': 'Add ' + label.toLowerCase(), title: label, html: vb(`<g fill="none" stroke="currentColor" stroke-linecap="round">${d}</g>`, '') }); b.addEventListener('click', () => addLine(k)); return b; }));
 
-    // ---- frames built from plain shapes (colour, outline, corners and dashes stay editable) ----
+    // ---- frames built from plain shapes (color, outline, corners and dashes stay editable) ----
     const frameKinds = [
       ['Square frame', '<rect x="14" y="14" width="72" height="72"/>', { kind: 'rect', radius: 0 }],
       ['Rounded frame', '<rect x="14" y="14" width="72" height="72" rx="14"/>', { kind: 'rect', rr: .06 }],
@@ -242,7 +242,7 @@ export function createPanels({ store, actions, canvas, overlays, colors, cfg, op
       wrap.title = 'Applies to icons you add next. Select an icon on the page to change it.';
       paint(); showReset(); return wrap;
     }
-    // live preview: the grid takes the chosen weight, colour and fill
+    // live preview: the grid takes the chosen weight, color and fill
     function applyVars() {
       const host = body.querySelector('.st-iconsec') || body; if (!host) return;
       const col = IS.color || '', fill = IS.mode === 'line' ? 'none' : IS.mode === 'soft' ? (IS.color || '#4558E8').slice(0, 7) + '33' : (IS.color || 'currentColor');

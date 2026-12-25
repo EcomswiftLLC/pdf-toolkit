@@ -269,9 +269,9 @@ export function standardFormats(api, ids, o = {}) {
   const withSize = (opts, fn) => fn(sizeBy(opts.size));
   const defs = {
     png: { label: 'PNG image', desc: 'Sharp picture for websites, social media and screens.', ext: 'png', run: (opts, p) => withSize(opts, s => toPNG(project, { scale: s.scale })) },
-    pngT: { label: 'PNG, transparent background', desc: 'No background, so it sits cleanly on any colour or photo.', ext: 'png', suffix: '-transparent', run: (opts, p) => withSize(opts, s => toPNG(project, { scale: s.scale, transparent: true })) },
+    pngT: { label: 'PNG, transparent background', desc: 'No background, so it sits cleanly on any color or photo.', ext: 'png', suffix: '-transparent', run: (opts, p) => withSize(opts, s => toPNG(project, { scale: s.scale, transparent: true })) },
     pngW: hasBg
-      ? { label: 'PNG with background', desc: 'Exactly as you see it, with your background colour.', ext: 'png', suffix: '-background', run: (opts, p) => withSize(opts, s => toPNG(project, { scale: s.scale })) }
+      ? { label: 'PNG with background', desc: 'Exactly as you see it, with your background color.', ext: 'png', suffix: '-background', run: (opts, p) => withSize(opts, s => toPNG(project, { scale: s.scale })) }
       : { label: 'PNG on white', desc: 'Your logo on a plain white background, ready to print or share.', ext: 'png', suffix: '-white', run: (opts, p) => withSize(opts, s => toPNG({ ...project, bg: '#ffffff' }, { scale: s.scale })) },
     jpg: { label: 'JPG image', desc: 'Smaller file with a white background, good for email and documents.', ext: 'jpg', run: (opts, p) => withSize(opts, s => toJPG(project, { scale: s.scale, quality: .92 })) },
     svg: { label: 'SVG vector', desc: 'Scales to any size with no loss. Text is outlined, so it needs no fonts.', ext: 'svg', run: () => toSVG(project) },
@@ -287,7 +287,7 @@ export function standardFormats(api, ids, o = {}) {
       note: v => { const s = sizeBy(v); return s && s.capped ? `Your browser can safely draw about 64 megapixels, so this size is reduced to ${s.dpi} dpi. The PDF and SVG files stay full quality at any print size.` : ''; } });
   }
   if (ids.includes('pdf') && print) {
-    options.push({ id: 'bleed', type: 'toggle', label: 'Add bleed (0.125 in)', desc: 'Extends the colour past the trim line so there is no white edge after cutting.', default: o.bleed !== false, for: ['pdf'] });
+    options.push({ id: 'bleed', type: 'toggle', label: 'Add bleed (0.125 in)', desc: 'Extends the color past the trim line so there is no white edge after cutting.', default: o.bleed !== false, for: ['pdf'] });
     options.push({ id: 'cropMarks', type: 'toggle', label: 'Add crop marks', desc: 'Small lines that show the printer where to trim.', default: !!o.cropMarks, for: ['pdf'] });
   }
   return { formats, options };

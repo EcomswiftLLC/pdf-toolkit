@@ -2,7 +2,7 @@
 // No price appears anywhere here: the exact price is shown only inside the Export dialog, before the visitor pays.
 const PRICE = ['How much does it cost?', 'Designing, editing and previewing are free and need no account. Exporting is a small one-time payment per design; you see the exact price before you pay. You pay once, securely through Wix checkout, and can re-download and keep editing that design for 24 hours.'];
 const PRIVACY = ['Are my designs uploaded or stored?', 'No. Your design is built in your browser and saved only on your own device so you can come back to it. Images you add are not uploaded to our servers. When you pay, only the order itself goes through Wix checkout.'];
-const FONTS = ['Which fonts can I use?', 'About 60 open-licence font families, from refined serifs and clean sans-serifs to scripts and bold display faces. Text is turned into sharp vector outlines, so SVG and PDF files look the same everywhere, with no font to install.'];
+const FONTS = ['Which fonts can I use?', 'More than 60 open-license font families, from refined serifs and clean sans-serifs to scripts and bold display faces. Text is turned into sharp vector outlines, so SVG and PDF files look the same everywhere, with no font to install.'];
 const FREE = (what, extra) => [`Is the ${what} free?`, `Designing, editing and previewing are free and need no account. Exporting is a small one-time payment per design; you see the exact price before you pay.${extra ? ' ' + extra : ''}`];
 
 export const DESIGN_SEO = {
@@ -10,12 +10,12 @@ export const DESIGN_SEO = {
     title: 'Logo Maker: Free to Design, Luxury Styles | Ecom Swift LLC',
     description: 'Logo maker with luxury and minimalist samples, premium fonts and icons. Designing is free; you see the price before you export PNG, SVG and PDF files.',
     h1: 'Free Logo Maker',
-    intro: 'Logo maker for businesses, shops and creators: type your name, pick a luxury or minimalist sample or start from a blank canvas, and edit every detail with premium fonts, icons, colours and effects. Designing is free. When you are happy, export your logo as PNG, SVG and PDF, or get the complete logo kit with colour, black and white versions, favicons, social images and a brand guide. You see the price before you pay.',
-    steps: ['Enter your business name, then choose a luxury or minimalist sample you like. Open Refine to add a tagline, an industry and colours.', 'Edit the text, fonts, colours, icon and layout until it feels right. Everything is free to change and undo.', 'Press Export, check the price, pay securely through Wix checkout, and save your files. Choose the logo kit for the full brand package.'],
+    intro: 'Logo maker for businesses, shops and creators: type your name, pick a luxury or minimalist sample or start from a blank canvas, and edit every detail with premium fonts, icons, colors and effects. Designing is free. When you are happy, export your logo as PNG, SVG and PDF, or get the complete logo kit with color, black and white versions, favicons, social images and a brand guide. You see the price before you pay.',
+    steps: ['Enter your business name, then choose a luxury or minimalist sample you like. Open Refine to add a tagline, an industry and colors.', 'Edit the text, fonts, colors, icon and layout until it feels right. Everything is free to change and undo.', 'Press Export, check the price, pay securely through Wix checkout, and save your files. Choose the logo kit for the full brand package.'],
     faq: [
-      FREE('logo maker', 'You can try every template, font, icon and colour with no account.'),
+      FREE('logo maker', 'You can try every template, font, icon and color with no account.'),
       ['What do I get when I export a logo?', 'The finished logo in every format the tool offers: high-resolution PNG, transparent PNG, SVG and PDF. You can re-download and keep editing that logo for 24 hours.'],
-      ['What is in the logo kit?', 'Your logo in full colour, black and white, an icon-only version when your design has a mark, a favicon set, social profile images and cover banners, business card and letterhead PDFs, and a one-page brand guide with your colours and fonts. The kit stays available to download for 7 days.'],
+      ['What is in the logo kit?', 'Your logo in full color, black and white, an icon-only version when your design has a mark, a favicon set, social profile images and cover banners, business card and letterhead PDFs, and a one-page brand guide with your colors and fonts. The kit stays available to download for 7 days.'],
       ['What are the luxury and minimalist logo samples?', 'A set of editable luxury and minimalist logo designs: wordmarks, monograms, stacked and horizontal lockups and simple line marks. Each one uses your own business name, and you can change anything about it.'],
       ['Can I use the logo for my business?', 'Yes. You can use the files you export for your business, online and in print. We cannot check whether a similar name or logo is already registered by someone else, so search the trademark database for your country before you register a brand.'],
       FONTS, PRIVACY, PRICE,
@@ -42,17 +42,82 @@ export const DESIGN_SEO = {
     title: 'Poster Maker: Free to Design, Print-Ready | Ecom Swift LLC',
     description: 'Poster maker with designer templates in sizes up to 24 x 36 inches. Edit text, images and QR codes; you see the price before you export a print-ready PDF.',
     h1: 'Free Poster Maker',
-    intro: 'Poster maker for events, shops, gigs, classes, quotes and art prints. Choose a designer template in sizes from 11 x 17 to 24 x 36 inches, A3 and A2, then change the words, fonts, colours and images. Designing is free. When it is ready, export a sharp, print-ready PDF and a high-resolution PNG. You see the price before you pay.',
-    steps: ['Pick a designer template that matches your message, then choose the poster size.', 'Edit the headline, details and colours, and add your own images or a QR code.', 'Press Export, check the price, pay securely through Wix checkout, and save the print-ready files.'],
+    intro: 'Poster maker for events, shops, gigs, classes, quotes and art prints. Choose a designer template in sizes from 11 x 17 to 24 x 36 inches, A3 and A2, then change the words, fonts, colors and images. Designing is free. When it is ready, export a sharp, print-ready PDF and a high-resolution PNG. You see the price before you pay.',
+    steps: ['Pick a designer template that matches your message, then choose the poster size.', 'Edit the headline, details and colors, and add your own images or a QR code.', 'Press Export, check the price, pay securely through Wix checkout, and save the print-ready files.'],
     faq: [
       FREE('poster maker', 'An export includes the print-ready PDF, PNG and JPG files.'),
       ['What poster sizes can I make?', 'Common print sizes such as 11 x 17, 16 x 20, 18 x 24 and 24 x 36 inches, A3, A2 and A1, plus social and custom sizes.'],
       ['Will a large poster print sharply?', 'The PDF is vector, so text and shapes stay sharp at any print size. Photos are only as sharp as the pictures you add, so use large originals for big prints.'],
       ['Can I use my own photos?', 'Yes. Add PNG, JPG, SVG or WebP files. They stay on your device and are not uploaded.'],
-      ['Can I print the poster anywhere?', 'Yes. Take the PDF to any print shop or print at home on a printer that supports the size. Check the shop\'s guidance on bleed and colour.'],
+      ['Can I print the poster anywhere?', 'Yes. Take the PDF to any print shop or print at home on a printer that supports the size. Check the shop\'s guidance on bleed and color.'],
       FONTS, PRIVACY, PRICE,
     ],
     related: ['free-flyer-maker', 'free-logo-maker', 'meme-sticker-maker', 'website-speed-checker'],
+  },
+  'instagram-post-maker': {
+    title: 'Instagram Post Maker: Editable Templates | Ecom Swift LLC',
+    description: 'Instagram post maker with editable templates for sales, quotes, tips and events. Design free, resize for Facebook, X and Pinterest, then export.',
+    h1: 'Instagram Post Maker',
+    intro: 'Instagram post maker for shops, creators and local businesses. Pick a template, change the words, photos, fonts and colors, and switch the same design to a square, portrait, Facebook, X or Pinterest size. Designing is free. When it is ready, export PNG, JPG, PDF or SVG. You see the price before you pay.',
+    steps: ['Choose a template and the size you need.', 'Edit the text, add your photos and set your brand colors.', 'Press Export, check the price, pay securely through Wix checkout, and save the files.'],
+    faq: [
+      FREE('Instagram post maker'),
+      ['What size should an Instagram post be?', 'The templates start at 1080 x 1350 pixels, a portrait size that fills more of the feed. You can switch to 1080 x 1080 for a square post.'],
+      ['Can I use one design on other networks?', 'Yes. Change the page size to Facebook, X or Pinterest and the layout adjusts. Check it before you export, because long text may need a small edit.'],
+      ['Can I use my own photos?', 'Yes. Add PNG, JPG, SVG or WebP files. They stay on your device and are not uploaded.'],
+      ['Does the tool post to Instagram for me?', 'No. It gives you the finished image, and you upload it in the Instagram app or your scheduling tool.'],
+      FONTS, PRIVACY, PRICE,
+    ],
+    related: ['instagram-story-maker', 'social-media-banner-maker', 'social-media-image-resizer', 'collage-maker'],
+  },
+  'instagram-story-maker': {
+    title: 'Instagram Story Maker: Vertical Templates | Ecom Swift LLC',
+    description: 'Instagram story maker with vertical templates for stories, reel covers and TikTok. Leaves room for the app bars. Design free, then export.',
+    h1: 'Instagram Story Maker',
+    intro: 'Instagram story maker for stories, reel covers and TikTok frames. Every template is 1080 x 1920 pixels and keeps the words out of the top and bottom areas that the apps cover. Change the text, photos, fonts and colors for free, then export PNG, JPG, PDF or SVG. You see the price before you pay.',
+    steps: ['Choose a vertical template that fits your message.', 'Edit the words, add a photo and check the safe area guide.', 'Press Export, check the price, pay securely through Wix checkout, and save your story.'],
+    faq: [
+      FREE('Instagram story maker'),
+      ['What size is an Instagram story?', 'Stories are 1080 x 1920 pixels, a 9:16 shape. Reel covers and TikTok videos use the same shape.'],
+      ['Why should I leave space at the top and bottom?', 'The app shows your profile name at the top and the reply bar at the bottom. Text placed there can be hidden, so the templates keep those areas clear. Reels and TikTok also show buttons on the right, so check that side in the preview.'],
+      ['Can I add a link sticker?', 'Link stickers are added inside the Instagram app. Leave an empty spot in your design where the sticker will go.'],
+      ['Can I make video stories?', 'No. This tool makes still images. You can use an export as a cover or as a frame in a video editor.'],
+      FONTS, PRIVACY, PRICE,
+    ],
+    related: ['instagram-post-maker', 'social-media-banner-maker', 'add-text-to-photo', 'photo-filters'],
+  },
+  'social-media-banner-maker': {
+    title: 'Banner Maker for YouTube, Facebook and LinkedIn | Ecom Swift LLC',
+    description: 'Banner maker for YouTube, Facebook, LinkedIn, X, Twitch and websites. Correct sizes, editable templates and safe areas. Design free, then export.',
+    h1: 'Social Media Banner Maker',
+    intro: 'Banner maker for channel art, profile covers and website headers. Pick a template, choose YouTube, Facebook, LinkedIn, X, Twitch or a website size, and edit every word, photo and color. The layouts keep the important parts where phones and computers both show them. Designing is free, and you see the price before you export.',
+    steps: ['Choose where the banner will go and pick a template.', 'Edit the text, photos and colors, and check the safe area guide.', 'Press Export, check the price, pay securely through Wix checkout, and save your banner.'],
+    faq: [
+      FREE('banner maker'),
+      ['What size is a YouTube banner?', 'Use 2560 x 1440 pixels. Phones and computers show only a strip across the middle, so keep your name and message in the center.'],
+      ['Why does my cover look cropped on a phone?', 'Networks trim covers differently on each screen. Keep text near the center, and away from the corner where the profile picture sits.'],
+      ['Can I make a banner for my website?', 'Yes. There is a 1920 x 600 pixel website size, and you can type a custom size.'],
+      ['Can I use the same design on every network?', 'Yes. Switch the page size and the layout adjusts. Check each one, because a wide LinkedIn cover has much less height than a YouTube banner.'],
+      FONTS, PRIVACY, PRICE,
+    ],
+    related: ['instagram-post-maker', 'youtube-thumbnail-maker', 'free-logo-maker', 'social-media-image-resizer'],
+  },
+  'menu-maker': {
+    title: 'Menu Maker for Restaurants, Cafes and Bars | Ecom Swift LLC',
+    description: 'Menu maker for restaurants, cafes, bars and food trucks. Type or paste your dishes, pick a template and export a print-ready PDF. Designing is free.',
+    h1: 'Menu Maker',
+    intro: 'Menu maker for restaurants, cafes, bars, bakeries and food trucks. Type your dishes and prices once, or paste a list, and see them in any template. Change the fonts, colors, photos and page size, and add a QR code. Designing is free. When it is ready, export a print-ready PDF, PNG, JPG or SVG. You see the price before you pay.',
+    steps: ['Pick a menu template and a page size.', 'Type or paste your sections, dishes and prices, then adjust the design.', 'Press Export, check the price, pay securely through Wix checkout, and save your menu.'],
+    faq: [
+      FREE('menu maker'),
+      ['Can I paste my whole menu at once?', 'Yes. Paste a list with one dish per line, with its price at the end. Check the result, because the tool has to guess which lines are section headings.'],
+      ['Which paper sizes can I use?', 'US Letter, Legal, Tabloid, Half Letter, a slim menu size, A4 and A5, plus a 1920 x 1080 size for a menu screen.'],
+      ['Can I add a QR code?', 'Yes. Add one that opens your website, booking page or online menu, and test it with your phone before you print.'],
+      ['Should I list allergens?', 'Rules differ by country, so check what your local food authority asks for. You can add dietary tags and an allergy note to any template.'],
+      ['Can I change prices later?', 'Yes. Your design is saved in the browser you used, so you can come back and edit it. A new export needs a new pass once the 24 hours are over.'],
+      FONTS, PRIVACY, PRICE,
+    ],
+    related: ['free-flyer-maker', 'free-poster-maker', 'qr-code-generator', 'business-card-maker'],
   },
   'meme-sticker-maker': {
     title: 'Meme and Sticker Maker: Free to Design | Ecom Swift LLC',

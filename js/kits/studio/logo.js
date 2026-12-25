@@ -1,6 +1,6 @@
 // Design Studio tool: Free Logo Maker (slug free-logo-maker).
 // Start experience: a hero (huge name field, gold "Create my logo" button) with a live gallery of logo ideas, luxury first.
-// Editor extras: a Brand tab (palette picker, font pairings, icon swap, colour variants), a Preview dialog with mockups
+// Editor extras: a Brand tab (palette picker, font pairings, icon swap, color variants), a Preview dialog with mockups
 // (business card, favicon, app icon, social avatar, light and dark backdrops) and the two paid downloads:
 //   export  one-time  transparent PNG, PNG on white (or with its own background), SVG, PDF
 //   logokit one-time  the full brand package as one ZIP (built by logo-kit.js), with the single files also on offer
@@ -24,7 +24,7 @@ const debounce = (fn, ms) => { let t; const f = (...a) => { clearTimeout(t); t =
 const kitModule = () => import('./logo-kit.js');
 const memory = { name: '', tagline: '', industry: '', paletteId: '' };
 
-// ---------------------------------------------------------------------------------------------------- colour helpers
+// ---------------------------------------------------------------------------------------------------- color helpers
 const hexOf = c => { const n = typeof c === 'string' ? normColor(c) : null; return n ? n.slice(0, 7).toLowerCase() : null; };
 const alphaOf = c => { const n = typeof c === 'string' ? normColor(c) : null; return n && n.length > 7 ? n.slice(7) : ''; };
 const toRgb = c => { const x = hexOf(c) || '#000000'; return [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)); };
@@ -32,7 +32,7 @@ const lumOf = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 :
 const satOf = c => { const [r, g, b] = toRgb(c).map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b); return mx === mn ? 0 : (mx - mn) / (1 - Math.abs(mx + mn - 1)); };
 const mixHex = (a, b, t) => '#' + toRgb(a).map((v, i) => Math.round(v + (toRgb(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
 
-// Applies fn(hex) -> hex to a colour string, keeping its alpha.
+// Applies fn(hex) -> hex to a color string, keeping its alpha.
 const recolourStr = (c, fn) => { const x = hexOf(c); if (!x) return c; const o = fn(x); return o ? o + alphaOf(c) : c; };
 const recolourPaint = (p, fn) => {
   if (typeof p === 'string') return recolourStr(p, fn);
@@ -51,7 +51,7 @@ function recolourProject(p, fn) {
   if (typeof p.bg === 'string' || (p.bg && p.bg.stops)) p.bg = recolourPaint(p.bg, fn);
   p.els.forEach(e => recolourEl(e, fn));
 }
-// distinct colours of a design with a weight (text weighs by area), heaviest first
+// distinct colors of a design with a weight (text weighs by area), heaviest first
 function colourUsage(p) {
   const m = new Map(), add = (c, w) => { const x = hexOf(c); if (x) m.set(x, (m.get(x) || 0) + w); };
   const paint = (c, w) => { if (typeof c === 'string') add(c, w); else if (c && c.stops) c.stops.forEach(s => add(s[1], w / c.stops.length)); };
@@ -63,7 +63,7 @@ function colourUsage(p) {
   });
   return [...m.entries()].sort((a, b) => b[1] - a[1]).map(([hex, w]) => ({ hex, w }));
 }
-// Map the colours of a logo onto a palette by role: ink -> fg, strongest accent -> accent, lights -> soft, mids -> muted.
+// Map the colors of a logo onto a palette by role: ink -> fg, strongest accent -> accent, lights -> soft, mids -> muted.
 function applyPalette(p, pal) {
   const bgNow = typeof p.bg === 'string' ? hexOf(p.bg) : null, use = colourUsage(p).filter(c => c.hex !== bgNow);
   const textInk = (() => { const t = new Map(); walk(p.els, e => { if (e.type === 'text' && typeof e.fill === 'string') { const x = hexOf(e.fill); if (x) t.set(x, (t.get(x) || 0) + e.w * e.size); } }); return [...t.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0])[0]; })();
@@ -77,7 +77,7 @@ function applyPalette(p, pal) {
     map.set(c.hex, Math.abs(l - bgLum) < Math.abs(l - inkL) * .55 ? (pal.soft || mixHex(pal.bg, pal.fg, .1)) : satOf(c.hex) > .22 ? pal.accent : pal.muted);
   }
   recolourProject(p, hx => map.get(hx) || null);
-  p.bg = lumOf(pal.fg) > .45 ? pal.bg : null;   // the same rule the templates use: dark palettes get a colour plate
+  p.bg = lumOf(pal.fg) > .45 ? pal.bg : null;   // the same rule the templates use: dark palettes get a color plate
   return p;
 }
 function applyPairing(p, pr) {
@@ -95,7 +95,7 @@ function applyPairing(p, pr) {
 
 // ---------------------------------------------------------------------------------------------------- start: the hero
 // One huge headline, one huge name field with the gold "Create my logo" button, and the live gallery right below it.
-// Secondary controls (tagline, industry, colours) sit in a quiet "Refine" row. The screen takes its natural height, so only the page scrolls.
+// Secondary controls (tagline, industry, colors) sit in a quiet "Refine" row. The screen takes its natural height, so only the page scrolls.
 function startScreen(el, api) {
   const st = { name: memory.name, tagline: memory.tagline, industry: memory.industry, paletteId: memory.paletteId, filter: '', seed: 0, limit: 24 };
   let gen = 0, io = null, list = [], queue = Promise.resolve();
@@ -105,7 +105,7 @@ function startScreen(el, api) {
   const nameIn = h('input', { class: 'lx-name', id: uid + 'n', type: 'text', maxlength: '40', autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'go', placeholder: 'Your business name', value: st.name, 'aria-describedby': uid + 'hint' });
   const tagIn = h('input', { class: 'lx-in', id: uid + 't', type: 'text', maxlength: '60', autocomplete: 'off', placeholder: 'For example: ' + SAMPLE.tagline, value: st.tagline });
   const indSel = h('select', { class: 'lx-in', id: uid + 'i' }, h('option', { value: '' }, 'General business'), INDUSTRIES.map(i => h('option', { value: i.id, selected: i.id === st.industry }, i.label)));
-  const palRow = h('div', { class: 'st-w-pals lx-pals', role: 'group', 'aria-label': 'Logo colours' });
+  const palRow = h('div', { class: 'st-w-pals lx-pals', role: 'group', 'aria-label': 'Logo colors' });
   const grid = h('ul', { class: 'lx-grid' });
   const more = h('button', { type: 'button', class: 'lx-ghost lx-more' }, 'Show more ideas');
   const count = h('p', { class: 'lx-count', role: 'status', 'aria-live': 'polite' });
@@ -135,7 +135,7 @@ function startScreen(el, api) {
     const ind = industryOf(st.industry || 'consulting');
     const ids = [...new Set([...ind.palettes, 'ivory-noir', 'midnight-gold', 'navy-mono', 'forest-gold', 'rosewater', 'emerald'])].filter(id => PALETTES[id]).slice(0, 9);
     const one = (id, label, bar) => {
-      const b = h('button', { type: 'button', class: 'st-w-pal', 'aria-pressed': String(st.paletteId === id), 'aria-label': 'Colours: ' + label }, bar, h('span', {}, label));
+      const b = h('button', { type: 'button', class: 'st-w-pal', 'aria-pressed': String(st.paletteId === id), 'aria-label': 'Colors: ' + label }, bar, h('span', {}, label));
       b.addEventListener('click', () => { st.paletteId = id; memory.paletteId = id; drawPalettes(); regen(); }); return b;
     };
     palRow.replaceChildren(one('', 'Auto', h('span', { class: 'st-w-bar st-w-auto', 'aria-hidden': 'true' }, ic('sparkle'))), ...ids.map(id => one(id, PALETTES[id].name, h('span', { class: 'st-w-bar', 'aria-hidden': 'true' }, [PALETTES[id].colors.bg, PALETTES[id].colors.fg, PALETTES[id].colors.accent].map(c => h('i', { style: `background:${c}` }))))));
@@ -215,8 +215,8 @@ function startScreen(el, api) {
   const refineBody = h('div', { class: 'lx-refine-b', id: uid + 'r', hidden: true },
     h('div', { class: 'lx-f' }, h('label', { class: 'lx-lab', for: uid + 't' }, 'Tagline (optional)'), tagIn),
     h('div', { class: 'lx-f' }, h('label', { class: 'lx-lab', for: uid + 'i' }, 'Industry'), indSel),
-    h('div', { class: 'lx-f lx-f-wide' }, h('span', { class: 'lx-lab' }, 'Colours (optional)'), palRow));
-  const refineBtn = h('button', { type: 'button', class: 'lx-refine-t', 'aria-expanded': 'false', 'aria-controls': uid + 'r' }, 'Refine tagline, industry and colours', ic('chevD'));
+    h('div', { class: 'lx-f lx-f-wide' }, h('span', { class: 'lx-lab' }, 'Colors (optional)'), palRow));
+  const refineBtn = h('button', { type: 'button', class: 'lx-refine-t', 'aria-expanded': 'false', 'aria-controls': uid + 'r' }, 'Refine tagline, industry and colors', ic('chevD'));
   refineBtn.addEventListener('click', () => { const on = refineBtn.getAttribute('aria-expanded') !== 'true'; refineBtn.setAttribute('aria-expanded', String(on)); refineBody.hidden = !on; });
   const quiet = h('div', { class: 'lx-quiet' },
     (() => { const b = h('button', { type: 'button', class: 'lx-link' }, 'Start from a blank canvas'); b.addEventListener('click', () => blank(false)); return b; })(),
@@ -250,21 +250,21 @@ function brandTab(panel, api) {
   const sec = (title, ...kids) => h('section', { class: 'st-sec' }, h('h3', { class: 'st-sec-h' }, title), ...kids);
   const guard = fn => { try { fn(); } catch (e) { console.error(e); api.toast('That change could not be applied.', { kind: 'err' }); } };
 
-  // ---- logo colours (edit every use of one colour at once) ----
+  // ---- logo colors (edit every use of one color at once) ----
   const colRow = h('div', { class: 'st-w-cols' });
   function paintCols() {
     const p = P(), use = colourUsage(p); const items = [];
     if (typeof p.bg === 'string') items.push({ hex: hexOf(p.bg), label: 'Background' });
-    use.slice(0, 6).forEach(c => items.push({ hex: c.hex, label: 'Colour' }));
+    use.slice(0, 6).forEach(c => items.push({ hex: c.hex, label: 'Color' }));
     colRow.replaceChildren(...(items.length ? items.map((c, i) => {
-      const b = h('button', { type: 'button', class: 'st-w-col', 'aria-label': `${c.label} ${c.hex.toUpperCase()}. Change this colour everywhere in the logo.`, title: c.hex.toUpperCase() }, h('i', { style: `background:${c.hex}` }), h('span', {}, c.hex.toUpperCase()));
+      const b = h('button', { type: 'button', class: 'st-w-col', 'aria-label': `${c.label} ${c.hex.toUpperCase()}. Change this color everywhere in the logo.`, title: c.hex.toUpperCase() }, h('i', { style: `background:${c.hex}` }), h('span', {}, c.hex.toUpperCase()));
       b.addEventListener('click', () => {
         let cur = c.hex;
         const apply = v => { const to = hexOf(v); if (!to) return; const from = cur; cur = to; api.store.live(pr => { recolourProject(pr, hx => (hx === from ? to : null)); }); };
-        api.pickColor(b, { value: c.hex, label: 'Logo colour', onLive: apply, onCommit: v => { apply(v); api.store.commit(); paintCols(); } });
+        api.pickColor(b, { value: c.hex, label: 'Logo color', onLive: apply, onCommit: v => { apply(v); api.store.commit(); paintCols(); } });
       });
       return b;
-    }) : [h('p', { class: 'st-hint' }, 'Add something to the logo to see its colours here.')]));
+    }) : [h('p', { class: 'st-hint' }, 'Add something to the logo to see its colors here.')]));
   }
   // ---- palettes ----
   let pcat = 'all'; const palChips = h('div', { class: 'st-chips st-w-chiprow', role: 'group', 'aria-label': 'Palette styles' }), palGrid = h('div', { class: 'st-w-palgrid' });
@@ -272,9 +272,9 @@ function brandTab(panel, api) {
     const cur = (brandOf().paletteId) || '';
     palChips.replaceChildren(...[['all', 'All'], ...Object.entries(PALETTE_CATS)].map(([id, l]) => { const b = h('button', { type: 'button', class: 'st-chip', 'aria-pressed': String(id === pcat) }, l); b.addEventListener('click', () => { pcat = id; paintPals(); }); return b; }));
     palGrid.replaceChildren(...Object.values(PALETTES).filter(p => pcat === 'all' || p.cat === pcat).map(p => {
-      const b = h('button', { type: 'button', class: 'st-w-palc', 'aria-pressed': String(cur === p.id), 'aria-label': `Apply the ${p.name} colours` },
+      const b = h('button', { type: 'button', class: 'st-w-palc', 'aria-pressed': String(cur === p.id), 'aria-label': `Apply the ${p.name} colors` },
         h('span', { class: 'st-w-bar st-w-bar-l', 'aria-hidden': 'true' }, [p.colors.bg, p.colors.fg, p.colors.accent, p.colors.muted, p.colors.soft].map(c => h('i', { style: `background:${c}` }))), h('span', { class: 'st-w-pn' }, p.name));
-      b.addEventListener('click', () => guard(() => { api.update(pr => { applyPalette(pr, p.colors); pr.meta = { ...(pr.meta || {}), brand: { ...brandOf(), palette: { ...p.colors }, paletteId: p.id, lockPalette: true } }; }); paintPals(); paintCols(); api.toast(`${p.name} colours applied`); }));
+      b.addEventListener('click', () => guard(() => { api.update(pr => { applyPalette(pr, p.colors); pr.meta = { ...(pr.meta || {}), brand: { ...brandOf(), palette: { ...p.colors }, paletteId: p.id, lockPalette: true } }; }); paintPals(); paintCols(); api.toast(`${p.name} colors applied`); }));
       return b;
     }));
   }
@@ -314,12 +314,12 @@ function brandTab(panel, api) {
     iconGrid.replaceChildren(...ids.map(k => { const b = h('button', { type: 'button', class: 'st-w-ib', 'aria-label': 'Use icon ' + k.replace(/-/g, ' '), title: k.replace(/-/g, ' ') }, iconSvgEl(k)); b.addEventListener('click', () => guard(() => swapIcon(k))); return b; }));
   }
   iconSearch.addEventListener('input', debounce(paintIcons, 140));
-  // ---- colour variants ----
+  // ---- color variants ----
   const variants = h('div', { class: 'st-w-vars' }), varNote = h('p', { class: 'st-hint' }, 'How your logo looks in each version of the logo kit, on a light and a dark backdrop.');
   let vgen = 0;
   const paintVariants = async () => {
-    const my = ++vgen; let kit; try { kit = await kitModule(); } catch (e) { variants.replaceChildren(h('p', { class: 'st-hint' }, 'Colour versions will appear here when you open the preview.')); return; }
-    const p = P(), plate = !!p.bg, modes = [['full', 'Full colour'], ['black', 'Black'], ['white', 'White'], ['reversed', 'Reversed (white on colour)']];
+    const my = ++vgen; let kit; try { kit = await kitModule(); } catch (e) { variants.replaceChildren(h('p', { class: 'st-hint' }, 'Color versions will appear here when you open the preview.')); return; }
+    const p = P(), plate = !!p.bg, modes = [['full', 'Full color'], ['black', 'Black'], ['white', 'White'], ['reversed', 'Reversed (white on color)']];
     let box = { x: 0, y: 0, w: p.page.w, h: p.page.h };
     if (!plate) { try { const ink = await inkBox(p); if (ink) { const pad = Math.max(ink.w, ink.h) * .08, s2 = Math.max(ink.w, ink.h) + 2 * pad; box = { x: ink.x + ink.w / 2 - s2 / 2, y: ink.y + ink.h / 2 - s2 / 2, w: s2, h: s2 }; } } catch (e) { /* use the whole canvas */ } }
     const tiles = [];
@@ -334,11 +334,11 @@ function brandTab(panel, api) {
   };
   const repaintVariants = debounce(() => { if (!panel.closest('[hidden]')) paintVariants(); }, 500);
   const brandSecs = [
-    sec('Logo colours', h('p', { class: 'st-hint' }, 'Tap a colour to change it everywhere it is used in the logo.'), colRow),
-    sec('Colour palettes', h('p', { class: 'st-hint' }, 'Recolours the whole logo with one palette. Every change can be undone.'), palChips, palGrid),
+    sec('Logo colors', h('p', { class: 'st-hint' }, 'Tap a color to change it everywhere it is used in the logo.'), colRow),
+    sec('Color palettes', h('p', { class: 'st-hint' }, 'Recolors the whole logo with one palette. Every change can be undone.'), palChips, palGrid),
     sec('Font pairings', h('p', { class: 'st-hint' }, 'Re-fonts the logo with a matched heading and body font.'), fChips, fGrid),
     sec('Icon', iconSearch, iconHint, iconGrid),
-    sec('Colour versions', varNote, variants),
+    sec('Color versions', varNote, variants),
   ];
   panel.append(...brandSecs);
   paintCols(); paintPals(); paintPairs(); paintIcons(); paintVariants();
@@ -461,17 +461,17 @@ function logoMockups() {
 // ---------------------------------------------------------------------------------------------------- products + export
 const KIT_INCLUDES = [
   'Your logo as transparent PNG, PNG on white, SVG and PDF',
-  'Four colour versions: full colour, black, white and reversed',
+  'Four color versions: full color, black, white and reversed',
   'Icon-only mark when your design has one',
   'Favicon set (16 to 512 px, .ico and Apple touch icon)',
   'Social profile picture (square and circle-safe) and 4 cover banners (Facebook, LinkedIn, YouTube, X)',
   'Business card front and back and a letterhead, as print PDFs',
-  'A one-page brand guide with colours (HEX, RGB, CMYK), fonts, clear space and minimum size',
+  'A one-page brand guide with colors (HEX, RGB, CMYK), fonts, clear space and minimum size',
   'README and a plain-English licence note',
 ];
 const PRODUCTS = [
   { sku: 'export', price: 0.99, title: 'Download this logo', blurb: 'PNG, SVG and PDF files', formats: ['PNG', 'SVG', 'PDF'],
-    includes: ['Transparent PNG, high resolution', 'PNG on white (or with your own background colour)', 'SVG vector with text turned into outlines', 'PDF, sharp at any size'] },
+    includes: ['Transparent PNG, high resolution', 'PNG on white (or with your own background color)', 'SVG vector with text turned into outlines', 'PDF, sharp at any size'] },
   { sku: 'logokit', price: 3.99, title: 'Logo Kit', blurb: 'The full brand package', includes: KIT_INCLUDES },
 ];
 

@@ -1,5 +1,5 @@
 // Design Studio editor: one-click style presets (metals, depth, outline, glow) for text, shapes and icons, plus the metallic gradient list
-// used by the colour picker. Everything here only writes fields the model already has (fill, stroke, shadow, bg), so exports are identical to the canvas.
+// used by the color picker. Everything here only writes fields the model already has (fill, stroke, shadow, bg), so exports are identical to the canvas.
 import { h } from './editor-util.js';
 import { deepClone, lum, paintBase, paintCss, mixHex, parseColor, stopsOf, isGrad, toHex } from './editor-util.js';
 
@@ -27,14 +27,14 @@ const strokeOf = (el, color, w, extra = {}) => ({ color, w, ...(el.type === 'sha
 const isLine = el => el.type === 'shape' && el.kind === 'line';
 const lucideIcon = el => el.type === 'icon' && !String(el.icon).startsWith('solid:');
 
-// Clears the decoration a preset is about to replace. The fill (colour) is kept unless the preset sets it.
+// Clears the decoration a preset is about to replace. The fill (color) is kept unless the preset sets it.
 function clearLook(el) {
   el.shadow = null;
   if (el.type === 'text') { el.stroke = null; el.bg = null; }
   else if (el.type === 'shape' && !isLine(el)) el.stroke = null;
 }
-// set the colour of an element in the way its type draws it
-// (line icons are drawn with a stroke colour only, so a gradient paint falls back to `mid`)
+// set the color of an element in the way its type draws it
+// (line icons are drawn with a stroke color only, so a gradient paint falls back to `mid`)
 function setColor(el, paint, mid) {
   if (el.type === 'icon' && lucideIcon(el)) { el.stroke = { w: 2, cap: 'round', join: 'round', ...(el.stroke || {}), color: isGrad(paint) ? (mid || paintBase(paint)) : paint }; }
   else if (isLine(el)) el.stroke = strokeOf(el, isGrad(paint) ? paintBase(paint) : paint, el.stroke ? el.stroke.w : 4);

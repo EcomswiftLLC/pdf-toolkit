@@ -1,0 +1,54 @@
+{
+ "slug": "blur-image",
+ "name": "Blur Image",
+ "blurb": "Blur a whole photo or its background, or cover parts of it with blur or large pixels.",
+ "keywords": "blur image blur image online blur photo blur background blur part of a picture blur face in photo pixelate image pixelate face blur license plate censor photo",
+ "seoTitle": "Blur Image Online: Faces, Backgrounds and Details",
+ "metaDescription": "Blur image areas in your browser. Cover faces or plates with blur or pixels, soften a background around a sharp oval, and save a full-size JPG or PNG.",
+ "h1": "Blur Image",
+ "intro": "Blur a whole photo, cover chosen areas with blur or large pixels, or keep one oval sharp and soften everything around it. For private details, use strong settings and large areas, then check the saved file, because a light blur can sometimes be guessed or partly reversed.",
+ "steps": [
+  "Add a JPG, PNG or WebP photo of up to 25 MB, or use a link to a picture.",
+  "Choose Whole photo, Blur areas, Pixelate areas or Keep oval sharp, then drag on the photo and set the strength.",
+  "Download a JPG or PNG, open it at full size and check that nothing private can still be read."
+ ],
+ "faq": [
+  [
+   "Is it free to blur an image here?",
+   "Yes. All four modes and the download are free, with no sign-in and no watermark."
+  ],
+  [
+   "How do you blur only part of a picture?",
+   "Choose Blur areas and drag a box over each part you want to cover. You can add several boxes, drag them to move them, and pull a corner to resize them."
+  ],
+  [
+   "Can a blurred image be reversed?",
+   "Sometimes, in part. A light blur leaves clues, and short text such as a number can be guessed from its shape. Use a high strength and an area larger than the detail, and check the result at full size."
+  ],
+  [
+   "Is blurring safe for passwords and account numbers?",
+   "Do not rely on a light blur for them. Use the strongest settings with a large area, and leave the information out of the picture whenever you can."
+  ],
+  [
+   "What is the difference between blur and pixelate?",
+   "Blur smooths the area, while pixelate replaces it with flat blocks. Block size sets how much is lost. Small blocks can leave a face or number recognizable, so raise the size until the detail is gone."
+  ],
+  [
+   "How do you blur the background of a photo?",
+   "Choose Keep oval sharp and drag an oval around the subject. Everything outside it is blurred, and the edge fades softly. The oval does not follow the outline of a person."
+  ],
+  [
+   "Does it find faces automatically?",
+   "No. You mark each area yourself, so look over the whole photo, including people in the background and reflections."
+  ],
+  [
+   "Is the photo uploaded?",
+   "No. A photo from your device is edited in your browser. If you choose Use a link, your browser fetches the picture from that address."
+  ]
+ ],
+ "related": [
+  "add-text-to-photo",
+  "photo-filters",
+  "social-media-image-resizer"
+ ]
+}

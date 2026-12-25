@@ -1,0 +1,54 @@
+{
+ "slug": "text-summarizer",
+ "name": "Text Summarizer",
+ "blurb": "Cut a long text down to its main sentences, key points and key terms.",
+ "keywords": "text summarizer summarize article key points TLDR summary generator summarize text online summarize report extract main sentences key terms",
+ "seoTitle": "Text Summarizer: Get the Key Points of an Article",
+ "metaDescription": "Text summarizer that picks the main sentences from an article or report. Set the length, choose a focus and copy the key points. Free, with no account.",
+ "h1": "Text Summarizer",
+ "intro": "This text summarizer picks the sentences that carry an article, report or set of notes and shows them word for word. They are also marked in your text, so you can check each one in its original place.",
+ "steps": [
+  "Paste your text or open a .txt, .md or .docx file.",
+  "Set the length by number of sentences or by percent. Add focus words if one subject matters more to you.",
+  "Select a sentence to see it in the text or leave it out. Then copy the summary, as a paragraph or bullets, or download it."
+ ],
+ "faq": [
+  [
+   "Is the text summarizer free?",
+   "Yes. The summary, key points, key terms and downloads are free, with no account."
+  ],
+  [
+   "Does it write the summary in new words?",
+   "No. It selects sentences from your text and leaves their wording alone. That avoids invented claims, but a sentence can still mislead when the one before or after it is missing."
+  ],
+  [
+   "How does it choose the sentences?",
+   "Each sentence gets a score for how much it shares with other sentences, where it stands in the text and whether it holds your focus words. Sentences that largely repeat a chosen one are less likely to be picked."
+  ],
+  [
+   "How long can the summary be?",
+   "Choose 1 to 20 sentences, or 5 to 60 percent of the text. In longer texts the sentence slider goes up to 40."
+  ],
+  [
+   "Can I use it as a TLDR generator?",
+   "Yes. Set the length to one or two sentences. Read the result against the text first, because a very short selection can leave out the conclusion or an important condition."
+  ],
+  [
+   "Which texts work well?",
+   "News, reports, essays and articles in English. Stories, dialogue and lists work less well, because their meaning is not carried by a few central sentences."
+  ],
+  [
+   "Does it use AI?",
+   "The main summary does not. In some desktop browsers that have their own on-device model, an optional button can write a summary in new words. The browser may need to download that model first. Check that version closely, because AI can change meaning."
+  ],
+  [
+   "Is my text uploaded?",
+   "No. The text is processed in your browser. A copy stays in this browser until you press Clear, so clear it when you finish on a shared computer."
+  ]
+ ],
+ "related": [
+  "paraphrasing-tool",
+  "article-writer",
+  "word-counter"
+ ]
+}

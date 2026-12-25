@@ -1,5 +1,5 @@
 // Design Studio: luxury logo templates, part B (botanical and winged marks, rosette and star, diamonds, rules and corners, arc and summit emblems, frames).
-// Same rules as part A: plate colour background, foil gradients from the palette accent, original artwork only.
+// Same rules as part A: plate color background, foil gradients from the palette accent, original artwork only.
 import {
   lux, T, B, col, row, R, S, X, put, newEl, pathEl, inkEl, ringEl, frameEl, lineEl, arcPts, pol, chamferPts, polysOf, mix,
 } from './templates-logo-luxury-kit.js';

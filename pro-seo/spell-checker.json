@@ -1,0 +1,54 @@
+{
+ "slug": "spell-checker",
+ "name": "Spell Checker and Grammar Fixer",
+ "blurb": "Find spelling and grammar mistakes and fix them with one click, in US or UK English.",
+ "keywords": "spell checker grammar fixer spelling and grammar check correct my sentence punctuation checker proofread text online spell check US English UK English",
+ "seoTitle": "Spell Checker and Grammar Fixer for US and UK English",
+ "metaDescription": "Spell checker and grammar fixer for US and UK English. Paste your text, see the reason for each mark and fix mistakes with one click. No account needed.",
+ "h1": "Spell Checker and Grammar Fixer",
+ "intro": "This spell checker marks spelling, grammar, punctuation and style issues as you write. Each one comes with a short reason, and most have a suggested fix. You decide what changes, and names or special terms can go into your own dictionary.",
+ "steps": [
+  "Type or paste your text, or open a .txt, .md or .docx file. Choose US or UK English.",
+  "Use Auto-fix for mistakes with one clear answer, then go through the rest. Pick a fix, ignore the mark or add the word to your dictionary.",
+  "Read the text once more yourself, then copy it or download it as .txt or .docx."
+ ],
+ "faq": [
+  [
+   "Is the spell checker free?",
+   "Yes. Checking, fixing, copying and downloading are all free, and there is no account to create."
+  ],
+  [
+   "Does it check grammar as well as spelling?",
+   "Yes. It looks for mix-ups such as its and it’s or then and than, verbs that do not match their subject, a or an, repeated words, missing apostrophes, extra spaces, wordy phrases and sentences over 40 words."
+  ],
+  [
+   "Will it find every mistake?",
+   "No. The grammar rules stay quiet unless they are fairly sure. A real word in the wrong place, such as “from” for “form”, can go unmarked, and so can a misspelled name. Read important text yourself as well."
+  ],
+  [
+   "What does Auto-fix change?",
+   "Mistakes the tool treats as having one clear answer, such as “recieved” or “should of”. Other marks wait for you. Undo brings the old text back."
+  ],
+  [
+   "Can I switch between US and UK English?",
+   "Yes. With US selected, “colour” is marked, and with UK selected, “color” is. Other languages are not checked."
+  ],
+  [
+   "How do I stop it from marking a name or product term?",
+   "Choose Add to dictionary on the mark, or type the word under My dictionary. The list is stored in this browser and also applies to the next text you check here."
+  ],
+  [
+   "Does it use AI?",
+   "The checker itself uses a word list and written rules, not AI. In some desktop browsers that have their own on-device model, an optional button can correct the whole text. The browser may need to download that model first, and AI can change meaning, so compare the result."
+  ],
+  [
+   "Is my text uploaded?",
+   "No. The text is processed in your browser. A copy stays in this browser until you press Clear, so clear it when you finish on a shared computer."
+  ]
+ ],
+ "related": [
+  "paraphrasing-tool",
+  "readability-checker",
+  "word-counter"
+ ]
+}

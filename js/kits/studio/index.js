@@ -10,8 +10,10 @@ import { logoTool } from './logo.js';
 import { flyerTool } from './flyer.js';
 import { posterTool } from './poster.js';
 import { stickerTool } from './sticker.js';
+import { postTool, storyTool, bannerTool } from './social.js';
+import { menuTool } from './menu.js';
 
-const TOOLS = { 'free-logo-maker': logoTool, 'free-flyer-maker': flyerTool, 'free-poster-maker': posterTool };
+const TOOLS = { 'free-logo-maker': logoTool, 'free-flyer-maker': flyerTool, 'free-poster-maker': posterTool, 'instagram-post-maker': postTool, 'instagram-story-maker': storyTool, 'social-media-banner-maker': bannerTool, 'menu-maker': menuTool };
 
 // The editor creates its own `.studio` root inside the container (adding the class to the container too would draw the frame twice),
 // so the container gets `studio-host` and the page shell's `.root` gets `studio-root`, like `shopify-tool` / `sh-root` for the other kits.

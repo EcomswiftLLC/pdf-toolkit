@@ -1,0 +1,54 @@
+{
+ "slug": "email-writer",
+ "name": "Email Writer",
+ "blurb": "Write clear business emails for refunds, quotes, reminders, replies and more.",
+ "keywords": "email writer business email generator customer service email templates refund email invoice reminder email follow up email quote email apology email to customer supplier email",
+ "seoTitle": "Email Writer: Business and Customer Service Emails",
+ "metaDescription": "Email writer for business and customer service messages. Pick one of 38 situations, add your facts, choose a tone and copy the finished email.",
+ "h1": "Email Writer",
+ "intro": "Pick a situation, such as a refund, an overdue invoice or a quote, and fill in the facts. You get an email with subject line options in a warm, neutral or formal tone, ready to edit, copy or open in your email app.",
+ "steps": [
+  "Search or browse 38 situations, from order delays and invoice reminders to meetings and job applications.",
+  "Fill in the facts, add your name and choose a tone and length. Missing facts show as highlighted questions.",
+  "Pick a subject line, edit by hand if you like, then copy the email or open it in your email app."
+ ],
+ "faq": [
+  [
+   "Is the email writer free?",
+   "Yes. All 38 situations, the tones and the download are free, and you do not need an account."
+  ],
+  [
+   "What kinds of emails can it write?",
+   "Customer service and order messages, invoices and payment reminders, quotes and follow-ups, meetings, job and work emails, and messages to suppliers."
+  ],
+  [
+   "Does it send the email?",
+   "No. Copy the text, or choose Open in my email app to start a message with the subject and text filled in. If the email is too long for that kind of link, only the subject is filled in and you paste the text."
+  ],
+  [
+   "What happens if I leave a fact out?",
+   "A required fact becomes a highlighted question in the email. Select it to jump to the right field. Lines that depend on an optional fact are left out."
+  ],
+  [
+   "Can I change the wording?",
+   "Yes. Choose Edit by hand to change the subject and the text. After that, the facts form no longer updates the email until you go back to the form version."
+  ],
+  [
+   "Can it help with a refund request I have to decline?",
+   "Yes. Choose Refund declined, then add the reason and what you can offer instead. Check the consumer rules that apply to you first, because the tool does not know them."
+  ],
+  [
+   "Does it use AI?",
+   "The emails come from written templates and rules, not AI. In browsers with their own on-device model, an optional button can smooth the wording. Check names, dates and amounts afterward."
+  ],
+  [
+   "Are my emails private?",
+   "Your text is saved in this browser and is not uploaded. Other people who use the same browser profile could see it, so keep that in mind on a shared computer."
+  ]
+ ],
+ "related": [
+  "spell-checker",
+  "paraphrasing-tool",
+  "headline-generator"
+ ]
+}

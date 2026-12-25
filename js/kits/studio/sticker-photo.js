@@ -103,9 +103,9 @@ async function pipeline(orig, sk, k, page, o = {}) {
   if (sk.cut.on) {
     const pt = sk.cut.mode === 'pick' && sk.cut.pt ? { x: sk.cut.pt[0], y: sk.cut.pt[1], fraction: true } : undefined;
     c = await fx.removeBackground(c, { tolerance: sk.cut.tol, feather: sk.cut.feather, mode: pt ? 'pick' : 'corners', point: pt, maxSide: WORK });
-    if (c.removed !== undefined && c.removed < c.width * c.height * 0.003) throw new PhotoError('We could not find a background to remove. Try Pick a colour and click the background, or raise the tolerance.');
+    if (c.removed !== undefined && c.removed < c.width * c.height * 0.003) throw new PhotoError('We could not find a background to remove. Try Pick a color and click the background, or raise the tolerance.');
     const t = fx.trimTransparent(c, { padding: 2 });
-    if (!t.trim || !t.trim.w) throw new PhotoError('Nothing was left after removing the background. Lower the tolerance, or use Pick a colour and click only the background.');
+    if (!t.trim || !t.trim.w) throw new PhotoError('Nothing was left after removing the background. Lower the tolerance, or use Pick a color and click only the background.');
     c = t;
   }
   if (sk.shape !== 'none') {

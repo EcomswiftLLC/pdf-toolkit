@@ -1,4 +1,4 @@
-// Design Studio editor: pick a colour from the design itself. The page is rendered once (the same renderer the exports use, selection handles
+// Design Studio editor: pick a color from the design itself. The page is rendered once (the same renderer the exports use, selection handles
 // and rulers left out), then the pointer samples that picture. Works in every browser; the screen eyedropper only exists in Chromium.
 import { renderSVG } from './render.js';
 import { h, toHex } from './editor-util.js';
@@ -15,7 +15,7 @@ export function createPicker({ root, canvas, store, overlays }) {
       const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, c.width, c.height); return { c, x };
     } finally { URL.revokeObjectURL(url); }
   }
-  // done(hex) runs once with the clicked colour. Escape or a click outside the page cancels.
+  // done(hex) runs once with the clicked color. Escape or a click outside the page cancels.
   return async function pickFromDesign(done) {
     if (active) active.stop();
     let s; try { s = await sample(); } catch (e) { overlays.toast('The design could not be read. Try again in a moment.', { kind: 'err' }); return; }

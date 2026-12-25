@@ -1,0 +1,54 @@
+{
+ "slug": "photo-filters",
+ "name": "Photo Filters and Editor",
+ "blurb": "Adjust light and color and apply film-style filters to your photos in the browser.",
+ "keywords": "photo filters photo filters online photo editor online brightness contrast saturation vintage filter black and white photo sepia photo effects film grain vignette warm filter cool filter",
+ "seoTitle": "Photo Filters Online: Vintage, Film, Black and White",
+ "metaDescription": "Photo filters and simple editing in your browser. Try 11 looks on your own picture, adjust light, color and grain, then save a full-size JPG or PNG.",
+ "h1": "Photo Filters and Editor",
+ "intro": "Preview 11 ready-made looks on your own photo, then fine-tune the light, color and detail with sliders. You can compare with the original at any time and save the result at full size, with no sign-in and no watermark.",
+ "steps": [
+  "Add a JPG, PNG or WebP photo of up to 25 MB, or use a link to a picture.",
+  "Pick a look from the thumbnails, then adjust the Light, Color and Detail sliders. Select Show original to compare.",
+  "Choose JPG or PNG and download the photo at its original size."
+ ],
+ "faq": [
+  [
+   "Are the photo filters free?",
+   "Yes. Every look, every slider and the download are free. There is no account and no watermark."
+  ],
+  [
+   "Which filters are included?",
+   "Noir, Sepia, Vintage, Fade, Warm, Cool, Punch, Matte, Film, Crisp and Cinematic. Each thumbnail shows the look on your own photo."
+  ],
+  [
+   "How do you make a photo black and white?",
+   "Choose Noir for a high-contrast version with darker corners. For a plainer result, start from Original and move the Black and white slider to 100%."
+  ],
+  [
+   "Can you make a filter weaker?",
+   "There is no single strength slider. Choose the look, then move the sliders that feel too strong, such as Contrast or Fade, back toward zero. The gray and brown tones have their own sliders, named Black and white and Sepia."
+  ],
+  [
+   "Why did the slider changes disappear after choosing a look?",
+   "A look replaces the current slider settings. Choose the look first and fine-tune it afterward. Rotation and flips are kept."
+  ],
+  [
+   "Can several photos get the same look?",
+   "Yes, one after another. Your settings stay in place when you choose Use another photo, so the next picture opens with the same edits. Use Reset edits to start fresh."
+  ],
+  [
+   "Does the photo lose resolution?",
+   "The saved photo has the same width and height as your original. Choose PNG for a lossless file or JPG for a smaller one."
+  ],
+  [
+   "Are photos uploaded?",
+   "No. A photo from your device is edited in your browser. If you choose Use a link, your browser fetches the picture from that address."
+  ]
+ ],
+ "related": [
+  "photo-border-maker",
+  "photo-to-sketch",
+  "collage-maker"
+ ]
+}

@@ -147,7 +147,7 @@ async function buildSticker(api, ctx, photo, startEl, showErr, close, onFail, o 
   const sk = await ctx.engine.apply(el.id, s => { s.cut.on = !o.noCut; s.out.on = true; s.out.width = 14; }, { fit: true, label: o.noCut ? 'Drawing the outline...' : 'Removing the background and drawing the outline...' });
   api.select([el.id]);
   if (!sk) { // the engine already told the user why; the photo is on the page, uncut
-    onFail(); startEl.hidden = false; showErr('We could not cut this photo out automatically. You can open the editor and use Pick a colour, or make the sticker without removing the background.');
+    onFail(); startEl.hidden = false; showErr('We could not cut this photo out automatically. You can open the editor and use Pick a color, or make the sticker without removing the background.');
     return;
   }
   close(); api.openPanel('diecut'); api.fit();

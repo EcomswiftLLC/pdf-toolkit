@@ -2,7 +2,7 @@
 // and generateSuggestions which fills the gallery of live-rendered logos for the user's name).
 //   brand = { name, tagline, initials, industry, palette:{bg,fg,accent,muted,soft}, paletteId, fonts:{head,body}, pairingId,
 //             iconHint, lockPalette, lockFonts }
-// lockPalette / lockFonts tell the templates to use the brand's colours / fonts instead of each template's own look.
+// lockPalette / lockFonts tell the templates to use the brand's colors / fonts instead of each template's own look.
 import { PALETTES } from './data/palettes.js';
 import { PAIRINGS } from './data/pairings.js';
 import { LOGO_TEMPLATES, suggestIcons } from './templates-logo.js';
@@ -107,9 +107,9 @@ export function generateSuggestions(brand, n = 24, opts = {}) {
   picked.forEach((t, i) => {
     const luxury = t.cat === 'luxury', minimal = t.cat === 'minimalist';
     const variant = { name, tagline: cleanText(b0.tagline, 70), initials: b0.initials || initialsOf(name), industry: ind.id, iconHint: icons[i % icons.length] };
-    if (b0.lockPalette && b0.palette) { variant.palette = { ...b0.palette }; variant.paletteId = b0.paletteId; variant.lockPalette = true; }   // the user already picked colours: keep them
+    if (b0.lockPalette && b0.palette) { variant.palette = { ...b0.palette }; variant.paletteId = b0.paletteId; variant.lockPalette = true; }   // the user already picked colors: keep them
     else if (luxury) {
-      // luxury designs keep their own foil palette (a different one on every "new ideas" press); industry colours do not apply
+      // luxury designs keep their own foil palette (a different one on every "new ideas" press); industry colors do not apply
       const pid = seed ? LUX_PALETTES[(li + seed * 3 + (hash(name) % 7)) % LUX_PALETTES.length] : t.look.palette;
       variant.palette = { ...PALETTES[pid].colors }; variant.paletteId = pid; variant.lockPalette = true;
     } else {

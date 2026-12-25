@@ -62,10 +62,10 @@ export function memeTextPanel(api) {
     const size = slider({ label: 'Text size', min: 12, max: 320, step: 1, value: 72, fmt: v => String(Math.round(v)), onInput: v => upd(e => { const k = v / e.size; e.size = v; if (e.stroke) e.stroke.w = r1(e.stroke.w * k); if (e.bg) { e.bg.padX *= k; e.bg.padY *= k; e.bg.radius *= k; } if (e.shadow) { e.shadow.x *= k; e.shadow.y *= k; e.shadow.blur *= k; } if (!e.autoH) e.h = Math.max(e.h, v * 1.4); }, true) });
     const stroke = slider({ label: 'Outline thickness', min: 0, max: 40, step: 0.5, value: 6, fmt: v => String(Math.round(v * 10) / 10), onInput: v => upd(e => { e.stroke = v > 0 ? { color: (e.stroke && e.stroke.color) || '#000000', w: v } : null; }, true) });
     const shadowS = slider({ label: 'Shadow softness', min: 0, max: 40, step: 1, value: 0, fmt: v => v ? String(Math.round(v)) : 'Off', onInput: v => upd(e => { e.shadow = v > 0 ? { x: 0, y: Math.round(v * 0.35), blur: v, color: (e.shadow && e.shadow.color) || '#00000099' } : null; }, true) });
-    const txtCol = colorChoices(api, { label: 'Text colour', value: () => { const e = one(); return e && typeof e.fill === 'string' ? e.fill : '#FFFFFF'; }, presets: [['#FFFFFF', 'White'], ['#111111', 'Black'], ['#FFD23F', 'Yellow'], ['#FF4D8D', 'Pink'], ['#7DD3FC', 'Sky']], onPick: (c, live) => upd(e => { e.fill = c; }, !!live) });
-    const olCol = colorChoices(api, { label: 'Outline colour', value: () => { const e = one(); return e && e.stroke ? e.stroke.color : '#000000'; }, presets: [['#000000', 'Black'], ['#FFFFFF', 'White'], ['#E8262B', 'Red'], ['#1B2342', 'Navy']], onPick: (c, live) => upd(e => { e.stroke = { color: c, w: (e.stroke && e.stroke.w) || 6 }; }, !!live) });
+    const txtCol = colorChoices(api, { label: 'Text color', value: () => { const e = one(); return e && typeof e.fill === 'string' ? e.fill : '#FFFFFF'; }, presets: [['#FFFFFF', 'White'], ['#111111', 'Black'], ['#FFD23F', 'Yellow'], ['#FF4D8D', 'Pink'], ['#7DD3FC', 'Sky']], onPick: (c, live) => upd(e => { e.fill = c; }, !!live) });
+    const olCol = colorChoices(api, { label: 'Outline color', value: () => { const e = one(); return e && e.stroke ? e.stroke.color : '#000000'; }, presets: [['#000000', 'Black'], ['#FFFFFF', 'White'], ['#E8262B', 'Red'], ['#1B2342', 'Navy']], onPick: (c, live) => upd(e => { e.stroke = { color: c, w: (e.stroke && e.stroke.w) || 6 }; }, !!live) });
     const none = h('p', { class: 'sk-note' }, 'Select a caption on the page to edit it, or add one below.');
-    const edit = h('div', {}, h('div', { class: 'st-lab', style: 'margin-bottom:5px' }, 'Caption'), ta, up.el, fit.el, size.el, h('div', { class: 'st-lab', style: 'margin-top:12px' }, 'Text colour'), txtCol.el, stroke.el, h('div', { class: 'st-lab', style: 'margin-top:12px' }, 'Outline colour'), olCol.el, shadowS.el);
+    const edit = h('div', {}, h('div', { class: 'st-lab', style: 'margin-bottom:5px' }, 'Caption'), ta, up.el, fit.el, size.el, h('div', { class: 'st-lab', style: 'margin-top:12px' }, 'Text color'), txtCol.el, stroke.el, h('div', { class: 'st-lab', style: 'margin-top:12px' }, 'Outline color'), olCol.el, shadowS.el);
 
     const styleList = h('div', { class: 'sk-styles', role: 'list', 'aria-label': 'Caption styles' });
     const cats = [...new Set(MEME_STYLES.map(s => s.cat))];
@@ -98,7 +98,7 @@ export function memeTextPanel(api) {
 
 // ------------------------------------------------------------------ EMOJI ART
 const svgUrl = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
-// art + shared white die-cut border (same construction as the templates: a fat white stroke behind the colours)
+// art + shared white die-cut border (same construction as the templates: a fat white stroke behind the colors)
 export function artDataUrl(id, size, cut) {
   const art = STICKER_ART[id]; if (!art) return null;
   const m = cut > 0 ? Math.ceil(cut + 4) : 0, S = size + 2 * m, k = size / 100, tf = `translate(${S / 2} ${S / 2}) scale(${k}) translate(-50 -50)`, f = (2 * cut) / k;
@@ -132,7 +132,7 @@ export function emojiPanel(api) {
     }
     grid.append(...btns.map(x => x[2]));
     search.addEventListener('input', () => { q = search.value; paint(); }); search.addEventListener('keydown', e => e.stopPropagation());
-    root.append(sec(null, 'Original flat vector art. Tap one to add it, then move, resize or recolour around it.', wrap, chips, sw.el, grid, empty));
+    root.append(sec(null, 'Original flat vector art. Tap one to add it, then move, resize or recolor around it.', wrap, chips, sw.el, grid, empty));
   };
 }
 

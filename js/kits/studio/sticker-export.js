@@ -40,7 +40,7 @@ function soften(src, k) {
   ox.imageSmoothingQuality = 'high'; ox.drawImage(t, 0, 0, src.width, src.height);
   return out;
 }
-// Reduce colour depth (per channel levels) so a PNG deflates smaller. Alpha is posterised too.
+// Reduce color depth (per channel levels) so a PNG deflates smaller. Alpha is posterised too.
 function posterize(src, levels) {
   const out = makeCanvas(src.width, src.height), x = out.getContext('2d', { willReadFrequently: true });
   x.drawImage(src, 0, 0);
@@ -83,8 +83,8 @@ export async function toWhatsAppSticker(project, opts = {}) {
     return blob;
   }
   // PNG fallback
-  let png = null, used = 'full colour';
-  for (const [levels, label] of [[0, 'full colour'], [64, 'reduced colours'], [32, 'reduced colours'], [16, 'few colours']]) {
+  let png = null, used = 'full color';
+  for (const [levels, label] of [[0, 'full color'], [64, 'reduced colors'], [32, 'reduced colors'], [16, 'few colors']]) {
     const c = levels ? posterize(base, levels) : base;
     const b = await blobOf(c, 'image/png');
     if (!png || b.size < png.size) { png = b; used = label; }

@@ -98,21 +98,21 @@ const tagD = (w, h, r = 22) => { const c = h * 0.32; return pathBox(w, h).M(0, h
 
 // ------------------------------------------------------------------ sticker art pieces with a built-in die-cut
 // parts: [{ id, x, y, size, rot, flip }] placed in a W x H canvas (user units = px). The white silhouette is every piece drawn as one
-// thick round white stroke + fill (CSS overrides the art colours), so overlapping pieces share a single outline.
+// thick round white stroke + fill (CSS overrides the art colors), so overlapping pieces share a single outline.
 const svgCache = new Map();
 function composeArt(parts, W, H, cut) {
   const key = JSON.stringify([parts, W, H, cut]);
   if (svgCache.has(key)) return svgCache.get(key);
-  let css = '', whites = '', colours = '';
+  let css = '', whites = '', colors = '';
   parts.forEach((p, i) => {
     const art = STICKER_ART[p.id]; if (!art) return;
     const k = p.size / 100, tf = `translate(${r1(p.x)} ${r1(p.y)}) rotate(${p.rot || 0}) scale(${p.flip ? -k : k} ${k}) translate(-50 -50)`;
     const f = (2 * cut) / k;
     css += `.c${i} path,.c${i} circle,.c${i} ellipse,.c${i} rect{fill:#fff!important;stroke:#fff!important;stroke-width:${r1(f + 3)}px!important;stroke-linejoin:round!important;stroke-linecap:round!important;opacity:1!important}.c${i} [fill="none"]{stroke-width:${r1(f + 7)}px!important}`;
     whites += `<g class="c${i}" transform="${tf}">${art.svg}</g>`;
-    colours += `<g transform="${tf}">${art.svg}</g>`;
+    colors += `<g transform="${tf}">${art.svg}</g>`;
   });
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${cut > 0 ? `<style>${css}</style>${whites}` : ''}${colours}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${cut > 0 ? `<style>${css}</style>${whites}` : ''}${colors}</svg>`;
   const url = enc(svg);
   svgCache.set(key, url);
   return url;
@@ -129,7 +129,7 @@ function artGroup(name, parts, cut = CUT, W = 512, H = 512) {
 }
 // Text with a white die-cut outline and a soft shadow (the sticker look for lettering).
 const cutText = (text, o = {}) => T(text, { font: 'lilita-one', weight: 400, fill: INK, stroke: { color: WHITE, w: o.cut === undefined ? 13 : o.cut }, shadow: SH(), ...o, cut: undefined });
-// A coloured shape with a white border: [border, face]. The border is the same shape under a thick round white stroke.
+// A colored shape with a white border: [border, face]. The border is the same shape under a thick round white stroke.
 function badge(kind, x, y, w, h, fill, o = {}) {
   const cut = o.cut === undefined ? CUT : o.cut;
   const base = { kind, x, y, w, h, rot: o.rot || 0, radius: o.radius || 0, sides: o.sides, inner: o.inner, d: o.d || '' };
@@ -364,7 +364,7 @@ add('wa-all-done', 'All done sticker', 'whatsapp', ['whatsapp', 'pack', 'done', 
   cutText('All done', { name: 'Pack text', size: 108, x: 36, y: 308, w: 440, h: 120, fit: 'shrink', autoH: false, fill: GREEN, rot: -3 }),
 ] }));
 
-// ===== brand stickers (use the brand name, initials, tagline and accent colour)
+// ===== brand stickers (use the brand name, initials, tagline and accent color)
 add('brand-monogram-circle', 'Monogram circle', 'brand', ['brand', 'monogram', 'logo', 'circle'], PAGE.sticker, brand => {
   const b = B(brand);
   return { bg: null, els: [

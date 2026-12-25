@@ -1,0 +1,54 @@
+{
+ "slug": "humanize-ai-text",
+ "name": "Humanize AI Text",
+ "blurb": "Replace stock phrases and stiff wording in a draft with plain, natural English.",
+ "keywords": "humanize AI text AI humanizer make AI text sound human natural writing edit AI draft remove AI phrases plain English editor stiff wording",
+ "seoTitle": "Humanize AI Text: Edit Stiff Drafts Into Plain English",
+ "metaDescription": "Humanize AI text by swapping stock phrases, inflated words and stiff wording for plain English. Review every change and add your own facts. Free to use.",
+ "h1": "Humanize AI Text",
+ "intro": "Humanize AI text that sounds stiff or repetitive. The tool swaps stock phrases and inflated words for plain ones, marks every change, and lists the sentences that need a fact, a name or a decision only you can add.",
+ "steps": [
+  "Paste your draft or open a .txt, .md or .docx file. Choose a natural, casual or professional tone, and list any words that must stay.",
+  "Select a marked word to see other wordings or keep your own. Switch to Compare to see the old and new text together.",
+  "Work through the sentences to fix yourself, add your own facts and experience, then copy or download the text."
+ ],
+ "faq": [
+  [
+   "Is the AI humanizer free?",
+   "Yes. All tones, the list of changes and the downloads are free, with no account."
+  ],
+  [
+   "What does it change?",
+   "Stock phrases, filler openers such as “it is important to note that”, inflated words, wordy phrases, stacked hedging, long dashes, some long sentences, and leftover bold marks, heading signs and emoji. You can switch most of these groups off."
+  ],
+  [
+   "Does it make text pass AI detectors?",
+   "It is not made for that and makes no promise about detection tools. It edits wording. If you used AI, follow the rules of your school, employer or publisher and say so where they ask for it."
+  ],
+  [
+   "Will the result sound like me?",
+   "Not by itself. Fixed rules can remove stiff wording, but they do not know your voice or your experience. Add your own examples, opinions and details, and read the text aloud."
+  ],
+  [
+   "Why are some sentences listed for me to fix?",
+   "They need something the tool cannot supply. Examples are a claim with no named source, praise with no detail, or several sentences in a row of almost the same length."
+  ],
+  [
+   "Can I protect certain words?",
+   "Yes. Add names, terms or phrases to Keep these words, separated by commas. Wording inside quotation marks, numbers and links are left alone too."
+  ],
+  [
+   "Does the tool use AI?",
+   "The edits come from fixed rules and word lists for English. In some desktop browsers that have their own on-device model, an optional button can rewrite whole sentences. The browser may need to download that model first, and the result needs a careful check."
+  ],
+  [
+   "Is my text uploaded?",
+   "No. The text is processed in your browser. A copy stays in this browser until you press Clear, so clear it when you finish on a shared computer."
+  ]
+ ],
+ "related": [
+  "paraphrasing-tool",
+  "spell-checker",
+  "readability-checker"
+ ]
+}

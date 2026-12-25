@@ -1,0 +1,54 @@
+{
+ "slug": "social-media-image-resizer",
+ "name": "Social Media Image Resizer",
+ "blurb": "Resize one photo for Instagram, Facebook, YouTube and more, one at a time or all at once.",
+ "keywords": "social media image resizer resize image for instagram instagram story size facebook cover size youtube thumbnail size linkedin banner size pinterest pin size x header size resize photo for social media",
+ "seoTitle": "Social Media Image Resizer for Instagram, YouTube, More",
+ "metaDescription": "Social media image resizer in your browser. Resize an image for Instagram, Facebook, YouTube, LinkedIn and Pinterest, and save the sizes together.",
+ "h1": "Social Media Image Resizer",
+ "intro": "Resize one photo for Instagram, Facebook, X, LinkedIn, Pinterest, YouTube and TikTok in a single pass. Crop to fill each shape, or keep the whole photo on a color or a blurred copy of itself, then download one image or a ZIP.",
+ "steps": [
+  "Add a JPG, PNG or WebP photo, or use a link to a picture.",
+  "Choose Crop to fill, Fit + color or Fit + blur, then tap every size you need. In crop mode, set which part of the photo to keep.",
+  "Pick JPG or PNG and download. One size saves as an image, and several arrive in a ZIP."
+ ],
+ "faq": [
+  [
+   "Is the social media image resizer free?",
+   "Yes. All sizes and downloads are free, with no sign-in and no watermark."
+  ],
+  [
+   "How do you resize an image for Instagram?",
+   "Pick Post at 1080 × 1080, Portrait at 1080 × 1350, Story / Reel at 1080 × 1920 or Profile at 320 × 320. You can select all four and download them together."
+  ],
+  [
+   "Are these the official platform sizes?",
+   "They are common current values, not official specifications. Platforms change their layouts, so check the help pages of the platform when an exact size matters."
+  ],
+  [
+   "How do you resize without cutting anything off?",
+   "Choose Fit + color to place the whole photo on a background color, or Fit + blur to place it on a blurred copy of itself. Crop to fill trims the edges."
+  ],
+  [
+   "Can you choose which part of the photo is kept?",
+   "Yes. In Crop to fill, drag the photo in the preview, or use the arrow keys on it. The same choice applies to every size, so download a size separately if it needs a different crop."
+  ],
+  [
+   "Why does the resized photo look soft?",
+   "The photo was probably smaller than the size you picked. Enlarging fills the frame but does not add detail, so start with the largest version you have."
+  ],
+  [
+   "Is there a custom size?",
+   "Yes. Choose Custom and type the width and height, up to 6000 pixels on each side."
+  ],
+  [
+   "Is the photo uploaded?",
+   "No. A photo from your device is resized in your browser. If you choose Use a link, your browser fetches the picture from that address."
+  ]
+ ],
+ "related": [
+  "youtube-thumbnail-maker",
+  "bulk-product-photo-resizer",
+  "circle-crop"
+ ]
+}

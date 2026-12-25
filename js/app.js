@@ -5,6 +5,7 @@ import { TOOLS, SOON, CATEGORIES } from './tools.js';
 import { mountTool } from './flow.js';
 import { createFileGate, isPaidTool } from './filegate.js';
 import { KITS, KIT_TOOLS } from './registry.js';
+import { extensionFor } from './extensions.js';
 
 export function run(opts) {
 const { key, native } = opts;
@@ -112,6 +113,10 @@ function toolPage(t) {
     const rel = t.kit ? KIT_TOOLS.filter(x => x !== t && x.kit === t.kit).slice(0, 4) : TOOLS.filter(x => x !== t && (x.category === t.category || ['merge', 'compress', 'split'].includes(x.id))).slice(0, 4);
     $('#related').replaceChildren(h('section', { class: 'related' }, h('h2', {}, t.kit ? 'More free tools' : 'More PDF tools'), h('ul', { class: 'tgrid', style: 'margin-top:12px' }, rel.map(x => card(x)))));
   }
+  const ext = extensionFor(t);
+  if (ext) $('#related').append(h('a', { class: 'ext-row', href: ext.url, target: '_blank', rel: 'noopener' },
+    h('span', { class: 'ext-t' }, h('strong', {}, `${ext.name} for ${ext.where}`), h('span', {}, ext.line)),
+    h('span', { class: 'ext-go' }, 'See the extension', h('span', { class: 'sr' }, ' (opens in a new tab)'), icon('right'))));
   emit('tool_loaded', { tool: t.id });
 }
 

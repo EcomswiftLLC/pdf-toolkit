@@ -11,7 +11,7 @@ import { PAIRINGS } from './data/pairings.js';
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const isStr = v => typeof v === 'string' && v.length > 0;
 
-// ---------------------------------------------------------------- colour helpers
+// ---------------------------------------------------------------- color helpers
 export function lum(c) {
   const p = parseColor(c), f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
   return .2126 * f(p.r) + .7152 * f(p.g) + .0722 * f(p.b);

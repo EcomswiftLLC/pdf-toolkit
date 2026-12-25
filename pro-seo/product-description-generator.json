@@ -1,0 +1,54 @@
+{
+ "slug": "product-description-generator",
+ "name": "Product Description Generator",
+ "blurb": "Turn product facts into titles, bullets and descriptions for Shopify, Amazon, Etsy and eBay.",
+ "keywords": "product description generator shopify product description amazon product description amazon bullet points etsy product description etsy tags ebay item description woocommerce product description bulk product descriptions csv",
+ "seoTitle": "Product Description Generator: Shopify, Amazon, Etsy, eBay",
+ "metaDescription": "Product description generator for Shopify, Amazon, Etsy, eBay and WooCommerce. Enter product facts to get titles, bullets, tags and descriptions.",
+ "h1": "Product Description Generator",
+ "intro": "Enter what the product is, what it has and what that does for the customer. You get a title, bullets, a description and the extra fields for Shopify, Amazon, Etsy, eBay or WooCommerce, one product at a time or many from a CSV file.",
+ "steps": [
+  "Fill in the product facts, then pair each feature with what the customer can do because of it.",
+  "Choose where you sell it and a tone. Answer the highlighted questions and edit any field by hand.",
+  "Copy the fields or download the listing. For many products, use a CSV file with one product per row."
+ ],
+ "faq": [
+  [
+   "Is the product description generator free?",
+   "Yes. Single listings, CSV files and downloads are all free, with no account."
+  ],
+  [
+   "Which marketplaces does it cover?",
+   "Shopify, Amazon, Etsy, eBay and WooCommerce. Each one gets its own fields, such as search terms for Amazon, tags for Etsy and a subtitle for eBay."
+  ],
+  [
+   "Does it invent product details?",
+   "No. The text is built from the facts you enter. If a feature has no benefit, or the material or size is missing, a highlighted question appears in its place."
+  ],
+  [
+   "Can I write many descriptions at once?",
+   "Yes. Choose Many, from a CSV file, and match your columns. One file can hold up to 2,000 products and 10 MB. The download keeps your columns, adds the new text and lists what is still needed for each product."
+  ],
+  [
+   "Does it check marketplace limits?",
+   "It shows a length meter where the marketplace publishes a limit, such as 80 characters for an eBay title. Category rules differ, so check the marketplace page linked in the tool before you publish."
+  ],
+  [
+   "Why is a word in my product facts flagged?",
+   "Some words need proof or are restricted by marketplaces, such as environmental, health and refund claims. The note explains the concern. It is a reminder, not a full policy check."
+  ],
+  [
+   "Can I get the description as HTML?",
+   "Yes, for Shopify, eBay and WooCommerce. Amazon and Etsy listings are given as plain text."
+  ],
+  [
+   "Does it use AI?",
+   "The listing is built with written rules, not AI. In browsers with their own on-device model, an optional button can reword the description. Compare the result with your facts before you use it."
+  ]
+ ],
+ "related": [
+  "headline-generator",
+  "email-writer",
+  "bulk-product-photo-resizer"
+ ]
+}

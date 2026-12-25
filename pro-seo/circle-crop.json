@@ -1,0 +1,54 @@
+{
+ "slug": "circle-crop",
+ "name": "Circle Crop and Profile Picture",
+ "blurb": "Crop a photo into a circle or rounded square and size it for any profile.",
+ "keywords": "circle crop circle crop image crop photo into circle round profile picture profile picture maker round photo avatar maker rounded corners image transparent png circle",
+ "seoTitle": "Circle Crop Image Online: Round Profile Picture Maker",
+ "metaDescription": "Circle crop a photo in your browser and save it as a PNG with transparent corners. Zoom, add a ring or background, and pick a common profile picture size.",
+ "h1": "Circle Crop and Profile Picture Maker",
+ "intro": "Crop a photo into a circle, a rounded square or a plain square, then set the size for the profile you have in mind. Save a PNG to keep the corners transparent, or fill them with a color or gradient.",
+ "steps": [
+  "Add a JPG, PNG or WebP photo, or use a link to a picture.",
+  "Choose Circle, Rounded or Square, then drag the photo and zoom until the face sits where you want it.",
+  "Add a ring or background if you like, pick an output size, and download a PNG or JPG."
+ ],
+ "faq": [
+  [
+   "Is the circle crop tool free?",
+   "Yes. Cropping and downloading are free, with no sign-in and no watermark."
+  ],
+  [
+   "How do you get a circle with a transparent background?",
+   "Keep Background on Transparent and File type on PNG. The area outside the circle stays see-through, so the picture can sit on any color."
+  ],
+  [
+   "Why does the circle have white corners?",
+   "JPG files cannot store transparency, so transparent corners are filled with white. Save as PNG instead, or choose a background color you like."
+  ],
+  [
+   "Which profile picture sizes are included?",
+   "There are ready sizes for WhatsApp, Instagram, Facebook, LinkedIn, X, YouTube, Discord and TikTok, two universal sizes of 400 and 800 pixels, and a custom size from 32 to 4096 pixels. They are common current values, not official specifications."
+  ],
+  [
+   "Can the corners be rounded instead of fully round?",
+   "Yes. Choose Rounded and set the corner rounding from 0 to 100 percent."
+  ],
+  [
+   "How do you add a ring around a profile picture?",
+   "Turn on Ring around the crop, then set its color and width. The ring sits just inside the edge, so leave a little space around the head."
+  ],
+  [
+   "Will a small photo look sharp?",
+   "Zooming in uses fewer pixels of the original, and the tool does not add detail. Start with a large photo when the face fills only a small part of it."
+  ],
+  [
+   "Is the photo uploaded?",
+   "No. A photo from your device is cropped in your browser. If you choose Use a link, your browser fetches the picture from that address."
+  ]
+ ],
+ "related": [
+  "passport-photo-maker",
+  "photo-filters",
+  "social-media-image-resizer"
+ ]
+}

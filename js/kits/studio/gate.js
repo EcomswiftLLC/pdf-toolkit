@@ -12,7 +12,7 @@ export const PRICES = { export: 0.99, logokit: 3.99 };
 export const SUPPORT_EMAIL = 'support@ecomswiftllc.com';
 
 const TTL_MS = { export: 24 * 3600 * 1000, logokit: 7 * 24 * 3600 * 1000 };
-const SLUGS = { logo: 'free-logo-maker', flyer: 'free-flyer-maker', poster: 'free-poster-maker', sticker: 'meme-sticker-maker' };
+const SLUGS = { logo: 'free-logo-maker', flyer: 'free-flyer-maker', poster: 'free-poster-maker', sticker: 'meme-sticker-maker', post: 'instagram-post-maker', story: 'instagram-story-maker', banner: 'social-media-banner-maker', menu: 'menu-maker' };
 const SLUG_TO_TOOL = Object.fromEntries(Object.entries(SLUGS).map(([k, v]) => [v, k]));
 const LIVE_HOSTS = ['www.ecomswiftllc.com', 'ecomswiftllc.com'];
 const PID_RE = /^p_[a-z0-9]{6,24}$/;

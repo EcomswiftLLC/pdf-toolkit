@@ -2,7 +2,7 @@
 // The schema is the one in the Studio spec (section 2). Every function here is safe to call on bad data.
 
 export const SCHEMA_VERSION = 1;
-export const TOOLS = ['logo', 'flyer', 'poster', 'sticker'];
+export const TOOLS = ['logo', 'flyer', 'poster', 'sticker', 'post', 'story', 'banner', 'menu'];
 export const ELEMENT_TYPES = ['text', 'shape', 'icon', 'image', 'qr', 'group'];
 export const SHAPE_KINDS = ['rect', 'ellipse', 'triangle', 'star', 'polygon', 'line', 'ring', 'heart', 'arrow', 'path', 'blob'];
 export const MASKS = ['none', 'circle', 'rounded', 'squircle', 'star', 'heart', 'hex', 'triangle', 'diamond', 'pentagon', 'octagon', 'arch', 'blob', 'leaf', 'cross', 'seal'];
@@ -28,10 +28,10 @@ export const uid = (prefix = 'e') => `${prefix}_${rnd()}`;
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
 export const deepCopy = v => v === undefined ? undefined : JSON.parse(JSON.stringify(v));
 
-// ------------------------------------------------------------------ colour
+// ------------------------------------------------------------------ color
 const NAMED = { white: '#ffffff', black: '#000000', transparent: '#00000000', red: '#ff0000', green: '#008000', blue: '#0000ff', yellow: '#ffff00', gray: '#808080', grey: '#808080', orange: '#ffa500', purple: '#800080', pink: '#ffc0cb' };
 const HEX_RE = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
-// -> '#rrggbb' | '#rrggbbaa' (lower case) or null when the string is not a colour.
+// -> '#rrggbb' | '#rrggbbaa' (lower case) or null when the string is not a color.
 export function normColor(s) {
   if (typeof s !== 'string') return null;
   let t = s.trim().toLowerCase();
@@ -95,6 +95,17 @@ export const PAGE_PRESETS = {
   'portrait-post': { id: 'portrait-post', label: 'Social portrait 1080 x 1350 px', w: 1080, h: 1350, unit: 'px', dpi: 96, bleed: 0, group: 'Screen' },
   'story': { id: 'story', label: 'Story 1080 x 1920 px', w: 1080, h: 1920, unit: 'px', dpi: 96, bleed: 0, group: 'Screen' },
   'landscape-post': { id: 'landscape-post', label: 'Landscape 1920 x 1080 px', w: 1920, h: 1080, unit: 'px', dpi: 96, bleed: 0, group: 'Screen' },
+  'x-post': { id: 'x-post', label: 'X post 1600 x 900 px', w: 1600, h: 900, unit: 'px', dpi: 96, bleed: 0, group: 'Screen' },
+  'fb-post': { id: 'fb-post', label: 'Facebook and link post 1200 x 630 px', w: 1200, h: 630, unit: 'px', dpi: 96, bleed: 0, group: 'Screen' },
+  'pin': { id: 'pin', label: 'Pinterest pin 1000 x 1500 px', w: 1000, h: 1500, unit: 'px', dpi: 96, bleed: 0, group: 'Screen' },
+  'yt-banner': { id: 'yt-banner', label: 'YouTube banner 2560 x 1440 px', w: 2560, h: 1440, unit: 'px', dpi: 96, bleed: 0, group: 'Banner' },
+  'fb-cover': { id: 'fb-cover', label: 'Facebook cover 1702 x 630 px', w: 1702, h: 630, unit: 'px', dpi: 96, bleed: 0, group: 'Banner' },
+  'x-header': { id: 'x-header', label: 'X header 1500 x 500 px', w: 1500, h: 500, unit: 'px', dpi: 96, bleed: 0, group: 'Banner' },
+  'li-cover': { id: 'li-cover', label: 'LinkedIn profile cover 1584 x 396 px', w: 1584, h: 396, unit: 'px', dpi: 96, bleed: 0, group: 'Banner' },
+  'twitch-banner': { id: 'twitch-banner', label: 'Twitch banner 1200 x 480 px', w: 1200, h: 480, unit: 'px', dpi: 96, bleed: 0, group: 'Banner' },
+  'web-banner': { id: 'web-banner', label: 'Website banner 1920 x 600 px', w: 1920, h: 600, unit: 'px', dpi: 96, bleed: 0, group: 'Banner' },
+  'legal': { id: 'legal', label: 'US Legal 8.5 x 14 in', w: 850, h: 1400, unit: 'in', dpi: 300, bleed: 12.5, group: 'Menu' },
+  'menu-slim': { id: 'menu-slim', label: 'Slim menu 4.25 x 11 in', w: 425, h: 1100, unit: 'in', dpi: 300, bleed: 12.5, group: 'Menu' },
   '8x10': { id: '8x10', label: '8 x 10 in', w: 800, h: 1000, unit: 'in', dpi: 300, bleed: 12.5, group: 'Poster' },
   '11x17': { id: '11x17', label: '11 x 17 in', w: 1100, h: 1700, unit: 'in', dpi: 300, bleed: 12.5, group: 'Poster' },
   '12x18': { id: '12x18', label: '12 x 18 in', w: 1200, h: 1800, unit: 'in', dpi: 300, bleed: 12.5, group: 'Poster' },
@@ -111,7 +122,7 @@ export const PAGE_PRESETS = {
   'meme-portrait': { id: 'meme-portrait', label: 'Meme portrait 1080 x 1350', w: 1080, h: 1350, unit: 'px', dpi: 96, bleed: 0, group: 'Meme' },
   'meme-wide': { id: 'meme-wide', label: 'Meme wide 1200 x 675', w: 1200, h: 675, unit: 'px', dpi: 96, bleed: 0, group: 'Meme' },
 };
-export const DEFAULT_PRESET = { logo: 'logo-square', flyer: 'letter', poster: '18x24', sticker: 'sticker' };
+export const DEFAULT_PRESET = { logo: 'logo-square', flyer: 'letter', poster: '18x24', sticker: 'sticker', post: 'portrait-post', story: 'story', banner: 'yt-banner', menu: 'letter' };
 export const pagePreset = id => PAGE_PRESETS[id] || null;
 export const BLEED_DU = 12.5; // 0.125 in
 
@@ -429,7 +440,7 @@ function repairEl(raw, warn, seen) {
     e.mask = MASKS.includes(e.mask) ? e.mask : 'none'; e.radius = num(e.radius, 0, 0, 5000);
     const f = e.filter || {};
     e.filter = { brightness: num(f.brightness, 1, 0, 3), contrast: num(f.contrast, 1, 0, 3), saturate: num(f.saturate, 1, 0, 3), blur: num(f.blur, 0, 0, 100), gray: num(f.gray, 0, 0, 1), sepia: num(f.sepia, 0, 0, 1) };
-    // duotone (optional, added later): maps shadows to colour a and highlights to colour b. Absent in older projects.
+    // duotone (optional, added later): maps shadows to color a and highlights to color b. Absent in older projects.
     if (isObj(f.duo)) { const da = normColor(f.duo.a), db = normColor(f.duo.b); if (da && db) e.filter.duo = { a: da.slice(0, 7), b: db.slice(0, 7) }; }
     e.stroke = normStroke(e.stroke, '#000000', false);
   } else if (type === 'qr') {

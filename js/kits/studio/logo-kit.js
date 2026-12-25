@@ -15,7 +15,7 @@ const mixC = (a, b, t) => { const A = parseColor(a), B = parseColor(b); return r
 const hex6 = c => (normColor(c) || '#000000').slice(0, 7);
 const isTextual = e => e && e.type === 'text';
 
-// ---------------------------------------------------------------- recolouring
+// ---------------------------------------------------------------- recoloring
 const firstColor = p => (typeof p === 'string' ? p : isGradient(p) ? p.stops[0][1] : null);
 function mapPaint(p, fn) {
   if (p === null || p === undefined) return p;
@@ -27,8 +27,8 @@ function flat(els, out = []) { for (const e of els || []) { out.push(e); if (e.t
 const boxOf = e => ({ x: e.x, y: e.y, w: e.w, h: e.h });
 const inside = (a, b, pad = 0) => a.x >= b.x - pad && a.y >= b.y - pad && a.x + a.w <= b.x + b.w + pad && a.y + a.h <= b.y + b.h + pad;
 
-// Plates: big filled shapes that carry text in another colour (colour blocks, tiles, blobs). In one-colour versions the plate becomes the ink
-// and the text on it is knocked out in the opposite colour, so it stays readable.
+// Plates: big filled shapes that carry text in another color (color blocks, tiles, blobs). In one-color versions the plate becomes the ink
+// and the text on it is knocked out in the opposite color, so it stays readable.
 const PLATE_SOLID = /^solid:(blob|burst|seal(?!-ring)|badge|disc$|hexagon$|diamond$|shield$|label-pill|ribbon|tag$|ticket|bubble|cloud|splat|arch$|quarter$|circle-|half-disc)/;
 function findPlates(els) {
   const all = flat(els).filter(e => !e.hidden);
@@ -49,7 +49,7 @@ function findPlates(els) {
   return { texts: new Set(plates.keys()), plates: new Set(plates.values()) };
 }
 
-// mode: 'full' | 'black' | 'white' | 'brand' (one colour, opts.color) | 'reversed' (white on a brand colour plate, opts.color) | 'onwhite' (light inks turned dark, for white paper)
+// mode: 'full' | 'black' | 'white' | 'brand' (one color, opts.color) | 'reversed' (white on a brand color plate, opts.color) | 'onwhite' (light inks turned dark, for white paper)
 export function recolorProject(project, mode = 'full', opts = {}) {
   const p = deepCopy(normalise(project));
   if (mode === 'full') return p;
@@ -91,7 +91,7 @@ function brandOf(project, opts = {}) {
   return { name, tagline: b.tagline || '', palette: b.palette || {}, head: (fonts[0] && fonts[0].id) || (b.fonts && b.fonts.head) || 'inter', body: (fonts[1] && fonts[1].id) || (b.fonts && b.fonts.body) || (fonts[0] && fonts[0].id) || 'inter', fonts };
 }
 function mainColors(project, brand) {
-  // area weighted colours of the drawn elements, most used first
+  // area weighted colors of the drawn elements, most used first
   const acc = new Map();
   for (const e of flat(project.els)) {
     if (e.hidden) continue;
@@ -228,9 +228,9 @@ export async function buildLogoKit(project, opts = {}) {
     await add('01-logo/logo.pdf', await toPDF(tight(V.onwhite, '#ffffff'), {}));
   });
 
-  // 02 colour variants
-  await part('Colour variants', async () => {
-    const defs = [['full-colour', P0, null], ['black', V.black, null], ['white', V.white, null], ['one-colour-reversed', V.reversed, plate]];
+  // 02 color variants
+  await part('Color variants', async () => {
+    const defs = [['full-color', P0, null], ['black', V.black, null], ['white', V.white, null], ['one-color-reversed', V.reversed, plate]];
     for (const [name, proj, bg] of defs) {
       const t = tight(proj, bg, bg ? pad : 0), s = 2400 / Math.max(t.page.w, t.page.h);
       await add(`02-variants/${base}-${name}.png`, await toPNG(t, { scale: s, transparent: !bg }));
@@ -255,7 +255,7 @@ export async function buildLogoKit(project, opts = {}) {
     });
   } else report.push({ name: 'Icon-only mark', ok: true, note: 'skipped: this design has no separate icon or symbol (text-only logo)' });
 
-  // favicon / app icon source: the mark (or the initials) in white on a brand colour tile
+  // favicon / app icon source: the mark (or the initials) in white on a brand color tile
   const initials = (() => { const b = P0.meta && P0.meta.brand; const i = b && b.initials; if (i) return String(i).slice(0, 2); const w = brand.name.split(/\s+/).filter(x => !/^[&+]$/.test(x)); return (w.length > 1 ? w[0][0] + w[1][0] : w[0] ? w[0][0] : 'A').toUpperCase(); })();
   const tile = (radius, whiteArt) => {
     const els = [newEl('shape', { kind: 'rect', x: 0, y: 0, w: 1000, h: 1000, fill: plate, radius, name: 'Tile' })];
@@ -373,12 +373,12 @@ function readme(brand, hasMark) {
     'Made with Ecom Swift Design Studio by Ecom Swift LLC. Questions: support@ecomswiftllc.com', '',
     'WHAT IS IN THIS FOLDER', '',
     '01-logo           Your main logo: transparent PNG (4000 px), PNG on white, SVG and PDF. Use the SVG or PDF whenever something is printed or enlarged.',
-    '02-variants       Full colour, black, white and one-colour reversed (white on a brand colour). PNG for screens, SVG for print and signs.',
+    '02-variants       Full color, black, white and one-color reversed (white on a brand color). PNG for screens, SVG for print and signs.',
     hasMark ? '03-icon           The symbol on its own, for small spaces such as profile pictures and stamps.' : '03-icon           Not included: this design is text only, so there is no separate symbol. The favicon and avatar use your initials.',
     '04-favicon        Website icons in every size, favicon.ico, site.webmanifest and the code to paste (see the README in that folder).',
     '05-social         Square avatar, a circle preview, and covers for Facebook, LinkedIn, YouTube and X.',
     '06-print          Business card (front and back, 3.5 x 2 in with 0.125 in bleed) and a US Letter letterhead. The text on them is placeholder wording: open the PDF in any editor, or re-create it in the Design Studio.',
-    '07-brand-guide    One page with your colours (HEX, RGB, CMYK), fonts, clear space, minimum size and do and don\'t.', '',
+    '07-brand-guide    One page with your colors (HEX, RGB, CMYK), fonts, clear space, minimum size and do and don\'t.', '',
     'WHICH FILE SHOULD I USE?', '',
     'Website, email, social:  PNG (transparent or on white).    Print, signs, shirts:  PDF or SVG.    Dark background:  the white version.',
     'CMYK values in the guide are close approximations for reference. Ask your printer for a proof before a large print run.', '',
@@ -430,17 +430,17 @@ async function buildGuide(ctx) {
   const drawFit = (im, x, y, w, h, o = {}) => { const k = Math.min(w / im.ar, h); const dw = k * im.ar, dh = k; pg.drawImage(im.img, { x: x + (w - dw) / 2, y: y + (h - dh) / 2, width: dw, height: dh, ...o }); return { w: dw, h: dh, x: x + (w - dw) / 2, y: y + (h - dh) / 2 }; };
   // header
   box(0, H - 62, W, 62, '#f4f5f7'); text(brand.name, 36, H - 38, 22, { bold: true }); text('Brand guide', 36, H - 54, 9.5, { color: '#6b7280' });
-  text('Logo, colour, type and usage rules', W - 36 - textW('Logo, colour, type and usage rules', 9.5), H - 54, 9.5, { color: '#6b7280' });
+  text('Logo, color, type and usage rules', W - 36 - textW('Logo, color, type and usage rules', 9.5), H - 54, 9.5, { color: '#6b7280' });
   // logo box
   label('Primary logo', 36, 524); box(36, 372, 344, 144, hasPlateBg ? project.bg : '#ffffff', '#d9dce3'); drawFit(full, 56, 388, 304, 112);
-  // colours
-  label('Colours  (HEX, RGB, CMYK approx.)', 404, 524);
+  // colors
+  label('Colors  (HEX, RGB, CMYK approx.)', 404, 524);
   cols.forEach((c, i) => {
     const x = 404 + i * 71, y = 426, rgb = rgbOf(c.hex), cm = cmykOf(c.hex);
     box(x, y + 28, 62, 62, c.hex, contrastOf(c.hex, '#ffffff') < 1.3 ? '#cfd3da' : null);
     text(c.role, x, y + 16, 7.5, { bold: true }); text(c.hex.toUpperCase(), x, y + 4, 7); text(`RGB ${rgb.join(' ')}`, x, y - 6, 6.2, { color: '#4b5563' }); text(`CMYK ${cm.join(' ')}`, x, y - 15, 6.2, { color: '#4b5563' });
   });
-  text('Print colours are close approximations. Ask your printer for a proof.', 404, 396, 6.8, { color: '#6b7280' });
+  text('Print colors are close approximations. Ask your printer for a proof.', 404, 396, 6.8, { color: '#6b7280' });
   // clear space
   label('Clear space', 36, 352); box(36, 196, 344, 148, '#ffffff', '#d9dce3');
   const cl = drawFit(full, 36 + 96, 196 + 50, 152, 62);
@@ -468,11 +468,11 @@ async function buildGuide(ctx) {
   label('Do and don\'t', 36, 176);
   const tiles = [
     { ok: true, cap: 'Use on a light background', bg: '#ffffff', draw: (x, y, w, h) => drawFit(full, x + 10, y + 10, w - 20, h - 20) },
-    { ok: true, cap: 'Use the reversed version on colour', bg: plate, draw: (x, y, w, h) => drawFit(rev, x + 6, y + 6, w - 12, h - 12) },
-    { ok: true, cap: 'One colour: black or white', bg: '#eef0f3', draw: (x, y, w, h) => drawFit(blk, x + 10, y + 10, w - 20, h - 20) },
+    { ok: true, cap: 'Use the reversed version on color', bg: plate, draw: (x, y, w, h) => drawFit(rev, x + 6, y + 6, w - 12, h - 12) },
+    { ok: true, cap: 'One color: black or white', bg: '#eef0f3', draw: (x, y, w, h) => drawFit(blk, x + 10, y + 10, w - 20, h - 20) },
     { ok: false, cap: 'Do not stretch or squash', bg: '#ffffff', clip: true, draw: (x, y, w, h) => { pg.drawImage(full.img, { x: x + 4, y: y + h * .3, width: w - 8, height: h * .4 }); } },
     { ok: false, cap: 'Do not rotate or tilt', bg: '#ffffff', draw: (x, y, w, h) => { const d = drawFit(full, x + 20, y + 16, w - 40, h - 32, { rotate: P.degrees(14) }); } },
-    { ok: false, cap: 'Do not use on low-contrast colour', bg: mixC(cols[0] ? cols[0].hex : '#444444', '#ffffff', .3), draw: (x, y, w, h) => drawFit(full, x + 10, y + 10, w - 20, h - 20) },
+    { ok: false, cap: 'Do not use on low-contrast color', bg: mixC(cols[0] ? cols[0].hex : '#444444', '#ffffff', .3), draw: (x, y, w, h) => drawFit(full, x + 10, y + 10, w - 20, h - 20) },
   ];
   tiles.forEach((t, i) => {
     const w = 112, h = 66, x = 36 + i * 120, y = 98;

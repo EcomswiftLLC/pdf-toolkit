@@ -70,7 +70,7 @@ export async function downscale(img, maxPx = MAX_WORK_SIDE) {
   return resizeCanvas(img, Math.max(1, Math.round(s.w * k)), Math.max(1, Math.round(s.h * k)));
 }
 
-// ---------------------------------------------------------------- colour (sRGB -> CIE Lab, D65)
+// ---------------------------------------------------------------- color (sRGB -> CIE Lab, D65)
 const LIN = new Float32Array(256);
 for (let i = 0; i < 256; i++) { const c = i / 255; LIN[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
 const FN = 8192, FL = new Float32Array(FN + 2);
@@ -111,8 +111,8 @@ function boxBlur(a, w, h, r, passes = 2, rect) {
 }
 
 // ---------------------------------------------------------------- removeBackground
-// Flood fill from the border (or from a picked point) with colour distance in Lab. A neighbour joins the background when it is close to
-// a reference colour, or when it is a gentle step from its already-removed neighbour (so smooth gradients and soft shadows go too, but
+// Flood fill from the border (or from a picked point) with color distance in Lab. A neighbour joins the background when it is close to
+// a reference color, or when it is a gentle step from its already-removed neighbour (so smooth gradients and soft shadows go too, but
 // sharp object edges stop the fill). Then: speckle clean-up, a choke of the halo, and a feathered alpha edge.
 // opts: tolerance 0..100 (default 26), feather px (default 1.5), mode 'corners'|'pick', point {x,y} in pixels of the input (or {x,y,fraction:true}),
 //       choke px (default 1), speckle fraction of the picture (default 0.0002), keepLargest (default false), maxSide (default 2048).
@@ -243,7 +243,7 @@ export async function removeBackground(img, opts = {}) {
   }
   tm.blur = Math.round(performance.now() - T0);
   await tick();
-  // write alpha; edge pixels take the colour of the solid interior nearby so the old backdrop does not tint the edge
+  // write alpha; edge pixels take the color of the solid interior nearby so the old backdrop does not tint the edge
   const y0 = Math.max(0, by0 - 1), y1 = Math.min(h - 1, by1 + 1), x0 = Math.max(0, bx0 - 1), x1 = Math.min(w - 1, bx1 + 1);
   for (let i = 0; i < N; i++) if (a[i] <= 0.003) d[i * 4 + 3] = 0;
   for (let y = y0; y <= y1; y++) {

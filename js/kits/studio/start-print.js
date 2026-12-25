@@ -6,8 +6,12 @@ import { renderSVG } from './render.js';
 import { enter, displayVar, styleTabs, revealEditor } from './start-kit.js';
 
 const COPY = {
-  flyer: { what: 'flyer', head: 'Design your flyer', lead: 'Start from a premium template, change every word, photo and colour, then export a print-ready PDF. Designing is free, and you see the price before you export.', start: 'Start designing', blank: 'Start from a blank page' },
+  flyer: { what: 'flyer', head: 'Design your flyer', lead: 'Start from a premium template, change every word, photo and color, then export a print-ready PDF. Designing is free, and you see the price before you export.', start: 'Start designing', blank: 'Start from a blank page' },
   poster: { what: 'poster', head: 'Design your poster', lead: 'Pick a designer template in any size up to 24 by 36 inches, change anything, then export print-ready files. Designing is free, and you see the price before you export.', start: 'Start designing', blank: 'Start from a blank page' },
+  post: { what: 'post', head: 'Design your post', lead: 'Pick a template, change every word, photo and color, then save it at the right size for Instagram, Facebook, X or Pinterest. Designing is free, and you see the price before you export.', start: 'Start designing', blank: 'Start from a blank post' },
+  story: { what: 'story', head: 'Design your story', lead: 'Pick a vertical template for stories, reels or TikTok and make it yours. The layouts leave room at the top and bottom for the app\'s own bars. Designing is free, and you see the price before you export.', start: 'Start designing', blank: 'Start from a blank story' },
+  banner: { what: 'banner', head: 'Design your banner', lead: 'Make a cover for YouTube, Facebook, LinkedIn, X or your website, with the important parts kept where every screen shows them. Designing is free, and you see the price before you export.', start: 'Start designing', blank: 'Start from a blank banner' },
+  menu: { what: 'menu', head: 'Design your menu', lead: 'Start from a restaurant, cafe or bar menu, type in your dishes and prices, then export a print-ready PDF. Designing is free, and you see the price before you export.', start: 'Start designing', blank: 'Start from a blank menu' },
 };
 
 export function printStart(o) {

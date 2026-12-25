@@ -1,0 +1,54 @@
+{
+ "slug": "headline-generator",
+ "name": "Headline Generator",
+ "blurb": "Get title ideas for blogs, videos, emails and ads, with length checks.",
+ "keywords": "headline generator blog title generator youtube title ideas youtube title generator email subject lines subject line generator google ad headline product page headline title length checker",
+ "seoTitle": "Headline Generator: Blog, YouTube and Email Title Ideas",
+ "metaDescription": "Headline generator for blog titles, YouTube title ideas, email subject lines and ads. Fill in your facts, edit any line and check its length.",
+ "h1": "Headline Generator",
+ "intro": "Enter a topic and a few facts to get ideas for blog posts, YouTube videos, email subject lines, Google ads and product pages. Each idea is built only from what you typed, shows its length, and can be edited on the spot.",
+ "steps": [
+  "Type your topic. Add who it is for, what they get and a number to see more ideas.",
+  "Choose where the headline will appear, then browse by kind, such as how-to, questions or comparisons.",
+  "Edit a line, check its length note, save the ones you like and copy or download the list."
+ ],
+ "faq": [
+  [
+   "Is the headline generator free?",
+   "Yes. All the ideas, the length checks and the downloads are free, and there is no account."
+  ],
+  [
+   "How does it come up with headlines?",
+   "It has 375 written patterns, sorted by where the headline will appear. A pattern is used only when your facts can fill every blank in it, so each extra answer tends to bring more ideas."
+  ],
+  [
+   "Can it make YouTube titles and email subject lines?",
+   "Yes. Choose YouTube or Email subject at the top of the results. There are also sets for blog posts, Google ads and product pages."
+  ],
+  [
+   "How long should a headline be?",
+   "It depends on the place. A Google search ad headline allows 30 characters and a YouTube title 100. For blog titles and email subjects the tool uses display estimates, because the cut-off varies."
+  ],
+  [
+   "Can I check a headline I already wrote?",
+   "Yes. Open Check a headline you already have and paste it in. The check covers length only. It cannot tell you how many people will click."
+  ],
+  [
+   "Why do I see so few ideas?",
+   "The patterns that need more facts are hidden. Fill in the reader, the benefit, the number or the problem to unlock them. If the topic was read the wrong way, change Your topic is under More facts for more ideas."
+  ],
+  [
+   "Does it use AI?",
+   "The ideas on the page come from written patterns, not AI. In browsers with their own on-device model, an optional button can suggest ten more. Read those carefully, since AI can add claims you did not make."
+  ],
+  [
+   "Are my topics uploaded?",
+   "No. The form and your saved headlines stay in this browser on your device."
+  ]
+ ],
+ "related": [
+  "article-writer",
+  "email-writer",
+  "youtube-thumbnail-maker"
+ ]
+}

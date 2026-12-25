@@ -1,0 +1,54 @@
+{
+ "slug": "add-text-to-photo",
+ "name": "Add Text to Photo",
+ "blurb": "Add captions, quotes and headings to a picture, with outlines, shadows and premium fonts.",
+ "keywords": "add text to photo add text to picture add text to image caption maker quote on image text over picture meme text headline on photo text with outline text overlay online",
+ "seoTitle": "Add Text to Photo Online: Captions, Quotes and Memes",
+ "metaDescription": "Add text to photo online, free. Pick from 18 fonts, add an outline, shadow or highlight box, drag words into place and save a full-size PNG or JPG.",
+ "h1": "Add Text to Photo",
+ "intro": "Put a caption, quote or headline on a picture and place it exactly where you want it. Each piece of text is its own layer with its own font, color and effects, and the photo is saved at full size with no watermark and no sign-in.",
+ "steps": [
+  "Add a JPG, PNG or WebP photo from your device, or use a link to a picture.",
+  "Type your text or start from the Meme, Quote, Label or Headline style, then drag the words into place and adjust the font, size and effects.",
+  "Choose PNG or JPG and download the photo at its original size."
+ ],
+ "faq": [
+  [
+   "Is it free to add text to a photo here?",
+   "Yes. The editor and the download are free, there is no account to create, and no watermark is added to your picture."
+  ],
+  [
+   "Is the photo uploaded?",
+   "No. A photo from your device is edited in your browser. If you choose Use a link, your browser fetches the picture from that address."
+  ],
+  [
+   "How do you make the words readable on a busy photo?",
+   "Turn on an outline, a drop shadow or a highlight box. The box is the clearest choice over a crowded background, because the words sit on a solid color instead of on the picture."
+  ],
+  [
+   "How do you make meme text?",
+   "Choose the Meme style. It adds heavy white letters with a black outline. Type your line in capitals, drag it to the top, then add a second Meme layer for the bottom line."
+  ],
+  [
+   "Which fonts are included?",
+   "There are 18, including Anton, Bebas Neue, Oswald, Playfair Display, Cormorant Garamond, Lora, Caveat, Dancing Script and Pacifico."
+  ],
+  [
+   "Does long text wrap to the next line?",
+   "Not by itself. Press Enter where you want a line to break. Each text layer holds up to 300 characters, and you can set the alignment and line height."
+  ],
+  [
+   "Can the same text go on several photos?",
+   "Yes, one photo at a time. Your text layers stay when you choose Use another photo, and they are also kept in this browser for your next visit. The photo itself is not kept."
+  ],
+  [
+   "Should you save as PNG or JPG?",
+   "PNG keeps the edges of the letters clean. JPG usually makes a smaller file, which helps with email and uploads. Both are saved at the full size of your photo."
+  ]
+ ],
+ "related": [
+  "youtube-thumbnail-maker",
+  "social-media-image-resizer",
+  "meme-sticker-maker"
+ ]
+}

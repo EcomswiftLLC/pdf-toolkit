@@ -1,0 +1,54 @@
+{
+ "slug": "photo-border-maker",
+ "name": "Photo Border and Frame Maker",
+ "blurb": "Add a border, frame, matte or polaroid edge to a photo for print or posts.",
+ "keywords": "add border to photo photo border maker add frame to photo photo frame online white border on photo polaroid frame rounded corners photo matte border instagram border gradient border",
+ "seoTitle": "Add Border to Photo Online: Frames, Mattes, Polaroid",
+ "metaDescription": "Add border to photo online, free. Choose a solid, gradient, polaroid, line or shadow frame, set the width and colors, and save a full-size image.",
+ "h1": "Add a Border or Frame to a Photo",
+ "intro": "Choose from seven frame styles, from a plain white border to a polaroid with a caption, and set the width and colors yourself. The border is added around the photo, so nothing in the picture is covered or cropped.",
+ "steps": [
+  "Add a JPG, PNG or WebP photo, or use a link to a picture.",
+  "Choose a frame style, then set the thickness, colors, matte and corners. Polaroid and Shadow float can also carry a caption.",
+  "Pick PNG or JPG and download the framed photo at full resolution."
+ ],
+ "faq": [
+  [
+   "Is it free to add a border to a photo?",
+   "Yes. All seven frame styles and the download are free, with no sign-in and no watermark."
+  ],
+  [
+   "Which photo frame styles are included?",
+   "Solid color, Gradient, Rounded, Polaroid, Inset line, Double line and Shadow float."
+  ],
+  [
+   "How do you add a plain white border?",
+   "Choose Solid color, keep the border white and set the thickness. It has square corners; choose Rounded for soft ones."
+  ],
+  [
+   "Does the border cover part of the photo?",
+   "No. It is added outside the picture, so the saved image is larger than the original and its proportions can change slightly."
+  ],
+  [
+   "How do you make a polaroid frame with a caption?",
+   "Choose Polaroid, turn on Add a caption and type up to 80 characters. You can change the caption font and color, and long captions shrink to fit."
+  ],
+  [
+   "Should you save as PNG or JPG?",
+   "Use PNG when the frame has rounded corners, because it can keep the area outside them transparent. JPG cannot store transparency, so keep it for frames with square corners."
+  ],
+  [
+   "Will the framed photo fit a standard print size?",
+   "Not always. A border changes the shape of the picture, and a print shop may trim the edges to fit the paper. Compare the proportions before you order."
+  ],
+  [
+   "Is the photo uploaded?",
+   "No. A photo from your device is framed in your browser. If you choose Use a link, your browser fetches the picture from that address."
+  ]
+ ],
+ "related": [
+  "collage-maker",
+  "photo-filters",
+  "color-palette-generator"
+ ]
+}

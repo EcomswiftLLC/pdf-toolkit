@@ -99,6 +99,8 @@ export function createCanvas({ store, root, say, onTextEdit }) {
   }
   const settled = () => new Promise(res => { schedule(); waiters.push(res); });
 
+  // The page size belongs in the key: a layer is drawn to the page, so a new page size must redraw it even when the element is unchanged.
+  const layerFp = el => fingerprint(el) + pw() + 'x' + ph();
   async function renderLayer(el, layer, tok) {
     let target = el;
     if (el.type === 'text' && el.autoH !== false) {
@@ -108,7 +110,7 @@ export function createCanvas({ store, root, say, onTextEdit }) {
     let out; try { out = await renderSVG({ ...p, els: [target], bg: null }, { transparent: true, hideBg: true }); } catch (e) { console.error(e); return; }
     if (layer.tok !== tok) return;
     layer.div.innerHTML = prepSvg(out.svg, layer.pre);
-    layer.fp = fingerprint(el); layer.xfClear();
+    layer.fp = layerFp(el); layer.xfClear();
   }
   async function sync() {
     const p = store.project; if (!p) return;
@@ -134,7 +136,7 @@ export function createCanvas({ store, root, say, onTextEdit }) {
       if (frozen.has(el.id)) continue;
       if (editing && editing.id === el.id) { layer.div.style.visibility = 'hidden'; } else layer.div.style.visibility = '';
       if (el.hidden) continue;
-      const fp = fingerprint(el);
+      const fp = layerFp(el);
       if (fp !== layer.fp || !layer.div.firstChild) { const tok = ++layer.tok; jobs.push(renderLayer(el, layer, tok)); } else layer.xfClear();
     }
     for (const [id, layer] of layers) if (!seen.has(id)) { layer.div.remove(); layers.delete(id); }

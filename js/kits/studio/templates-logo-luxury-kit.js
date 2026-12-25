@@ -12,7 +12,7 @@ const rad = d => d * Math.PI / 180;
 const f2 = v => Math.round(v * 100) / 100;
 
 // ------------------------------------------------------------------------------------------------ registry
-// Each luxury design always sits on a colour plate (the palette background): foil only reads as metal against a plate.
+// Each luxury design always sits on a color plate (the palette background): foil only reads as metal against a plate.
 export function lux(id, name, tags, look, build) {
   const t = {
     id, name, cat: 'luxury', tags: ['luxury', ...tags], page: { w: 1000, h: 1000 }, paid: false, look,
@@ -45,7 +45,7 @@ export function arcSegs(cx, cy, r, a0, a1) {
   return out;
 }
 export const pol = (cx, cy, r, a) => [cx + r * Math.cos(rad(a)), cy + r * Math.sin(rad(a))];
-// The model keeps strokes as plain colours, so foil lines are drawn as FILLED outlines of a polyline (a quad per segment plus
+// The model keeps strokes as plain colors, so foil lines are drawn as FILLED outlines of a polyline (a quad per segment plus
 // a round joint where the path turns sharply). One element, any gradient. polys: [{ pts:[[x,y],...], closed?:bool }]
 export function inkEl(polys, w, paint, o = {}) {
   const hw = w / 2, cmds = [];
@@ -167,9 +167,9 @@ export function helpers(L) {
     // vertical rule paint that fades at the top ('t') or bottom ('b')
     fadeV: side => { const mid = stops[2][1], c0 = A.length === 7 ? A : A.slice(0, 7); return { type: 'linear', angle: 180, stops: side === 't' ? [[0, c0 + '00'], [1, mid]] : [[0, mid], [1, c0 + '00']] }; },
     hi: stops[2][1],
-    // the accent as plain text colour, darkened (or lightened on dark plates) until it passes 4.5:1 on the plate
+    // the accent as plain text color, darkened (or lightened on dark plates) until it passes 4.5:1 on the plate
     accentInk: safe(A, bg, 4.6, dark ? '#ffffff' : '#000000'),
-    // knockout ink for text set on a light foil plate: whichever of plate colour, black, white keeps the best worst-case contrast
+    // knockout ink for text set on a light foil plate: whichever of plate color, black, white keeps the best worst-case contrast
     knock: () => [bg, '#000000', '#ffffff'].map(c => [c, Math.min(...lstops.map(s => contrast(c, s[1])))]).sort((x, y) => y[1] - x[1])[0][0],
     // layout items
     rule: (W, th = 2, side) => R(W, th, H.fade(side)),

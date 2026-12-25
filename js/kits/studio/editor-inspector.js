@@ -35,7 +35,7 @@ export function createInspector({ store, actions, canvas, overlays, colors, cfg,
     b.addEventListener('click', () => colors.open(b, { value: o.get(), gradient: o.gradient, none: o.none, label: o.label, onLive: v => liveSet(el => o.set(el, v)), onCommit: v => { liveSet(el => o.set(el, v)); store.commit(); } }));
     list.push(paint); paint(); return b;
   }
-  // changing an icon's colour also recolours its fill (soft or solid) so the two never drift apart
+  // changing an icon's color also recolors its fill (soft or solid) so the two never drift apart
   const recolorIcon = (el, v) => {
     const col = v || '#111111';
     if (el.icon.startsWith('solid:')) { el.fill = col; return; }
