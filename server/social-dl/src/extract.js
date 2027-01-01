@@ -240,16 +240,38 @@ async function facebook(u) {
 }
 
 /* ---------- X ---------- */
+const X_HEADERS = { 'user-agent': 'ecomswift-tools/1.0 (+https://www.ecomswiftllc.com)', accept: 'application/json' };
+const orig = (url) => url + (url.includes('?') ? '' : '?name=orig');
+
+// VxTwitter first: from Cloudflare it answers in under a second, where FxTwitter can take 15.
+// It sends a web page, not JSON, for posts it cannot read, so those fall through to FxTwitter.
+async function vx(id) {
+  try {
+    const r = await fetch('https://api.vxtwitter.com/x/status/' + id, { headers: X_HEADERS, signal: AbortSignal.timeout(6000) });
+    const j = r.ok ? await r.json() : null;
+    return j?.tweetID ? j : null;
+  } catch { return null; }
+}
+
 async function x(u) {
   const id = (u.pathname.match(/\/status(?:es)?\/(\d{5,25})/) || [])[1];
   if (!id) throw new ToolError('need_post');
-  const r = await get('https://api.fxtwitter.com/status/' + id, { 'user-agent': 'ecomswift-tools/1.0 (+https://www.ecomswiftllc.com)', accept: 'application/json' });
+  const v = await vx(id);
+  if (v) {
+    const media = v.media_extended?.length ? v.media_extended : (v.qrt?.media_extended || []);
+    const items = media.filter((m) => m.url).map((m) => (m.type === 'image'
+      ? { kind: 'image', url: orig(m.url), thumb: m.url, width: m.size?.width, height: m.size?.height }
+      : { kind: 'video', url: m.url, thumb: m.thumbnail_url, width: m.size?.width, height: m.size?.height }));
+    if (!items.length) throw new ToolError('no_media');
+    return { author: v.user_screen_name, title: v.text, items };
+  }
+  const r = await get('https://api.fxtwitter.com/status/' + id, X_HEADERS);
   const j = await r.json().catch(() => null);
   if (!j?.tweet) throw new ToolError(r.status >= 500 ? 'blocked' : 'not_found', r.status >= 500 ? 502 : 422);
   const t = j.tweet;
   const media = t.media?.all?.length ? t.media.all : (t.quote?.media?.all || []);
   const items = media.map((m) => {
-    if (m.type === 'photo') return { kind: 'image', url: m.url + (m.url.includes('?') ? '' : '?name=orig'), thumb: m.url, width: m.width, height: m.height };
+    if (m.type === 'photo') return { kind: 'image', url: orig(m.url), thumb: m.url, width: m.width, height: m.height };
     const mp4 = (m.variants || m.formats || []).filter((v) => /mp4/.test(v.content_type || v.container || '') && v.url).sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
     return { kind: 'video', url: mp4[0]?.url || m.url, thumb: m.thumbnail_url, width: m.width, height: m.height };
   }).filter((m) => m.url);
