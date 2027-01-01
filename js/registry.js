@@ -19,9 +19,11 @@ import { SEO_MORE } from './kits/seo-more.js';
 import { WP_MORE } from './kits/wp-more.js';
 import { SHOPIFY_MORE } from './kits/shopify-more.js';
 import { FEE_TOOLS, SEO_TOOLS } from './kits/growth.js';
+import { SOCIAL_TOOLS } from './kits/social.js';
 
 // label = the category chip and the data-cat value on cards
 export const KITS = [
+  { id: 'social', label: 'Social media', title: 'Social media tools', tools: SOCIAL_TOOLS },
   { id: 'pro', label: 'Pro', title: 'Pro seller tools', tools: [...PRO_TOOLS, ...WRITE_SELLER] },
   { id: 'fees', label: 'Fees', title: 'Seller calculators', tools: FEE_TOOLS },
   { id: 'seo', label: 'SEO', title: 'SEO and marketing tools', tools: [...SEO_TOOLS, ...SEO_MORE] },

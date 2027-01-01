@@ -1,0 +1,9 @@
+{
+  "name": "ecomswift-social-dl",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "7301", "simple": { "limit": 30, "period": 60 } }]
+}

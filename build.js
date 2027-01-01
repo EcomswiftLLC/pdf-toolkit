@@ -13,7 +13,7 @@ const noKits = { name: 'no-kits', setup(b) {
 // Website and store tools only (js/element.shop.bundle.js): the lighter file the tool pages of that kit load, so they open fast.
 const shopOnly = { name: 'shop-only', setup(b) {
   b.onResolve({ filter: /\/registry\.js$/ }, () => ({ path: 'registry-shop', namespace: 'shopreg' }));
-  b.onResolve({ filter: /kit-(image|text|calc|qr|media|studio|studio-tools|office|dev|write|write-b|x-[a-z]|pro-[a-z]|grow-[a-z])\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
+  b.onResolve({ filter: /kit-(image|text|calc|qr|media|studio|studio-tools|office|dev|write|write-b|x-[a-z]|pro-[a-z]|grow-[a-z]|social)\.css$/ }, a => ({ path: a.path, namespace: 'stubcss' }));
   b.onLoad({ filter: /.*/, namespace: 'shopreg' }, () => ({ contents: `import { SHOPIFY_TOOLS, WEBSITE_TOOLS } from ${JSON.stringify(path.resolve('js/kits/shopify.js').replace(/\\/g, '/'))};
 import { WORDPRESS_TOOLS } from ${JSON.stringify(path.resolve('js/kits/wordpress.js').replace(/\\/g, '/'))};
 export const KITS = [{ id: 'website', label: 'Website', title: 'Website tools', tools: WEBSITE_TOOLS }, { id: 'shopify', label: 'Shopify', title: 'Shopify tools', tools: SHOPIFY_TOOLS }, { id: 'wordpress', label: 'WordPress', title: 'WordPress tools', tools: WORDPRESS_TOOLS }];
@@ -80,6 +80,8 @@ const seoOnly = newer('seo', /kit-(office|dev|x-[st])\.css$/, [['seo', 'SEO', 'j
 const wpOnly = newer('wpx', /kit-(office|dev|x-w)\.css$/, [['wordpress', 'WordPress', 'js/kits/wp-more.js', 'WP_MORE']]);
 const shxOnly = newer('shx', /kit-(office|dev|x-h)\.css$/, [['shopify', 'Shopify', 'js/kits/shopify-more.js', 'SHOPIFY_MORE']]);
 const codeOnly = newer('code', /kit-(office|dev|x-c)\.css$/, [['dev', 'Developer', 'js/kits/dev-more.js', 'DEV_MORE']]);
+// Social media downloaders: js/element.social.bundle.js.
+const socialOnly = newer('social', /kit-social\.css$/, [['social', 'Social media', 'js/kits/social.js', 'SOCIAL_TOOLS']]);
 // Writing tools (spelling, humanizer, paraphrasing, summaries, article, headline, product and email writers): js/element.write.bundle.js.
 const WRITE = /\/write\/[a-z-]+\.js$/;
 const writeOnly = newer('write', /kit-(office|text|dev|write|write-b)\.css$/, [['text', 'Writing', 'js/kits/write.js', 'WRITE_TOOLS'], ['pro', 'Pro', 'js/kits/write.js', 'WRITE_SELLER']]);
@@ -114,6 +116,7 @@ Promise.all([
   esbuild.build({ ...common, outfile: 'js/element.make.bundle.js', plugins: [makeOnly] }),
   esbuild.build({ ...common, outfile: 'js/element.photo.bundle.js', plugins: [photoOnly] }),
   esbuild.build({ ...common, outfile: 'js/element.write.bundle.js', plugins: [writeOnly] }),
+  esbuild.build({ ...common, outfile: 'js/element.social.bundle.js', plugins: [socialOnly] }),
   esbuild.build({ ...common, outfile: 'js/element.dev.bundle.js', plugins: [devOnly] }),
   esbuild.build({ ...common, outfile: 'js/element.seo.bundle.js', plugins: [seoOnly] }),
   esbuild.build({ ...common, outfile: 'js/element.wpx.bundle.js', plugins: [wpOnly] }),
