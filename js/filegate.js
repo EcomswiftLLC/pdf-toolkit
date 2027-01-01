@@ -2,6 +2,7 @@
 // saving a finished file goes through Wix checkout first (backend route toolCheckout with sku=file, one unit per file).
 // Because checkout leaves the page, the finished files are kept in this browser (IndexedDB) and offered again when the
 // buyer comes back with ?tp=<token>. Nothing is uploaded: only tool slug, a random batch id and the file count are sent.
+import { memberAccess, memberReason, PLANS_URL } from './member.js';
 import { h, icon, fmtBytes, saveBlob, announce, emit } from './core.js';
 
 export const PAID_TOOLS = new Set([
@@ -111,7 +112,7 @@ export function createFileGate(box, tool) {
 
   // all = every finished file of the current result; pick = the numbers the user wants now.
   // bundle = the files are one item in several formats (a QR code as PNG and SVG): one unit unlocks them all.
-  async function pay(all, pick, zipName, { bundle = false } = {}) {
+  async function pay(all, pick, zipName, { bundle = false, single = false } = {}) {
     if (busy) return;
     const wanted = pick.map(i => all[i]);
     if (testMode() || wanted.every(f => paidBlobs.has(f.blob))) return deliver(wanted, zipName);
@@ -119,7 +120,23 @@ export function createFileGate(box, tool) {
     const units = bundle ? 1 : pick.filter(i => !paidBlobs.has(all[i].blob)).length;
     const idx = bundle ? all.map((_, i) => i) : pick;
     if (units > MAX_UNITS) return say('err', `Please download at most ${MAX_UNITS} files at a time.`);
-    busy = true; say('info', 'Opening checkout…');
+    busy = true;
+    // Members save without checkout. The server reads the plan at this moment; a plan with a problem is explained, never charged by surprise.
+    if (!single) {
+      let m = null; try { m = await memberAccess(); } catch (e) { m = { ok: false, reason: 'network' }; }
+      if (m.ok) {
+        hush();
+        try { wanted.forEach(f => paidBlobs.add(f.blob)); await deliver(wanted, zipName); announce('Your download has started.'); emit('member_download', { tool: slug, count: wanted.length }); } finally { busy = false; }
+        return;
+      }
+      if (m.reason) {
+        busy = false;
+        return say('err', memberReason(m.reason), h('span', { class: 'es-pay-acts' },
+          m.reason === 'network' ? h('button', { type: 'button', class: 'btn btn-primary btn-sm', onclick: () => pay(all, pick, zipName, { bundle }) }, 'Try again') : h('a', { class: 'btn btn-primary btn-sm', href: PLANS_URL, target: '_blank', rel: 'noopener' }, 'See your membership'),
+          h('button', { type: 'button', class: 'btn btn-quiet btn-sm', onclick: () => pay(all, pick, zipName, { bundle, single: true }) }, 'Buy this file on its own')));
+      }
+    }
+    say('info', 'Opening checkout…');
     let kept = true;
     try {
       if (batchKey !== all || !batch) { batch = { pid: newId(), tool: slug, zipName, bundle, ts: Date.now(), paid: [], files: all.map(f => ({ name: f.name, blob: f.blob })) }; batchKey = all; }

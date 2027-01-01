@@ -4,6 +4,7 @@ import { loadDoc, openRender, renderPage, ensureLibs } from './pdfx.js';
 import { imageInfo, TYPE_LABEL, dims } from './kits/image-lib.js';
 import { linkOption } from './linkload.js';
 import { createFileGate, isPaidTool, safeThumb } from './filegate.js';
+import { memberLine } from './member.js';
 
 const MAX_TOTAL = 200 * 1024 * 1024;
 const IMG_ACCEPT = 'image/jpeg,image/png,image/webp,image/gif,image/bmp,.jpg,.jpeg,.png,.webp,.gif,.bmp';
@@ -505,7 +506,7 @@ export function mountTool(root, tool, ctx = {}) {
       res.summary ? h('p', { class: 'muted', style: 'margin-top:6px' }, res.summary) : null,
       res.badge ? h('span', { class: 'saved' }, res.badge) : null,
       statsEl, res.panel || null,
-      list, cta, fallback,
+      list, cta, gate && (res.paidFile || (outs.length && !res.noDownload)) ? memberLine() : null, fallback,
       h('p', { class: 'privacy', style: 'margin-top:18px' }, icon('shield'), 'Processed on your device. Nothing was uploaded.'));
     stage.replaceChildren(done);
     if (res.notes && res.notes.length) showAlert('info', res.notes.length === 1 ? res.notes[0] : ['Good to know:', ...res.notes]);

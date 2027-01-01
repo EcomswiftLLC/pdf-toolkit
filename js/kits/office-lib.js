@@ -1,5 +1,6 @@
 // Shared parts of the Business tools: saved form state, small preview, export through the paywall, small helpers.
 import { linkOption } from '../linkload.js';
+import { memberLine } from '../member.js';
 import { h, icon, saveBlob, announce } from '../core.js';
 
 export const store = {
@@ -45,7 +46,7 @@ export function previewOf(source, maxSide = 900) {
 }
 
 // Export button. build() returns { files: [{name, blob}], zip }. Same content = same blobs, so a paid file is not charged twice.
-export function exporter(gate, { label, sig, build, cls = 'btn btn-primary bz-export' }) {
+export function exporter(gate, { label, sig, build, cls = 'btn btn-primary bz-export', line = true }) {
   let lastSig = null, last = null, busy = false;
   const text = h('span', {}, label);
   const btn = h('button', { class: cls, type: 'button' }, icon('download', 'sm'), text);
@@ -62,7 +63,7 @@ export function exporter(gate, { label, sig, build, cls = 'btn btn-primary bz-ex
       announce(msg.textContent);
     } finally { busy = false; btn.removeAttribute('aria-busy'); text.textContent = label; }
   });
-  return h('div', { class: 'bz-exportbox' }, btn, msg);
+  return h('div', { class: 'bz-exportbox' }, btn, msg, gate && line ? memberLine() : null);
 }
 export const userError = m => Object.assign(new Error(m), { user: true });
 

@@ -2,6 +2,7 @@
 import { PRICES, getPass, hasAccess, startCheckout, redeemReturn } from './gate.js';
 import { renderSVG } from './render.js';
 import { h, ic, sizeLabel } from './editor-util.js';
+import { memberAccess, memberLine, memberReason, PLANS_URL } from '../../member.js';
 
 const SUPPORT = 'support@ecomswiftllc.com';
 const money = n => '$' + Number(n).toFixed(2);
@@ -28,24 +29,30 @@ export function createPaywall({ store, cfg, overlays, getApi, runExport }) {
     preview(box); return h('div', { class: 'st-pw-design' }, box, h('div', { class: 'st-pw-dname' }, p.name || 'Untitled design'), h('div', { class: 'st-pw-dsize' }, sizeLabel(p.page)));
   };
 
-  function open() {
+  let asking = false;
+  async function open() {
     const all = products(), own = owned();
+    if (own.length && own.length === all.length) return openOwned(all, own);
+    if (asking) return; asking = true;
+    // Members get every download, the logo kit too. The server reads the plan each time.
+    let m = null; try { m = await memberAccess(); } catch (e) { m = { ok: false, reason: 'network' }; } finally { asking = false; }
+    if (m.ok) return openOwned(all, all, true);
     if (own.length) return openOwned(all, own);
-    return openPay(all, all[0].sku);
+    return openPay(all, all[0].sku, m.reason);
   }
 
-  function openOwned(all, own) {
+  function openOwned(all, own, member) {
     const pass = getPass(pid()); const exp = pass && pass.expires ? new Date(pass.expires) : null;
     const rest = all.filter(p => !own.some(o => o.sku === p.sku) && !(p.sku === 'export'));
     if (own.length === 1 && !rest.length) { doExport(own[0].sku); return; }
     const choices = own.map(p => { const b = h('button', { type: 'button', class: 'st-pw-own' }, h('span', { class: 'st-pw-own-t' }, h('strong', {}, p.title || (p.sku === 'logokit' ? 'Logo Kit' : 'Download this design')), h('small', {}, p.blurb || (p.formats || []).join(', '))), ic('download')); b.addEventListener('click', () => doExport(p.sku, d.close)); return b; });
     const up = rest.map(p => { const b = h('button', { type: 'button', class: 'st-pw-upsell' }, h('span', {}, h('strong', {}, `Get the ${p.title || 'Logo Kit'}`), h('small', {}, p.blurb || 'The complete brand package')), h('span', { class: 'st-pw-price' }, money(p.price))); b.addEventListener('click', () => { d.close(); openPay(all, p.sku); }); return b; });
     const d = overlays.dialog({ title: 'Your download is ready', cls: 'st-dlg-paywall', body: h('div', { class: 'st-pw st-pw-owned' }, designCard(), h('div', { class: 'st-pw-main' },
-      h('p', { class: 'st-pw-lead' }, 'You have unlocked this design.' + (exp ? ` Your pass runs until ${exp.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}, and you can keep editing and download again until then.` : '')),
+      h('p', { class: 'st-pw-lead' }, member ? 'Every download is included in your membership. Choose what you need.' : 'You have unlocked this design.' + (exp ? ` Your pass runs until ${exp.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}, and you can keep editing and download again until then.` : '')),
       h('div', { class: 'st-pw-owns' }, choices), up.length ? h('div', { class: 'st-pw-ups' }, h('div', { class: 'st-lab' }, 'Want more?'), up) : null)) });
   }
 
-  function openPay(all, startSku) {
+  function openPay(all, startSku, problem) {
     let sku = startSku; const body = h('div', { class: 'st-pw' });
     const err = h('p', { class: 'st-pw-err', role: 'alert', hidden: true });
     const cards = h('div', { class: 'st-pw-products', role: 'radiogroup', 'aria-label': 'Choose what to download' });
@@ -91,7 +98,7 @@ export function createPaywall({ store, cfg, overlays, getApi, runExport }) {
       err.textContent = `We could not find a payment for this design on this device. Open the link from your payment confirmation, or email ${SUPPORT} with your receipt.`; err.hidden = false;
     });
     body.append(designCard(), h('div', { class: 'st-pw-main' },
-      h('p', { class: 'st-pw-lead' }, 'Designing and previewing are free. Downloading is a one-time purchase for this design.'), cards, includes, cta, sub, err,
+      h('p', { class: 'st-pw-lead' }, 'Designing and previewing are free. Downloading is a one-time purchase for this design.'), cards, includes, problem ? h('p', { class: 'st-pw-err' }, memberReason(problem) + ' ', h('a', { href: PLANS_URL, target: '_blank', rel: 'noopener' }, 'See your membership'), '. You can still buy this design on its own.') : null, cta, memberLine('es-mline st-mline'), sub, err,
       h('div', { class: 'st-pw-foot' }, restore, h('span', { class: 'st-pw-help' }, 'Questions? ', h('a', { href: 'mailto:' + SUPPORT }, SUPPORT)))));
     const d = overlays.dialog({ title: all.length > 1 ? 'Download your design' : cur().title || 'Download this design', cls: 'st-dlg-paywall', body });
     paint();

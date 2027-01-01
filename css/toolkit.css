@@ -266,3 +266,10 @@ a.tcard:hover .go svg{transform:translateX(3px)}
 .ext-t span{color:#4b5270;font-size:14px}
 .ext-go{display:inline-flex;align-items:center;gap:6px;min-height:24px;font-size:14px;font-weight:600}
 .ext-go svg{width:16px;height:16px}
+/* membership: the line under a download button, and the choices when a plan needs attention */
+.es-mline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 18px;margin-top:12px;font-size:15px;line-height:1.4;color:var(--slate)}
+.es-mline[hidden]{display:none}
+.es-mline a,.es-msign{display:inline-flex;align-items:center;min-height:44px;color:var(--blue-d,#3748CF);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.es-mline svg{margin-right:-10px;color:#1E6B45}
+.es-msign{background:none;border:0;padding:0;font-family:inherit;font-size:15px;cursor:pointer}
+.es-pay-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}

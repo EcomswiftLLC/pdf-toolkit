@@ -123,7 +123,7 @@ export function mountBarcode(container, { slug, gate }) {
   const names = new Map();
   const exPdf = exporter(gate, { label: 'Export label PDF', sig: () => JSON.stringify([s.lines, s.format, s.size, s.showName, s.showPrice, s.showText]),
     build: async () => { const d = renderLabels(s); return { files: [{ name: `labels-${s.format}-${d.count}.pdf`, blob: await canvasesToPdf(d.pages, ...d.size) }] }; } });
-  const exPng = exporter(gate, { label: 'Export PNG images', cls: 'btn btn-quiet bz-export', sig: () => JSON.stringify([s.lines, s.format, s.size, s.showName, s.showPrice, s.showText]),
+  const exPng = exporter(gate, { line: false, label: 'Export PNG images', cls: 'btn btn-quiet bz-export', sig: () => JSON.stringify([s.lines, s.format, s.size, s.showName, s.showPrice, s.showText]),
     build: async () => {
       const list = renderLabels(s, { onlyFirstPage: true }).singles();
       if (list.length > 100) throw userError('PNG export holds up to 100 products. Use the PDF for more.');
